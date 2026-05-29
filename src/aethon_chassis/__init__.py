@@ -1,2 +1,72 @@
-"""aethon-chassis: One install, all cross-cutting concerns."""
+"""
+aethon-chassis: One install, all cross-cutting concerns.
+
+    from aethon_chassis import (
+        execute_transition,
+        init_tracer, configure_logging,
+        redis_from_url,
+        CircuitBreaker,
+        parse_story_id, extract_story_id, story_id_from_labels,
+        story_id_from_branch, parse_all_story_ids, get_service_repo,
+        HeartbeatLoop, HeartbeatResult,
+        InvokerBase, WorkerBase, WorkerVerdict, get_model,
+        GitLabClient,
+        RuleRegistry,
+    )
+
+Packages not yet wired (added by future handoffs):
+    - aethon-idempotent-consumer (HANDOFF-02)
+    - aethon-idempotent-producer (HANDOFF-02)
+    - aethon-schema-validator (HANDOFF-16)
+    - aethon-stream-consumer (HANDOFF-15)
+    - aethon-template-pattern (HANDOFF-17)
+    - aethon-rabbitmq (HANDOFF-06)
+"""
 __version__ = "0.1.0"
+
+# --- State mutation (flat namespace: aethon_state_machine) ---
+from aethon_state_machine import execute_transition
+
+# --- Observability (namespace: aethon.otel) ---
+from aethon.otel import init_tracer, configure_logging
+
+# --- Infrastructure (namespace: aethon.redis) ---
+from aethon.redis import redis_from_url
+
+# --- Resilience (namespace: aethon.circuit_breaker) ---
+from aethon.circuit_breaker import CircuitBreaker
+
+# --- Event state (namespace: aethon.event_state) ---
+from aethon.event_state import (
+    extract_story_id,
+    get_service_repo,
+    parse_all_story_ids,
+    parse_story_id,
+    story_id_from_branch,
+    story_id_from_labels,
+)
+
+# --- Agent protocol (namespace: aethon.agent_protocol) ---
+from aethon.agent_protocol import InvokerBase, WorkerBase, WorkerVerdict, get_model
+
+# --- Heartbeat (namespace: aethon.heartbeat) ---
+from aethon.heartbeat import HeartbeatLoop, HeartbeatResult
+
+# --- Rule registry (flat namespace: aethon_rule_registry) ---
+from aethon_rule_registry import RuleRegistry
+
+# --- GitLab (namespace: aethon.gitlab_client) ---
+from aethon.gitlab_client import GitLabClient
+
+__all__ = [
+    "execute_transition",
+    "init_tracer", "configure_logging",
+    "redis_from_url",
+    "CircuitBreaker",
+    "extract_story_id", "get_service_repo", "parse_all_story_ids",
+    "parse_story_id", "story_id_from_branch", "story_id_from_labels",
+    "InvokerBase", "WorkerBase", "WorkerVerdict", "get_model",
+    "HeartbeatLoop", "HeartbeatResult",
+    "RuleRegistry",
+    "GitLabClient",
+]
