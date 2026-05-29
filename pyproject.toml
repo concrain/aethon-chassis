@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aethon-chassis"
+version = "0.1.0"
+description = "Service chassis — one install, all cross-cutting concerns"
+requires-python = ">=3.13"
+dependencies = [
+    # Tier 1 — Infrastructure
+    "aethon-redis",
+    # Tier 2 — Core patterns
+    "aethon-state-machine",
+    "aethon-agent-protocol",
+    "aethon-circuit-breaker",
+    "aethon-event-state",
+    "aethon-heartbeat",
+    "aethon-rule-registry",
+    # Tier 3 — Integrations
+    "aethon-gitlab",
+    "aethon-otel-python",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aethon_chassis"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
