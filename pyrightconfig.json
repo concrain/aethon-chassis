@@ -1,0 +1,14 @@
+{
+  "venvPath": ".pixi/envs",
+  "venv": "default",
+  "include": ["src"],
+  "extraPaths": [
+    "../circuit-breaker/src",
+    "../event-state/src",
+    "../agent-protocol/src",
+    "../heartbeat/src",
+    "../circuit-breaker-concrete/gitlab/src",
+    "../../observability/contract/src"
+  ],
+  "reportMissingImports": "warning"
+}
