@@ -12,17 +12,18 @@ aethon-chassis: One install, all cross-cutting concerns.
         InvokerBase, WorkerBase, WorkerVerdict, get_model,
         GitLabClient,
         RuleRegistry,
+        MessageHandler, StreamHandler, HandlerContext, DLQRequired,
+        idempotent_consumer,
+        publish_with_trace_id, validate_message,
     )
 
 Packages not yet wired (added by future handoffs):
-    - aethon-idempotent-consumer (HANDOFF-02)
-    - aethon-idempotent-producer (HANDOFF-02)
     - aethon-schema-validator (HANDOFF-16)
     - aethon-stream-consumer (HANDOFF-15)
     - aethon-template-pattern (HANDOFF-17)
     - aethon-rabbitmq (HANDOFF-06)
 """
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 # --- State mutation (flat namespace: aethon_state_machine) ---
 from aethon_state_machine import execute_transition
@@ -58,6 +59,16 @@ from aethon_rule_registry import RuleRegistry
 # --- GitLab (namespace: aethon.gitlab_client) ---
 from aethon.gitlab_client import GitLabClient
 
+# --- Idempotency (flat namespace: aethon_idempotent_*) ---
+from aethon_idempotent_consumer import (
+    DLQRequired,
+    HandlerContext,
+    MessageHandler,
+    StreamHandler,
+    idempotent_consumer,
+)
+from aethon_idempotent_producer import publish_with_trace_id, validate_message
+
 __all__ = [
     "execute_transition",
     "init_tracer", "configure_logging",
@@ -69,4 +80,11 @@ __all__ = [
     "HeartbeatLoop", "HeartbeatResult",
     "RuleRegistry",
     "GitLabClient",
+    "DLQRequired",
+    "HandlerContext",
+    "MessageHandler",
+    "StreamHandler",
+    "idempotent_consumer",
+    "publish_with_trace_id",
+    "validate_message",
 ]

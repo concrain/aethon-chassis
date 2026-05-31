@@ -38,6 +38,8 @@ environments:
       - pypi: ../circuit-breaker-concrete/gitlab
       - pypi: ../event-state
       - pypi: ../heartbeat
+      - pypi: ../idempotent-consumer
+      - pypi: ../idempotent-producer
       - pypi: ../otel/contract
       - pypi: ../redis
       - pypi: ../rule-registry
@@ -97,6 +99,8 @@ environments:
       - pypi: ../circuit-breaker-concrete/gitlab
       - pypi: ../event-state
       - pypi: ../heartbeat
+      - pypi: ../idempotent-consumer
+      - pypi: ../idempotent-producer
       - pypi: ../otel/contract
       - pypi: ../redis
       - pypi: ../rule-registry
@@ -155,6 +159,8 @@ environments:
       - pypi: ../circuit-breaker-concrete/gitlab
       - pypi: ../event-state
       - pypi: ../heartbeat
+      - pypi: ../idempotent-consumer
+      - pypi: ../idempotent-producer
       - pypi: ../otel/contract
       - pypi: ../redis
       - pypi: ../rule-registry
@@ -751,6 +757,8 @@ packages:
   - aethon-event-state
   - aethon-heartbeat
   - aethon-rule-registry
+  - aethon-idempotent-consumer
+  - aethon-idempotent-producer
   - aethon-gitlab
   - aethon-otel-python
   requires_python: '>=3.13'
@@ -789,6 +797,14 @@ packages:
 - pypi: ../heartbeat
   name: aethon-heartbeat
   requires_python: ==3.13.*
+- pypi: ../idempotent-consumer
+  name: aethon-idempotent-consumer
+  requires_dist:
+  - redis>=5.0
+  requires_python: '>=3.13'
+- pypi: ../idempotent-producer
+  name: aethon-idempotent-producer
+  requires_python: '>=3.13'
 - pypi: ../otel/contract
   name: aethon-otel-python
   requires_dist:

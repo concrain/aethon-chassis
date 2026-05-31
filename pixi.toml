@@ -15,6 +15,8 @@ aethon-circuit-breaker = { path = "../circuit-breaker", editable = true }
 aethon-event-state = { path = "../event-state", editable = true }
 aethon-heartbeat = { path = "../heartbeat", editable = true }
 aethon-rule-registry = { path = "../rule-registry", editable = true }
+aethon-idempotent-consumer = { path = "../idempotent-consumer", editable = true }
+aethon-idempotent-producer = { path = "../idempotent-producer", editable = true }
 aethon-gitlab = { path = "../circuit-breaker-concrete/gitlab", editable = true }
 aethon-otel-python = { path = "../otel/contract", editable = true }
 pyyaml = ">=6.0"

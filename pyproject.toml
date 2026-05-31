@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aethon-chassis"
-version = "0.1.0"
+version = "0.2.0"
 description = "Service chassis — one install, all cross-cutting concerns"
 requires-python = ">=3.13"
 dependencies = [
@@ -17,6 +17,9 @@ dependencies = [
     "aethon-event-state",
     "aethon-heartbeat",
     "aethon-rule-registry",
+    # Tier 2b — Idempotency
+    "aethon-idempotent-consumer",
+    "aethon-idempotent-producer",
     # Tier 3 — Integrations
     "aethon-gitlab",
     "aethon-otel-python",

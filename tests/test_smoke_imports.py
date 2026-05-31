@@ -21,6 +21,13 @@ EXPECTED_EXPORTS = [
     ("aethon_chassis", "story_id_from_branch"),
     ("aethon_chassis", "parse_all_story_ids"),
     ("aethon_chassis", "get_service_repo"),
+    ("aethon_chassis", "DLQRequired"),
+    ("aethon_chassis", "HandlerContext"),
+    ("aethon_chassis", "MessageHandler"),
+    ("aethon_chassis", "StreamHandler"),
+    ("aethon_chassis", "idempotent_consumer"),
+    ("aethon_chassis", "publish_with_trace_id"),
+    ("aethon_chassis", "validate_message"),
 ]
 
 
