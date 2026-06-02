@@ -12,6 +12,7 @@ aethon-chassis: One install, all cross-cutting concerns.
         InvokerBase, WorkerBase, WorkerVerdict, get_model,
         GitLabClient,
         RuleRegistry,
+        AsyncMessageHandler,
         MessageHandler, StreamHandler, HandlerContext, DLQRequired,
         idempotent_consumer,
         publish_with_trace_id, validate_message,
@@ -23,7 +24,7 @@ Packages not yet wired (added by future handoffs):
     - aethon-template-pattern (HANDOFF-17)
     - aethon-rabbitmq (HANDOFF-06)
 """
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 # --- State mutation (flat namespace: aethon_state_machine) ---
 from aethon_state_machine import execute_transition
@@ -61,6 +62,7 @@ from aethon.gitlab_client import GitLabClient
 
 # --- Idempotency (flat namespace: aethon_idempotent_*) ---
 from aethon_idempotent_consumer import (
+    AsyncMessageHandler,
     DLQRequired,
     HandlerContext,
     MessageHandler,
@@ -80,6 +82,7 @@ __all__ = [
     "HeartbeatLoop", "HeartbeatResult",
     "RuleRegistry",
     "GitLabClient",
+    "AsyncMessageHandler",
     "DLQRequired",
     "HandlerContext",
     "MessageHandler",

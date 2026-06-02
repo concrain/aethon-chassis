@@ -21,6 +21,7 @@ EXPECTED_EXPORTS = [
     ("aethon_chassis", "story_id_from_branch"),
     ("aethon_chassis", "parse_all_story_ids"),
     ("aethon_chassis", "get_service_repo"),
+    ("aethon_chassis", "AsyncMessageHandler"),
     ("aethon_chassis", "DLQRequired"),
     ("aethon_chassis", "HandlerContext"),
     ("aethon_chassis", "MessageHandler"),
