@@ -3,7 +3,7 @@ aethon-chassis: One install, all cross-cutting concerns.
 
     from aethon_chassis import (
         execute_transition,
-        init_tracer, configure_logging,
+        init_telemetry, shutdown_telemetry,
         redis_from_url,
         ConnectionConfig, create_connection, create_channel,
         ResilientConnection, AsyncResilientConnection,
@@ -32,7 +32,7 @@ __version__ = "0.3.0"
 from aethon_state_machine import execute_transition
 
 # --- Observability (namespace: aethon.otel) ---
-from aethon.otel import init_tracer, configure_logging
+from aethon.otel import init_telemetry, shutdown_telemetry
 
 # --- Infrastructure (namespace: aethon.redis) ---
 from aethon.redis import redis_from_url
@@ -88,7 +88,7 @@ from aethon_idempotent_producer import publish_with_trace_id, validate_message
 
 __all__ = [
     "execute_transition",
-    "init_tracer", "configure_logging",
+    "init_telemetry", "shutdown_telemetry",
     "redis_from_url",
     "ConnectionConfig", "create_connection", "create_channel",
     "ResilientConnection", "AsyncResilientConnection",

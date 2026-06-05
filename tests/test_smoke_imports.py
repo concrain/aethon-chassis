@@ -3,8 +3,8 @@ import pytest
 
 EXPECTED_EXPORTS = [
     ("aethon_chassis", "execute_transition"),
-    ("aethon_chassis", "init_tracer"),
-    ("aethon_chassis", "configure_logging"),
+    ("aethon_chassis", "init_telemetry"),
+    ("aethon_chassis", "shutdown_telemetry"),
     ("aethon_chassis", "redis_from_url"),
     ("aethon_chassis", "ConnectionConfig"),
     ("aethon_chassis", "create_connection"),
