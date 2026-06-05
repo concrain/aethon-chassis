@@ -5,6 +5,9 @@ aethon-chassis: One install, all cross-cutting concerns.
         execute_transition,
         init_tracer, configure_logging,
         redis_from_url,
+        ConnectionConfig, create_connection, create_channel,
+        ResilientConnection, AsyncResilientConnection,
+        create_async_channel, healthcheck, async_healthcheck, HealthResult,
         CircuitBreaker,
         parse_story_id, extract_story_id, story_id_from_labels,
         story_id_from_branch, parse_all_story_ids, get_service_repo,
@@ -22,7 +25,6 @@ Packages not yet wired (added by future handoffs):
     - aethon-schema-validator (HANDOFF-16)
     - aethon-stream-consumer (HANDOFF-15)
     - aethon-template-pattern (HANDOFF-17)
-    - aethon-rabbitmq (HANDOFF-06)
 """
 __version__ = "0.3.0"
 
@@ -34,6 +36,19 @@ from aethon.otel import init_tracer, configure_logging
 
 # --- Infrastructure (namespace: aethon.redis) ---
 from aethon.redis import redis_from_url
+
+# --- Transport (namespace: aethon.rabbitmq) ---
+from aethon.rabbitmq import (
+    AsyncResilientConnection,
+    ConnectionConfig,
+    HealthResult,
+    ResilientConnection,
+    async_healthcheck,
+    create_async_channel,
+    create_channel,
+    create_connection,
+    healthcheck,
+)
 
 # --- Resilience (namespace: aethon.circuit_breaker) ---
 from aethon.circuit_breaker import CircuitBreaker
@@ -75,6 +90,9 @@ __all__ = [
     "execute_transition",
     "init_tracer", "configure_logging",
     "redis_from_url",
+    "ConnectionConfig", "create_connection", "create_channel",
+    "ResilientConnection", "AsyncResilientConnection",
+    "create_async_channel", "healthcheck", "async_healthcheck", "HealthResult",
     "CircuitBreaker",
     "extract_story_id", "get_service_repo", "parse_all_story_ids",
     "parse_story_id", "story_id_from_branch", "story_id_from_labels",

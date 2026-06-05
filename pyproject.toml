@@ -10,6 +10,8 @@ requires-python = ">=3.13"
 dependencies = [
     # Tier 1 — Infrastructure
     "aethon-redis",
+    # Tier 1 — Transport
+    "aethon-rabbitmq[all]",
     # Tier 2 — Core patterns
     "aethon-state-machine",
     "aethon-agent-protocol",

@@ -8,6 +8,7 @@ python = "3.13.*"
 
 [pypi-dependencies]
 aethon-chassis = { path = ".", editable = true }
+aethon-rabbitmq = { path = "../rabbitmq", editable = true, extras = ["all"] }
 aethon-redis = { path = "../redis", editable = true }
 aethon-state-machine = { path = "../state-machine", editable = true }
 aethon-agent-protocol = { path = "../agent-protocol", editable = true }
@@ -32,6 +33,8 @@ pytest = ">=7.0"
 pytest-cov = "==7.1.0"
 ruff = ">=0.4"
 pyright = ">=1.1"
+build = ">=1.5.0, <2"
+twine = ">=6.2.0, <7"
 
 [environments]
 default = { features = ["dev"], solve-group = "default" }
