@@ -2,22 +2,26 @@
 aethon-chassis: One install, all cross-cutting concerns.
 
     from aethon_chassis import (
-        execute_transition,
+        # State mutation (schema-driven)
+        execute_transition, StateMachineEngine, SchemaValidationError,
+        # Observability
         init_telemetry, shutdown_telemetry,
+        # Infrastructure
         redis_from_url,
+        # Transport
         ConnectionConfig, create_connection, create_channel,
         ResilientConnection, AsyncResilientConnection,
         create_async_channel, healthcheck, async_healthcheck, HealthResult,
+        # Resilience
         CircuitBreaker,
-        parse_story_id, extract_story_id, story_id_from_labels,
-        story_id_from_branch, parse_all_story_ids, get_service_repo,
+        # Heartbeat
         HeartbeatLoop, HeartbeatResult,
-        InvokerBase, WorkerBase, WorkerVerdict, get_model,
-        GitLabClient,
+        # Rules
         RuleRegistry,
-        AsyncMessageHandler,
-        MessageHandler, StreamHandler, HandlerContext, DLQRequired,
-        idempotent_consumer,
+        # Idempotent consumer
+        idempotent_consumer, HandlerContext, MessageHandler, StreamHandler,
+        AsyncMessageHandler, DLQRequired,
+        # Idempotent producer
         publish_with_trace_id, validate_message,
     )
 
@@ -25,11 +29,16 @@ Packages not yet wired (added by future handoffs):
     - aethon-schema-validator (HANDOFF-16)
     - aethon-stream-consumer (HANDOFF-15)
     - aethon-template-pattern (HANDOFF-17)
+
+Removed from chassis (pipeline-specific, not sidecar):
+    - aethon-event-state — story parsing is pipeline domain
+    - aethon-agent-protocol — pipeline agent model
+    - aethon-gitlab — pipeline GitLab integration
 """
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 # --- State mutation (flat namespace: aethon_state_machine) ---
-from aethon_state_machine import execute_transition
+from aethon_state_machine import execute_transition, StateMachineEngine, SchemaValidationError
 
 # --- Observability (namespace: aethon.otel) ---
 from aethon.otel import init_telemetry, shutdown_telemetry
@@ -73,7 +82,7 @@ from aethon_idempotent_consumer import (
 from aethon_idempotent_producer import publish_with_trace_id, validate_message
 
 __all__ = [
-    "execute_transition",
+    "execute_transition", "StateMachineEngine", "SchemaValidationError",
     "init_telemetry", "shutdown_telemetry",
     "redis_from_url",
     "ConnectionConfig", "create_connection", "create_channel",
