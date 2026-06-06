@@ -53,18 +53,6 @@ from aethon.rabbitmq import (
 # --- Resilience (namespace: aethon.circuit_breaker) ---
 from aethon.circuit_breaker import CircuitBreaker
 
-# --- Event state (namespace: aethon.event_state) ---
-from aethon.event_state import (
-    extract_story_id,
-    get_service_repo,
-    parse_all_story_ids,
-    parse_story_id,
-    story_id_from_branch,
-    story_id_from_labels,
-)
-
-# --- Agent protocol (namespace: aethon.agent_protocol) ---
-from aethon.agent_protocol import InvokerBase, WorkerBase, WorkerVerdict, get_model
 
 # --- Heartbeat (namespace: aethon.heartbeat) ---
 from aethon.heartbeat import HeartbeatLoop, HeartbeatResult
@@ -72,8 +60,6 @@ from aethon.heartbeat import HeartbeatLoop, HeartbeatResult
 # --- Rule registry (flat namespace: aethon_rule_registry) ---
 from aethon_rule_registry import RuleRegistry
 
-# --- GitLab (namespace: aethon.gitlab_client) ---
-from aethon.gitlab_client import GitLabClient
 
 # --- Idempotency (flat namespace: aethon_idempotent_*) ---
 from aethon_idempotent_consumer import (
@@ -94,12 +80,8 @@ __all__ = [
     "ResilientConnection", "AsyncResilientConnection",
     "create_async_channel", "healthcheck", "async_healthcheck", "HealthResult",
     "CircuitBreaker",
-    "extract_story_id", "get_service_repo", "parse_all_story_ids",
-    "parse_story_id", "story_id_from_branch", "story_id_from_labels",
-    "InvokerBase", "WorkerBase", "WorkerVerdict", "get_model",
     "HeartbeatLoop", "HeartbeatResult",
     "RuleRegistry",
-    "GitLabClient",
     "AsyncMessageHandler",
     "DLQRequired",
     "HandlerContext",

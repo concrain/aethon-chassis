@@ -11,16 +11,12 @@ aethon-chassis = { path = ".", editable = true }
 aethon-rabbitmq = { path = "../rabbitmq", editable = true, extras = ["all"] }
 aethon-redis = { path = "../redis", editable = true }
 aethon-state-machine = { path = "../state-machine", editable = true }
-aethon-agent-protocol = { path = "../agent-protocol", editable = true }
 aethon-circuit-breaker = { path = "../circuit-breaker", editable = true }
-aethon-event-state = { path = "../event-state", editable = true }
 aethon-heartbeat = { path = "../heartbeat", editable = true }
 aethon-rule-registry = { path = "../rule-registry", editable = true }
 aethon-idempotent-consumer = { path = "../idempotent-consumer", editable = true }
 aethon-idempotent-producer = { path = "../idempotent-producer", editable = true }
-aethon-gitlab = { path = "../circuit-breaker-concrete/gitlab", editable = true }
 aethon-otel-python = { path = "../otel/contract", editable = true }
-pyyaml = ">=6.0"
 redis = "==7.4.0"
 
 [tasks]
@@ -29,12 +25,13 @@ lint = "ruff check src/ tests/"
 typecheck = "pyright src/"
 
 [feature.dev.pypi-dependencies]
-pytest = ">=7.0"
+pytest = "==9.0.3"
 pytest-cov = "==7.1.0"
-ruff = ">=0.4"
-pyright = ">=1.1"
-build = ">=1.5.0, <2"
-twine = ">=6.2.0, <7"
+pyyaml = "==6.0.2"
+ruff = "==0.15.15"
+pyright = "==1.1.409"
+build = "==1.5.0"
+twine = "==6.2.0"
 
 [environments]
 default = { features = ["dev"], solve-group = "default" }
