@@ -12,6 +12,7 @@ aethon-chassis: One install, all cross-cutting concerns.
         ConnectionConfig, create_connection, create_channel,
         ResilientConnection, AsyncResilientConnection,
         create_async_channel, healthcheck, async_healthcheck, HealthResult,
+        reconnectable_exceptions,
         # Resilience
         CircuitBreaker,
         # Heartbeat
@@ -57,6 +58,7 @@ from aethon.rabbitmq import (
     create_channel,
     create_connection,
     healthcheck,
+    reconnectable_exceptions,
 )
 
 # --- Resilience (namespace: aethon.circuit_breaker) ---
@@ -88,6 +90,7 @@ __all__ = [
     "ConnectionConfig", "create_connection", "create_channel",
     "ResilientConnection", "AsyncResilientConnection",
     "create_async_channel", "healthcheck", "async_healthcheck", "HealthResult",
+    "reconnectable_exceptions",
     "CircuitBreaker",
     "HeartbeatLoop", "HeartbeatResult",
     "RuleRegistry",

@@ -24,6 +24,7 @@ EXPECTED_EXPORTS = [
     ("healthcheck", "aethon.rabbitmq", "healthcheck"),
     ("async_healthcheck", "aethon.rabbitmq", "async_healthcheck"),
     ("HealthResult", "aethon.rabbitmq", "HealthResult"),
+    ("reconnectable_exceptions", "aethon.rabbitmq", "reconnectable_exceptions"),
     # Resilience (aethon.circuit_breaker)
     ("CircuitBreaker", "aethon.circuit_breaker", "CircuitBreaker"),
     # Heartbeat (aethon.heartbeat)
@@ -49,7 +50,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 27
+    assert len(aethon_chassis.__all__) == 28
 
 
 def test_all_matches_expected():
