@@ -19,6 +19,12 @@ CANONICAL_PATH = pathlib.Path(
 )
 
 
+def _chassis_requires():
+    """Return set of package names the chassis actually depends on."""
+    reqs = importlib.metadata.requires("aethon-chassis") or []
+    return {r.split()[0].lower() for r in reqs}
+
+
 def test_canonical_matches_installed():
     if not CANONICAL_PATH.exists():
         pytest.skip(
@@ -27,14 +33,20 @@ def test_canonical_matches_installed():
         )
     with open(CANONICAL_PATH) as f:
         canonical = yaml.safe_load(f)
+    chassis_deps = _chassis_requires()
     for pkg, pin in canonical["shared_deps"].items():
         if not pkg.startswith("aethon-"):
             continue
         expected = pin.lstrip("==")
+        is_chassis_dep = pkg.lower() in chassis_deps
         try:
             installed = importlib.metadata.version(pkg)
         except importlib.metadata.PackageNotFoundError:
-            continue  # package not in chassis deps (yet)
+            if is_chassis_dep:
+                pytest.fail(
+                    f"{pkg} is a chassis dependency but is not installed"
+                )
+            continue
         assert installed == expected, (
             f"{pkg}: canonical={expected}, installed={installed}"
         )

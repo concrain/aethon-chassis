@@ -1,47 +1,87 @@
-"""Every re-exported symbol must resolve."""
+"""Every re-exported symbol must resolve to the correct object from the correct package."""
+import importlib
+
 import pytest
 
+# (chassis_symbol, source_module, source_symbol)
 EXPECTED_EXPORTS = [
-    ("aethon_chassis", "execute_transition"),
-    ("aethon_chassis", "init_telemetry"),
-    ("aethon_chassis", "shutdown_telemetry"),
-    ("aethon_chassis", "redis_from_url"),
-    ("aethon_chassis", "ConnectionConfig"),
-    ("aethon_chassis", "create_connection"),
-    ("aethon_chassis", "create_channel"),
-    ("aethon_chassis", "ResilientConnection"),
-    ("aethon_chassis", "AsyncResilientConnection"),
-    ("aethon_chassis", "create_async_channel"),
-    ("aethon_chassis", "healthcheck"),
-    ("aethon_chassis", "async_healthcheck"),
-    ("aethon_chassis", "HealthResult"),
-    ("aethon_chassis", "CircuitBreaker"),
-    ("aethon_chassis", "RuleRegistry"),
-    ("aethon_chassis", "HeartbeatLoop"),
-    ("aethon_chassis", "HeartbeatResult"),
-    ("aethon_chassis", "InvokerBase"),
-    ("aethon_chassis", "WorkerBase"),
-    ("aethon_chassis", "WorkerVerdict"),
-    ("aethon_chassis", "get_model"),
-    ("aethon_chassis", "GitLabClient"),
-    ("aethon_chassis", "parse_story_id"),
-    ("aethon_chassis", "extract_story_id"),
-    ("aethon_chassis", "story_id_from_labels"),
-    ("aethon_chassis", "story_id_from_branch"),
-    ("aethon_chassis", "parse_all_story_ids"),
-    ("aethon_chassis", "get_service_repo"),
-    ("aethon_chassis", "AsyncMessageHandler"),
-    ("aethon_chassis", "DLQRequired"),
-    ("aethon_chassis", "HandlerContext"),
-    ("aethon_chassis", "MessageHandler"),
-    ("aethon_chassis", "StreamHandler"),
-    ("aethon_chassis", "idempotent_consumer"),
-    ("aethon_chassis", "publish_with_trace_id"),
-    ("aethon_chassis", "validate_message"),
+    # State mutation (aethon_state_machine)
+    ("execute_transition", "aethon_state_machine", "execute_transition"),
+    ("StateMachineEngine", "aethon_state_machine", "StateMachineEngine"),
+    ("SchemaValidationError", "aethon_state_machine", "SchemaValidationError"),
+    # Observability (aethon.otel)
+    ("init_telemetry", "aethon.otel", "init_telemetry"),
+    ("shutdown_telemetry", "aethon.otel", "shutdown_telemetry"),
+    # Infrastructure (aethon.redis)
+    ("redis_from_url", "aethon.redis", "redis_from_url"),
+    # Transport (aethon.rabbitmq)
+    ("ConnectionConfig", "aethon.rabbitmq", "ConnectionConfig"),
+    ("create_connection", "aethon.rabbitmq", "create_connection"),
+    ("create_channel", "aethon.rabbitmq", "create_channel"),
+    ("ResilientConnection", "aethon.rabbitmq", "ResilientConnection"),
+    ("AsyncResilientConnection", "aethon.rabbitmq", "AsyncResilientConnection"),
+    ("create_async_channel", "aethon.rabbitmq", "create_async_channel"),
+    ("healthcheck", "aethon.rabbitmq", "healthcheck"),
+    ("async_healthcheck", "aethon.rabbitmq", "async_healthcheck"),
+    ("HealthResult", "aethon.rabbitmq", "HealthResult"),
+    # Resilience (aethon.circuit_breaker)
+    ("CircuitBreaker", "aethon.circuit_breaker", "CircuitBreaker"),
+    # Heartbeat (aethon.heartbeat)
+    ("HeartbeatLoop", "aethon.heartbeat", "HeartbeatLoop"),
+    ("HeartbeatResult", "aethon.heartbeat", "HeartbeatResult"),
+    # Rules (aethon_rule_registry)
+    ("RuleRegistry", "aethon_rule_registry", "RuleRegistry"),
+    # Idempotent consumer (aethon_idempotent_consumer)
+    ("idempotent_consumer", "aethon_idempotent_consumer", "idempotent_consumer"),
+    ("HandlerContext", "aethon_idempotent_consumer", "HandlerContext"),
+    ("MessageHandler", "aethon_idempotent_consumer", "MessageHandler"),
+    ("StreamHandler", "aethon_idempotent_consumer", "StreamHandler"),
+    ("AsyncMessageHandler", "aethon_idempotent_consumer", "AsyncMessageHandler"),
+    ("DLQRequired", "aethon_idempotent_consumer", "DLQRequired"),
+    # Idempotent producer (aethon_idempotent_producer)
+    ("publish_with_trace_id", "aethon_idempotent_producer", "publish_with_trace_id"),
+    ("validate_message", "aethon_idempotent_producer", "validate_message"),
 ]
 
 
-@pytest.mark.parametrize("module,symbol", EXPECTED_EXPORTS)
-def test_import(module, symbol):
-    mod = __import__(module, fromlist=[symbol])
-    assert hasattr(mod, symbol), f"{module}.{symbol} not found"
+def test_full_import():
+    """Full module import exercises all __init__.py lines sequentially — catches
+    import-order conflicts, circular transitive imports, module-level side effects."""
+    import aethon_chassis
+
+    assert len(aethon_chassis.__all__) == 27
+
+
+def test_all_matches_expected():
+    """__all__ and EXPECTED_EXPORTS must agree — single source of truth."""
+    import aethon_chassis
+
+    assert set(aethon_chassis.__all__) == {s for s, _, _ in EXPECTED_EXPORTS}
+
+
+@pytest.mark.parametrize(
+    "chassis_symbol,source_module,source_symbol", EXPECTED_EXPORTS
+)
+def test_import_exists(chassis_symbol, source_module, source_symbol):
+    """Every re-exported symbol resolves."""
+    import aethon_chassis
+
+    assert hasattr(
+        aethon_chassis, chassis_symbol
+    ), f"aethon_chassis.{chassis_symbol} not found"
+
+
+@pytest.mark.parametrize(
+    "chassis_symbol,source_module,source_symbol", EXPECTED_EXPORTS
+)
+def test_import_identity(chassis_symbol, source_module, source_symbol):
+    """Chassis re-export is the same object as the source package export.
+    This is the core contract: one import path, same object."""
+    import aethon_chassis
+
+    source_mod = importlib.import_module(source_module)
+    chassis_obj = getattr(aethon_chassis, chassis_symbol)
+    source_obj = getattr(source_mod, source_symbol)
+    assert chassis_obj is source_obj, (
+        f"aethon_chassis.{chassis_symbol} is not {source_module}.{source_symbol}"
+    )
