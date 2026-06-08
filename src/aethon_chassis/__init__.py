@@ -31,18 +31,12 @@ Packages not yet wired (added by future handoffs):
     - aethon-stream-consumer (HANDOFF-15)
     - aethon-template-pattern (HANDOFF-17)
 
-    New in 0.5.0:
-        # Database (schema-driven Postgres)
-        PoolConfig, PoolManager, SchemaDrivenTable,
-        create_pool, close_pool, migrate, discover_migrations,
-        startup, shutdown,
-
 Removed from chassis (pipeline-specific, not sidecar):
     - aethon-event-state — story parsing is pipeline domain
     - aethon-agent-protocol — pipeline agent model
     - aethon-gitlab — pipeline GitLab integration
 """
-__version__ = "0.5.0"
+__version__ = "0.4.0"
 
 # --- State mutation (flat namespace: aethon_state_machine) ---
 from aethon_state_machine import execute_transition, StateMachineEngine, SchemaValidationError
@@ -89,19 +83,6 @@ from aethon_idempotent_consumer import (
 )
 from aethon_idempotent_producer import publish_with_trace_id, validate_message
 
-# --- Database (flat namespace: aethon_schema_driven_postgres) ---
-from aethon_schema_driven_postgres import (
-    PoolConfig,
-    PoolManager,
-    SchemaDrivenTable,
-    close_pool,
-    create_pool,
-    discover_migrations,
-    migrate,
-    shutdown as db_shutdown,
-    startup as db_startup,
-)
-
 __all__ = [
     "execute_transition", "StateMachineEngine", "SchemaValidationError",
     "init_telemetry", "shutdown_telemetry",
@@ -121,13 +102,4 @@ __all__ = [
     "idempotent_consumer",
     "publish_with_trace_id",
     "validate_message",
-    "PoolConfig",
-    "PoolManager",
-    "SchemaDrivenTable",
-    "close_pool",
-    "create_pool",
-    "discover_migrations",
-    "migrate",
-    "db_shutdown",
-    "db_startup",
 ]
