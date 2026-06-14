@@ -9,7 +9,7 @@
       "source_file": "tests/test_no_code.py",
       "source_location": "L1",
       "id": "tests_test_no_code_py",
-      "community": 4,
+      "community": 6,
       "norm_label": "test_no_code.py"
     },
     {
@@ -18,7 +18,7 @@
       "source_file": "tests/test_no_code.py",
       "source_location": "L10",
       "id": "tests_test_no_code_test_init_is_imports_only",
-      "community": 4,
+      "community": 6,
       "norm_label": "test_init_is_imports_only()"
     },
     {
@@ -27,7 +27,7 @@
       "source_file": "tests/test_no_code.py",
       "source_location": "L1",
       "id": "tests_test_no_code_rationale_1",
-      "community": 4,
+      "community": 6,
       "norm_label": "chassis has zero logic \u2014 only imports, __version__, __all__, and docstrings."
     },
     {
@@ -36,7 +36,7 @@
       "source_file": "tests/test_version_consistency.py",
       "source_location": "L1",
       "id": "tests_test_version_consistency_py",
-      "community": 1,
+      "community": 3,
       "norm_label": "test_version_consistency.py"
     },
     {
@@ -45,7 +45,7 @@
       "source_file": "tests/test_version_consistency.py",
       "source_location": "L22",
       "id": "tests_test_version_consistency_chassis_requires",
-      "community": 1,
+      "community": 3,
       "norm_label": "_chassis_requires()"
     },
     {
@@ -54,7 +54,7 @@
       "source_file": "tests/test_version_consistency.py",
       "source_location": "L28",
       "id": "tests_test_version_consistency_test_canonical_matches_installed",
-      "community": 1,
+      "community": 3,
       "norm_label": "test_canonical_matches_installed()"
     },
     {
@@ -63,7 +63,7 @@
       "source_file": "tests/test_version_consistency.py",
       "source_location": "L1",
       "id": "tests_test_version_consistency_rationale_1",
-      "community": 1,
+      "community": 3,
       "norm_label": "brain/config/canonical.yaml versions match what's actually installed."
     },
     {
@@ -72,7 +72,7 @@
       "source_file": "tests/test_version_consistency.py",
       "source_location": "L23",
       "id": "tests_test_version_consistency_rationale_23",
-      "community": 1,
+      "community": 3,
       "norm_label": "return set of package names the chassis actually depends on."
     },
     {
@@ -88,7 +88,7 @@
       "label": "test_full_import()",
       "file_type": "code",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L47",
+      "source_location": "L48",
       "id": "tests_test_smoke_imports_test_full_import",
       "community": 0,
       "norm_label": "test_full_import()"
@@ -97,7 +97,7 @@
       "label": "test_all_matches_expected()",
       "file_type": "code",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L55",
+      "source_location": "L56",
       "id": "tests_test_smoke_imports_test_all_matches_expected",
       "community": 0,
       "norm_label": "test_all_matches_expected()"
@@ -106,7 +106,7 @@
       "label": "test_import_exists()",
       "file_type": "code",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L65",
+      "source_location": "L66",
       "id": "tests_test_smoke_imports_test_import_exists",
       "community": 0,
       "norm_label": "test_import_exists()"
@@ -115,7 +115,7 @@
       "label": "test_import_identity()",
       "file_type": "code",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L77",
+      "source_location": "L78",
       "id": "tests_test_smoke_imports_test_import_identity",
       "community": 0,
       "norm_label": "test_import_identity()"
@@ -133,8 +133,8 @@
       "label": "Full module import exercises all __init__.py lines sequentially \u2014 catches     im",
       "file_type": "rationale",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L48",
-      "id": "tests_test_smoke_imports_rationale_48",
+      "source_location": "L49",
+      "id": "tests_test_smoke_imports_rationale_49",
       "community": 0,
       "norm_label": "full module import exercises all __init__.py lines sequentially \u2014 catches     im"
     },
@@ -142,8 +142,8 @@
       "label": "__all__ and EXPECTED_EXPORTS must agree \u2014 single source of truth.",
       "file_type": "rationale",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L56",
-      "id": "tests_test_smoke_imports_rationale_56",
+      "source_location": "L57",
+      "id": "tests_test_smoke_imports_rationale_57",
       "community": 0,
       "norm_label": "__all__ and expected_exports must agree \u2014 single source of truth."
     },
@@ -151,8 +151,8 @@
       "label": "Every re-exported symbol resolves.",
       "file_type": "rationale",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L66",
-      "id": "tests_test_smoke_imports_rationale_66",
+      "source_location": "L67",
+      "id": "tests_test_smoke_imports_rationale_67",
       "community": 0,
       "norm_label": "every re-exported symbol resolves."
     },
@@ -160,8 +160,8 @@
       "label": "Chassis re-export is the same object as the source package export.     This is t",
       "file_type": "rationale",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L78",
-      "id": "tests_test_smoke_imports_rationale_78",
+      "source_location": "L79",
+      "id": "tests_test_smoke_imports_rationale_79",
       "community": 0,
       "norm_label": "chassis re-export is the same object as the source package export.     this is t"
     },
@@ -171,7 +171,7 @@
       "source_file": "tests/fixtures/lint_should_pass.py",
       "source_location": "L1",
       "id": "tests_fixtures_lint_should_pass_py",
-      "community": 6,
+      "community": 8,
       "norm_label": "lint_should_pass.py"
     },
     {
@@ -180,7 +180,7 @@
       "source_file": "tests/fixtures/lint_should_pass.py",
       "source_location": "L1",
       "id": "fixtures_lint_should_pass_rationale_1",
-      "community": 6,
+      "community": 8,
       "norm_label": "fixture: must pass all 3 chassis lint rules."
     },
     {
@@ -189,7 +189,7 @@
       "source_file": "tests/fixtures/lint_should_fail.py",
       "source_location": "L1",
       "id": "tests_fixtures_lint_should_fail_py",
-      "community": 7,
+      "community": 9,
       "norm_label": "lint_should_fail.py"
     },
     {
@@ -198,7 +198,7 @@
       "source_file": "tests/fixtures/lint_should_fail.py",
       "source_location": "L1",
       "id": "fixtures_lint_should_fail_rationale_1",
-      "community": 7,
+      "community": 9,
       "norm_label": "fixture: must trigger all 3 chassis lint rules."
     },
     {
@@ -207,7 +207,7 @@
       "source_file": "src/aethon_chassis/__init__.py",
       "source_location": "L1",
       "id": "src_aethon_chassis_init_py",
-      "community": 8,
+      "community": 10,
       "norm_label": "__init__.py"
     },
     {
@@ -216,8 +216,170 @@
       "source_file": "src/aethon_chassis/__init__.py",
       "source_location": "L1",
       "id": "aethon_chassis_init_rationale_1",
-      "community": 8,
+      "community": 10,
       "norm_label": "aethon-chassis: one install, all cross-cutting concerns.      from aethon_chassi"
+    },
+    {
+      "label": "CHANGELOG.md",
+      "file_type": "document",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L1",
+      "id": "changelog_md",
+      "community": 4,
+      "norm_label": "changelog.md"
+    },
+    {
+      "label": "Changelog",
+      "file_type": "document",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L1",
+      "id": "chassis_changelog_changelog",
+      "community": 4,
+      "norm_label": "changelog"
+    },
+    {
+      "label": "[0.1.0] \u2014 2026-05-29",
+      "file_type": "document",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L8",
+      "id": "chassis_changelog_0_1_0_2026_05_29",
+      "community": 4,
+      "norm_label": "[0.1.0] \u2014 2026-05-29"
+    },
+    {
+      "label": "Added",
+      "file_type": "document",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L10",
+      "id": "chassis_changelog_added",
+      "community": 4,
+      "norm_label": "added"
+    },
+    {
+      "label": "README.md",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "id": "readme_md",
+      "community": 1,
+      "norm_label": "readme.md"
+    },
+    {
+      "label": "aethon-chassis",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "id": "chassis_readme_aethon_chassis",
+      "community": 1,
+      "norm_label": "aethon-chassis"
+    },
+    {
+      "label": "Install",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L5",
+      "id": "chassis_readme_install",
+      "community": 1,
+      "norm_label": "install"
+    },
+    {
+      "label": "code:toml (# pixi.toml)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L7",
+      "id": "chassis_readme_codeblock_1",
+      "community": 1,
+      "norm_label": "code:toml (# pixi.toml)"
+    },
+    {
+      "label": "Usage",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L13",
+      "id": "chassis_readme_usage",
+      "community": 1,
+      "norm_label": "usage"
+    },
+    {
+      "label": "code:python (from aethon_chassis import ()",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L15",
+      "id": "chassis_readme_codeblock_2",
+      "community": 1,
+      "norm_label": "code:python (from aethon_chassis import ()"
+    },
+    {
+      "label": "code:python (from aethon_state_machine import EventStore, StoryHash  # ad)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L41",
+      "id": "chassis_readme_codeblock_3",
+      "community": 1,
+      "norm_label": "code:python (from aethon_state_machine import eventstore, storyhash  # ad)"
+    },
+    {
+      "label": "What's included (v0.1.0)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L45",
+      "id": "chassis_readme_what_s_included_v0_1_0",
+      "community": 1,
+      "norm_label": "what's included (v0.1.0)"
+    },
+    {
+      "label": "Version governance",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L59",
+      "id": "chassis_readme_version_governance",
+      "community": 1,
+      "norm_label": "version governance"
+    },
+    {
+      "label": "Dependency graph",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L63",
+      "id": "chassis_readme_dependency_graph",
+      "community": 1,
+      "norm_label": "dependency graph"
+    },
+    {
+      "label": "Full module import exercises all __init__.py lines sequentially \u2014 catches     im",
+      "file_type": "rationale",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L48",
+      "community": 0,
+      "norm_label": "full module import exercises all __init__.py lines sequentially \u2014 catches     im",
+      "id": "tests_test_smoke_imports_rationale_48"
+    },
+    {
+      "label": "__all__ and EXPECTED_EXPORTS must agree \u2014 single source of truth.",
+      "file_type": "rationale",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L56",
+      "community": 0,
+      "norm_label": "__all__ and expected_exports must agree \u2014 single source of truth.",
+      "id": "tests_test_smoke_imports_rationale_56"
+    },
+    {
+      "label": "Every re-exported symbol resolves.",
+      "file_type": "rationale",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L66",
+      "community": 0,
+      "norm_label": "every re-exported symbol resolves.",
+      "id": "tests_test_smoke_imports_rationale_66"
+    },
+    {
+      "label": "Chassis re-export is the same object as the source package export.     This is t",
+      "file_type": "rationale",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L78",
+      "community": 0,
+      "norm_label": "chassis re-export is the same object as the source package export.     this is t",
+      "id": "tests_test_smoke_imports_rationale_78"
     },
     {
       "label": "aethon-chassis Changelog",
@@ -228,9 +390,9 @@
       "captured_at": "2026-05-29",
       "author": null,
       "contributor": null,
-      "id": "changelog_aethon_chassis",
-      "community": 12,
-      "norm_label": "aethon-chassis changelog"
+      "community": 2,
+      "norm_label": "aethon-chassis changelog",
+      "id": "changelog_aethon_chassis"
     },
     {
       "label": "aethon-chassis README",
@@ -241,9 +403,9 @@
       "captured_at": "2026-05-29",
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_chassis",
       "community": 2,
-      "norm_label": "aethon-chassis readme"
+      "norm_label": "aethon-chassis readme",
+      "id": "readme_aethon_chassis"
     },
     {
       "label": "Service Chassis Pattern",
@@ -254,9 +416,9 @@
       "captured_at": "2026-05-29",
       "author": null,
       "contributor": null,
-      "id": "readme_chassis_pattern",
       "community": 2,
-      "norm_label": "service chassis pattern"
+      "norm_label": "service chassis pattern",
+      "id": "readme_chassis_pattern"
     },
     {
       "label": "aethon-redis (Tier 1)",
@@ -267,9 +429,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_redis",
-      "community": 15,
-      "norm_label": "aethon-redis (tier 1)"
+      "community": 13,
+      "norm_label": "aethon-redis (tier 1)",
+      "id": "readme_aethon_redis"
     },
     {
       "label": "aethon-state-machine (Tier 2)",
@@ -280,9 +442,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_state_machine",
-      "community": 13,
-      "norm_label": "aethon-state-machine (tier 2)"
+      "community": 16,
+      "norm_label": "aethon-state-machine (tier 2)",
+      "id": "readme_aethon_state_machine"
     },
     {
       "label": "aethon-agent-protocol (Tier 2)",
@@ -293,9 +455,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_agent_protocol",
-      "community": 3,
-      "norm_label": "aethon-agent-protocol (tier 2)"
+      "community": 5,
+      "norm_label": "aethon-agent-protocol (tier 2)",
+      "id": "readme_aethon_agent_protocol"
     },
     {
       "label": "aethon-circuit-breaker (Tier 2)",
@@ -306,9 +468,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_circuit_breaker",
-      "community": 14,
-      "norm_label": "aethon-circuit-breaker (tier 2)"
+      "community": 12,
+      "norm_label": "aethon-circuit-breaker (tier 2)",
+      "id": "readme_aethon_circuit_breaker"
     },
     {
       "label": "aethon-event-state (Tier 2)",
@@ -319,9 +481,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_event_state",
       "community": 2,
-      "norm_label": "aethon-event-state (tier 2)"
+      "norm_label": "aethon-event-state (tier 2)",
+      "id": "readme_aethon_event_state"
     },
     {
       "label": "aethon-heartbeat (Tier 2)",
@@ -332,9 +494,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_heartbeat",
-      "community": 11,
-      "norm_label": "aethon-heartbeat (tier 2)"
+      "community": 15,
+      "norm_label": "aethon-heartbeat (tier 2)",
+      "id": "readme_aethon_heartbeat"
     },
     {
       "label": "aethon-rule-registry (Tier 2)",
@@ -345,9 +507,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_rule_registry",
-      "community": 10,
-      "norm_label": "aethon-rule-registry (tier 2)"
+      "community": 11,
+      "norm_label": "aethon-rule-registry (tier 2)",
+      "id": "readme_aethon_rule_registry"
     },
     {
       "label": "aethon-gitlab (Tier 3)",
@@ -358,9 +520,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_gitlab",
-      "community": 9,
-      "norm_label": "aethon-gitlab (tier 3)"
+      "community": 14,
+      "norm_label": "aethon-gitlab (tier 3)",
+      "id": "readme_aethon_gitlab"
     },
     {
       "label": "aethon-otel-python (Tier 3)",
@@ -371,9 +533,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_otel_python",
-      "community": 5,
-      "norm_label": "aethon-otel-python (tier 3)"
+      "community": 7,
+      "norm_label": "aethon-otel-python (tier 3)",
+      "id": "readme_aethon_otel_python"
     },
     {
       "label": "ADR-058 Chassis Pattern",
@@ -384,9 +546,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_adr_058",
-      "community": 12,
-      "norm_label": "adr-058 chassis pattern"
+      "community": 2,
+      "norm_label": "adr-058 chassis pattern",
+      "id": "readme_adr_058"
     },
     {
       "label": "ADR-054 Canonical Version Pins",
@@ -397,9 +559,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_adr_054",
       "community": 2,
-      "norm_label": "adr-054 canonical version pins"
+      "norm_label": "adr-054 canonical version pins",
+      "id": "readme_adr_054"
     },
     {
       "label": "brain/config/canonical.yaml",
@@ -410,9 +572,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_canonical_yaml",
       "community": 2,
-      "norm_label": "brain/config/canonical.yaml"
+      "norm_label": "brain/config/canonical.yaml",
+      "id": "readme_canonical_yaml"
     },
     {
       "label": "execute_transition",
@@ -423,9 +585,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_execute_transition",
-      "community": 13,
-      "norm_label": "execute_transition"
+      "community": 16,
+      "norm_label": "execute_transition",
+      "id": "readme_execute_transition"
     },
     {
       "label": "redis_from_url",
@@ -436,9 +598,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_redis_from_url",
-      "community": 15,
-      "norm_label": "redis_from_url"
+      "community": 13,
+      "norm_label": "redis_from_url",
+      "id": "readme_redis_from_url"
     },
     {
       "label": "CircuitBreaker",
@@ -449,9 +611,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_circuitbreaker",
-      "community": 14,
-      "norm_label": "circuitbreaker"
+      "community": 12,
+      "norm_label": "circuitbreaker",
+      "id": "readme_circuitbreaker"
     },
     {
       "label": "InvokerBase",
@@ -462,9 +624,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_invokerbase",
-      "community": 3,
-      "norm_label": "invokerbase"
+      "community": 5,
+      "norm_label": "invokerbase",
+      "id": "readme_invokerbase"
     },
     {
       "label": "WorkerBase",
@@ -475,9 +637,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_workerbase",
-      "community": 3,
-      "norm_label": "workerbase"
+      "community": 5,
+      "norm_label": "workerbase",
+      "id": "readme_workerbase"
     },
     {
       "label": "WorkerVerdict",
@@ -488,9 +650,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_workerverdict",
-      "community": 3,
-      "norm_label": "workerverdict"
+      "community": 5,
+      "norm_label": "workerverdict",
+      "id": "readme_workerverdict"
     },
     {
       "label": "GitLabClient",
@@ -501,9 +663,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_gitlabclient",
-      "community": 9,
-      "norm_label": "gitlabclient"
+      "community": 14,
+      "norm_label": "gitlabclient",
+      "id": "readme_gitlabclient"
     },
     {
       "label": "RuleRegistry",
@@ -514,9 +676,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_ruleregistry",
-      "community": 10,
-      "norm_label": "ruleregistry"
+      "community": 11,
+      "norm_label": "ruleregistry",
+      "id": "readme_ruleregistry"
     },
     {
       "label": "init_tracer",
@@ -527,9 +689,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_init_tracer",
-      "community": 5,
-      "norm_label": "init_tracer"
+      "community": 7,
+      "norm_label": "init_tracer",
+      "id": "readme_init_tracer"
     },
     {
       "label": "configure_logging",
@@ -540,9 +702,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_configure_logging",
-      "community": 5,
-      "norm_label": "configure_logging"
+      "community": 7,
+      "norm_label": "configure_logging",
+      "id": "readme_configure_logging"
     },
     {
       "label": "HeartbeatLoop",
@@ -553,9 +715,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_heartbeatloop",
-      "community": 11,
-      "norm_label": "heartbeatloop"
+      "community": 15,
+      "norm_label": "heartbeatloop",
+      "id": "readme_heartbeatloop"
     }
   ],
   "links": [
@@ -565,9 +727,9 @@
       "source_file": "tests/test_no_code.py",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_no_code_py",
-      "target": "tests_test_no_code_test_init_is_imports_only",
-      "confidence_score": 1.0
+      "target": "tests_test_no_code_test_init_is_imports_only"
     },
     {
       "relation": "rationale_for",
@@ -575,9 +737,9 @@
       "source_file": "tests/test_no_code.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_no_code_rationale_1",
-      "target": "tests_test_no_code_py",
-      "confidence_score": 1.0
+      "target": "tests_test_no_code_py"
     },
     {
       "relation": "contains",
@@ -585,9 +747,9 @@
       "source_file": "tests/test_version_consistency.py",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_version_consistency_py",
-      "target": "tests_test_version_consistency_chassis_requires",
-      "confidence_score": 1.0
+      "target": "tests_test_version_consistency_chassis_requires"
     },
     {
       "relation": "contains",
@@ -595,9 +757,9 @@
       "source_file": "tests/test_version_consistency.py",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_version_consistency_py",
-      "target": "tests_test_version_consistency_test_canonical_matches_installed",
-      "confidence_score": 1.0
+      "target": "tests_test_version_consistency_test_canonical_matches_installed"
     },
     {
       "relation": "rationale_for",
@@ -605,9 +767,9 @@
       "source_file": "tests/test_version_consistency.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_version_consistency_rationale_1",
-      "target": "tests_test_version_consistency_py",
-      "confidence_score": 1.0
+      "target": "tests_test_version_consistency_py"
     },
     {
       "relation": "calls",
@@ -616,9 +778,9 @@
       "source_file": "tests/test_version_consistency.py",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_version_consistency_test_canonical_matches_installed",
-      "target": "tests_test_version_consistency_chassis_requires",
-      "confidence_score": 1.0
+      "target": "tests_test_version_consistency_chassis_requires"
     },
     {
       "relation": "rationale_for",
@@ -626,9 +788,9 @@
       "source_file": "tests/test_version_consistency.py",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_version_consistency_rationale_23",
-      "target": "tests_test_version_consistency_chassis_requires",
-      "confidence_score": 1.0
+      "target": "tests_test_version_consistency_chassis_requires"
     },
     {
       "relation": "contains",
@@ -636,9 +798,9 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L47",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_py",
-      "target": "tests_test_smoke_imports_test_full_import",
-      "confidence_score": 1.0
+      "target": "tests_test_smoke_imports_test_full_import"
     },
     {
       "relation": "contains",
@@ -646,9 +808,9 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L55",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_py",
-      "target": "tests_test_smoke_imports_test_all_matches_expected",
-      "confidence_score": 1.0
+      "target": "tests_test_smoke_imports_test_all_matches_expected"
     },
     {
       "relation": "contains",
@@ -656,9 +818,9 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L65",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_py",
-      "target": "tests_test_smoke_imports_test_import_exists",
-      "confidence_score": 1.0
+      "target": "tests_test_smoke_imports_test_import_exists"
     },
     {
       "relation": "contains",
@@ -666,9 +828,9 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L77",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_py",
-      "target": "tests_test_smoke_imports_test_import_identity",
-      "confidence_score": 1.0
+      "target": "tests_test_smoke_imports_test_import_identity"
     },
     {
       "relation": "rationale_for",
@@ -676,8 +838,18 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_1",
-      "target": "tests_test_smoke_imports_py",
+      "target": "tests_test_smoke_imports_py"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "tests_test_smoke_imports_rationale_49",
+      "target": "tests_test_smoke_imports_test_full_import",
       "confidence_score": 1.0
     },
     {
@@ -686,8 +858,18 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L48",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_48",
-      "target": "tests_test_smoke_imports_test_full_import",
+      "target": "tests_test_smoke_imports_test_full_import"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "tests_test_smoke_imports_rationale_57",
+      "target": "tests_test_smoke_imports_test_all_matches_expected",
       "confidence_score": 1.0
     },
     {
@@ -696,8 +878,18 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_56",
-      "target": "tests_test_smoke_imports_test_all_matches_expected",
+      "target": "tests_test_smoke_imports_test_all_matches_expected"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "tests_test_smoke_imports_rationale_67",
+      "target": "tests_test_smoke_imports_test_import_exists",
       "confidence_score": 1.0
     },
     {
@@ -706,8 +898,18 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L66",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_66",
-      "target": "tests_test_smoke_imports_test_import_exists",
+      "target": "tests_test_smoke_imports_test_import_exists"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "source": "tests_test_smoke_imports_rationale_79",
+      "target": "tests_test_smoke_imports_test_import_identity",
       "confidence_score": 1.0
     },
     {
@@ -716,9 +918,9 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L78",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_78",
-      "target": "tests_test_smoke_imports_test_import_identity",
-      "confidence_score": 1.0
+      "target": "tests_test_smoke_imports_test_import_identity"
     },
     {
       "relation": "rationale_for",
@@ -726,9 +928,9 @@
       "source_file": "tests/fixtures/lint_should_pass.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "fixtures_lint_should_pass_rationale_1",
-      "target": "tests_fixtures_lint_should_pass_py",
-      "confidence_score": 1.0
+      "target": "tests_fixtures_lint_should_pass_py"
     },
     {
       "relation": "rationale_for",
@@ -736,9 +938,9 @@
       "source_file": "tests/fixtures/lint_should_fail.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "fixtures_lint_should_fail_rationale_1",
-      "target": "tests_fixtures_lint_should_fail_py",
-      "confidence_score": 1.0
+      "target": "tests_fixtures_lint_should_fail_py"
     },
     {
       "relation": "rationale_for",
@@ -746,8 +948,128 @@
       "source_file": "src/aethon_chassis/__init__.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_chassis_init_rationale_1",
-      "target": "src_aethon_chassis_init_py",
+      "target": "src_aethon_chassis_init_py"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "changelog_md",
+      "target": "chassis_changelog_changelog",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "chassis_changelog_changelog",
+      "target": "chassis_changelog_0_1_0_2026_05_29",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "chassis_changelog_0_1_0_2026_05_29",
+      "target": "chassis_changelog_added",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "readme_md",
+      "target": "chassis_readme_aethon_chassis",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "chassis_readme_aethon_chassis",
+      "target": "chassis_readme_install",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "chassis_readme_aethon_chassis",
+      "target": "chassis_readme_usage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "chassis_readme_aethon_chassis",
+      "target": "chassis_readme_what_s_included_v0_1_0",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "chassis_readme_aethon_chassis",
+      "target": "chassis_readme_version_governance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "chassis_readme_aethon_chassis",
+      "target": "chassis_readme_dependency_graph",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "chassis_readme_install",
+      "target": "chassis_readme_codeblock_1",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "chassis_readme_usage",
+      "target": "chassis_readme_codeblock_2",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "chassis_readme_usage",
+      "target": "chassis_readme_codeblock_3",
       "confidence_score": 1.0
     },
     {
@@ -1022,5 +1344,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "c920d02beceeca744d613ce76c4d59078aea0e68"
+  "built_at_commit": "1e1a44dc56eaed986174f67589a86bd74469d341"
 }
