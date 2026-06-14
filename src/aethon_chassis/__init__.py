@@ -24,19 +24,20 @@ aethon-chassis: One install, all cross-cutting concerns.
         AsyncMessageHandler, DLQRequired,
         # Idempotent producer
         publish_with_trace_id, validate_message,
+        # Template Method pattern
+        TemplateMethod, AsyncTemplateMethod,
     )
 
 Packages not yet wired (added by future handoffs):
     - aethon-schema-validator (HANDOFF-16)
     - aethon-stream-consumer (HANDOFF-15)
-    - aethon-template-pattern (HANDOFF-17)
 
 Removed from chassis (pipeline-specific, not sidecar):
     - aethon-event-state — story parsing is pipeline domain
     - aethon-agent-protocol — pipeline agent model
     - aethon-gitlab — pipeline GitLab integration
 """
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 # --- State mutation (flat namespace: aethon_state_machine) ---
 from aethon_state_machine import execute_transition, StateMachineEngine, SchemaValidationError
@@ -83,6 +84,9 @@ from aethon_idempotent_consumer import (
 )
 from aethon_idempotent_producer import publish_with_trace_id, validate_message
 
+# --- Template Method pattern (flat namespace: aethon_template_pattern) ---
+from aethon_template_pattern import AsyncTemplateMethod, TemplateMethod
+
 __all__ = [
     "execute_transition", "StateMachineEngine", "SchemaValidationError",
     "init_telemetry", "shutdown_telemetry",
@@ -102,4 +106,6 @@ __all__ = [
     "idempotent_consumer",
     "publish_with_trace_id",
     "validate_message",
+    "AsyncTemplateMethod",
+    "TemplateMethod",
 ]
