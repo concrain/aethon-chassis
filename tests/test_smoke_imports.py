@@ -42,6 +42,9 @@ EXPECTED_EXPORTS = [
     # Idempotent producer (aethon_idempotent_producer)
     ("publish_with_trace_id", "aethon_idempotent_producer", "publish_with_trace_id"),
     ("validate_message", "aethon_idempotent_producer", "validate_message"),
+    # Template Method pattern (aethon_template_pattern)
+    ("TemplateMethod", "aethon_template_pattern", "TemplateMethod"),
+    ("AsyncTemplateMethod", "aethon_template_pattern", "AsyncTemplateMethod"),
 ]
 
 
@@ -50,7 +53,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 28
+    assert len(aethon_chassis.__all__) == 30
 
 
 def test_all_matches_expected():
