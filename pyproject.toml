@@ -12,6 +12,7 @@ dependencies = [
     "aethon-redis",
     # Tier 1 — Transport
     "aethon-rabbitmq[all]",
+    "aethon-stream-consumer",
     # Tier 2 — Core patterns
     "aethon-state-machine",
     "aethon-circuit-breaker",

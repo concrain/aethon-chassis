@@ -44,6 +44,7 @@ environments:
       - pypi: ../rule-registry
       - pypi: ../schema-validator
       - pypi: ../state-machine
+      - pypi: ../stream-consumer
       - pypi: ../template-pattern
       - pypi: https://files.pythonhosted.org/packages/04/24/b7721e4845c2f162d26f50521b825fb061bc0a5afcf9a386840f23ea19fa/PyYAML-6.0.2-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/0c/c3/44f3fbbfa403ea2a7c779186dc20772604442dde72947e7d01069cbe98e3/pycparser-3.0-py3-none-any.whl
@@ -138,6 +139,7 @@ environments:
       - pypi: ../rule-registry
       - pypi: ../schema-validator
       - pypi: ../state-machine
+      - pypi: ../stream-consumer
       - pypi: ../template-pattern
       - pypi: https://files.pythonhosted.org/packages/04/19/21a9806eb8240e174fd1ab0cd5b9aa948bb0e05c2f2f55f9d5d7405e6d08/grpcio-1.80.0-cp313-cp313-macosx_11_0_universal2.whl
       - pypi: https://files.pythonhosted.org/packages/05/66/da974431624bf3b49f6ee1f9543c02d929ff1cba78b0d5a79c38cf21f744/ruff-0.15.15-py3-none-macosx_10_12_x86_64.whl
@@ -226,6 +228,7 @@ environments:
       - pypi: ../rule-registry
       - pypi: ../schema-validator
       - pypi: ../state-machine
+      - pypi: ../stream-consumer
       - pypi: ../template-pattern
       - pypi: https://files.pythonhosted.org/packages/04/19/21a9806eb8240e174fd1ab0cd5b9aa948bb0e05c2f2f55f9d5d7405e6d08/grpcio-1.80.0-cp313-cp313-macosx_11_0_universal2.whl
       - pypi: https://files.pythonhosted.org/packages/0d/fe/6bea5c9162869c5beba5d9c8abbed835ec85bf1ec1fba05a3822325c45f3/build-1.5.0-py3-none-any.whl
@@ -841,6 +844,7 @@ packages:
   requires_dist:
   - aethon-redis
   - aethon-rabbitmq[all]
+  - aethon-stream-consumer
   - aethon-state-machine
   - aethon-circuit-breaker
   - aethon-heartbeat
@@ -919,6 +923,11 @@ packages:
   - aethon-rule-registry>=0.1.0
   - aethon-circuit-breaker>=1.1.2
   - pyyaml>=6.0
+  requires_python: ==3.13.*
+- pypi: ../stream-consumer
+  name: aethon-stream-consumer
+  requires_dist:
+  - redis>=7.0,<8
   requires_python: ==3.13.*
 - pypi: ../template-pattern
   name: aethon-template-pattern

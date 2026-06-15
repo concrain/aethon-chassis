@@ -25,6 +25,14 @@ EXPECTED_EXPORTS = [
     ("async_healthcheck", "aethon.rabbitmq", "async_healthcheck"),
     ("HealthResult", "aethon.rabbitmq", "HealthResult"),
     ("reconnectable_exceptions", "aethon.rabbitmq", "reconnectable_exceptions"),
+    # Transport — Redis Streams (aethon.stream_consumer)
+    ("StreamConsumer", "aethon.stream_consumer", "StreamConsumer"),
+    ("ConsumerConfig", "aethon.stream_consumer", "ConsumerConfig"),
+    ("StreamEntry", "aethon.stream_consumer", "StreamEntry"),
+    ("EntryHandler", "aethon.stream_consumer", "EntryHandler"),
+    ("bootstrap_groups", "aethon.stream_consumer", "bootstrap_groups"),
+    ("pel_reclaim", "aethon.stream_consumer", "pel_reclaim"),
+    ("decode_entry", "aethon.stream_consumer", "decode_entry"),
     # Resilience (aethon.circuit_breaker)
     ("CircuitBreaker", "aethon.circuit_breaker", "CircuitBreaker"),
     # Heartbeat (aethon.heartbeat)
@@ -69,7 +77,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 44
+    assert len(aethon_chassis.__all__) == 51
 
 
 def test_all_matches_expected():

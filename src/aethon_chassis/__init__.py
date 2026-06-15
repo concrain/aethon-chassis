@@ -8,11 +8,14 @@ aethon-chassis: One install, all cross-cutting concerns.
         init_telemetry, shutdown_telemetry,
         # Infrastructure
         redis_from_url,
-        # Transport
+        # Transport — RabbitMQ
         ConnectionConfig, create_connection, create_channel,
         ResilientConnection, AsyncResilientConnection,
         create_async_channel, healthcheck, async_healthcheck, HealthResult,
         reconnectable_exceptions,
+        # Transport — Redis Streams
+        StreamConsumer, ConsumerConfig, StreamEntry, EntryHandler,
+        bootstrap_groups, pel_reclaim, decode_entry,
         # Resilience
         CircuitBreaker,
         # Heartbeat
@@ -35,9 +38,6 @@ aethon-chassis: One install, all cross-cutting concerns.
         startup, shutdown, healthcheck as pg_healthcheck,
         create_pool, close_pool, migrate, discover_migrations,
     )
-
-Packages not yet wired (added by future handoffs):
-    - aethon-stream-consumer (HANDOFF-15)
 
 Removed from chassis (pipeline-specific, not sidecar):
     - aethon-event-state — story parsing is pipeline domain
@@ -67,6 +67,17 @@ from aethon.rabbitmq import (
     create_connection,
     healthcheck,
     reconnectable_exceptions,
+)
+
+# --- Transport — Redis Streams (namespace: aethon.stream_consumer) ---
+from aethon.stream_consumer import (
+    ConsumerConfig,
+    EntryHandler,
+    StreamConsumer,
+    StreamEntry,
+    bootstrap_groups,
+    decode_entry,
+    pel_reclaim,
 )
 
 # --- Resilience (namespace: aethon.circuit_breaker) ---
@@ -120,6 +131,13 @@ __all__ = [
     "ResilientConnection", "AsyncResilientConnection",
     "create_async_channel", "healthcheck", "async_healthcheck", "HealthResult",
     "reconnectable_exceptions",
+    "StreamConsumer",
+    "ConsumerConfig",
+    "StreamEntry",
+    "EntryHandler",
+    "bootstrap_groups",
+    "pel_reclaim",
+    "decode_entry",
     "CircuitBreaker",
     "HeartbeatLoop", "HeartbeatResult",
     "RuleRegistry",
