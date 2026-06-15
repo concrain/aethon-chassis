@@ -19,6 +19,7 @@ aethon-idempotent-producer = { path = "../idempotent-producer", editable = true 
 aethon-otel-python = { path = "../otel/contract", editable = true }
 aethon-schema-validator = { path = "../schema-validator", editable = true }
 aethon-template-pattern = { path = "../template-pattern", editable = true }
+aethon-schema-driven-postgres = { path = "../../db/schema-driven", editable = true }
 redis = "==7.4.0"
 
 [tasks]

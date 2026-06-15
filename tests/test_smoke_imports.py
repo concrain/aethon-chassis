@@ -49,6 +49,18 @@ EXPECTED_EXPORTS = [
     ("validate", "aethon_schema_validator", "validate"),
     ("load_schema", "aethon_schema_validator", "load_schema"),
     ("ValidationResult", "aethon_schema_validator", "ValidationResult"),
+    # Postgres (aethon_schema_driven_postgres)
+    ("PoolManager", "aethon_schema_driven_postgres", "PoolManager"),
+    ("PoolConfig", "aethon_schema_driven_postgres", "PoolConfig"),
+    ("PoolStatus", "aethon_schema_driven_postgres", "PoolStatus"),
+    ("SchemaDrivenTable", "aethon_schema_driven_postgres", "SchemaDrivenTable"),
+    ("close_pool", "aethon_schema_driven_postgres", "close_pool"),
+    ("create_pool", "aethon_schema_driven_postgres", "create_pool"),
+    ("discover_migrations", "aethon_schema_driven_postgres", "discover_migrations"),
+    ("migrate", "aethon_schema_driven_postgres", "migrate"),
+    ("shutdown", "aethon_schema_driven_postgres", "shutdown"),
+    ("startup", "aethon_schema_driven_postgres", "startup"),
+    ("pg_healthcheck", "aethon_schema_driven_postgres", "healthcheck"),
 ]
 
 
@@ -57,7 +69,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 33
+    assert len(aethon_chassis.__all__) == 44
 
 
 def test_all_matches_expected():

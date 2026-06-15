@@ -30,6 +30,12 @@ aethon-chassis: One install, all cross-cutting concerns.
         validate, load_schema, ValidationResult,
     )
 
+    # Postgres (schema-driven)
+        PoolManager, PoolConfig, SchemaDrivenTable,
+        startup, shutdown, healthcheck as pg_healthcheck,
+        create_pool, close_pool, migrate, discover_migrations,
+    )
+
 Packages not yet wired (added by future handoffs):
     - aethon-stream-consumer (HANDOFF-15)
 
@@ -91,6 +97,21 @@ from aethon_template_pattern import AsyncTemplateMethod, TemplateMethod
 # --- Schema validation (flat namespace: aethon_schema_validator) ---
 from aethon_schema_validator import ValidationResult, load_schema, validate
 
+# --- Postgres (flat namespace: aethon_schema_driven_postgres) ---
+from aethon_schema_driven_postgres import (
+    PoolManager,
+    PoolConfig,
+    PoolStatus,
+    SchemaDrivenTable,
+    close_pool,
+    create_pool,
+    discover_migrations,
+    migrate,
+    shutdown,
+    startup,
+)
+from aethon_schema_driven_postgres import healthcheck as pg_healthcheck
+
 __all__ = [
     "execute_transition", "StateMachineEngine", "SchemaValidationError",
     "init_telemetry", "shutdown_telemetry",
@@ -115,4 +136,15 @@ __all__ = [
     "validate",
     "load_schema",
     "ValidationResult",
+    "PoolManager",
+    "PoolConfig",
+    "PoolStatus",
+    "SchemaDrivenTable",
+    "close_pool",
+    "create_pool",
+    "discover_migrations",
+    "migrate",
+    "shutdown",
+    "startup",
+    "pg_healthcheck",
 ]
