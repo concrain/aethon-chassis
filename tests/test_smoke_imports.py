@@ -45,6 +45,10 @@ EXPECTED_EXPORTS = [
     # Template Method pattern (aethon_template_pattern)
     ("TemplateMethod", "aethon_template_pattern", "TemplateMethod"),
     ("AsyncTemplateMethod", "aethon_template_pattern", "AsyncTemplateMethod"),
+    # Schema validation (aethon_schema_validator)
+    ("validate", "aethon_schema_validator", "validate"),
+    ("load_schema", "aethon_schema_validator", "load_schema"),
+    ("ValidationResult", "aethon_schema_validator", "ValidationResult"),
 ]
 
 
@@ -53,7 +57,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 30
+    assert len(aethon_chassis.__all__) == 33
 
 
 def test_all_matches_expected():

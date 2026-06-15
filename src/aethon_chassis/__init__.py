@@ -26,10 +26,11 @@ aethon-chassis: One install, all cross-cutting concerns.
         publish_with_trace_id, validate_message,
         # Template Method pattern
         TemplateMethod, AsyncTemplateMethod,
+        # Schema validation
+        validate, load_schema, ValidationResult,
     )
 
 Packages not yet wired (added by future handoffs):
-    - aethon-schema-validator (HANDOFF-16)
     - aethon-stream-consumer (HANDOFF-15)
 
 Removed from chassis (pipeline-specific, not sidecar):
@@ -37,7 +38,7 @@ Removed from chassis (pipeline-specific, not sidecar):
     - aethon-agent-protocol — pipeline agent model
     - aethon-gitlab — pipeline GitLab integration
 """
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 # --- State mutation (flat namespace: aethon_state_machine) ---
 from aethon_state_machine import execute_transition, StateMachineEngine, SchemaValidationError
@@ -87,6 +88,9 @@ from aethon_idempotent_producer import publish_with_trace_id, validate_message
 # --- Template Method pattern (flat namespace: aethon_template_pattern) ---
 from aethon_template_pattern import AsyncTemplateMethod, TemplateMethod
 
+# --- Schema validation (flat namespace: aethon_schema_validator) ---
+from aethon_schema_validator import ValidationResult, load_schema, validate
+
 __all__ = [
     "execute_transition", "StateMachineEngine", "SchemaValidationError",
     "init_telemetry", "shutdown_telemetry",
@@ -108,4 +112,7 @@ __all__ = [
     "validate_message",
     "AsyncTemplateMethod",
     "TemplateMethod",
+    "validate",
+    "load_schema",
+    "ValidationResult",
 ]
