@@ -16,7 +16,7 @@ aethon-heartbeat = { path = "../heartbeat", editable = true }
 aethon-rule-registry = { path = "../rule-registry", editable = true }
 aethon-idempotent-consumer = { path = "../idempotent-consumer", editable = true }
 aethon-idempotent-producer = { path = "../idempotent-producer", editable = true }
-aethon-otel-python = { path = "../otel/contract", editable = true }
+aethon-otel-python = { path = "../otel", editable = true }
 aethon-schema-validator = { path = "../schema-validator", editable = true }
 aethon-template-pattern = { path = "../template-pattern", editable = true }
 aethon-stream-consumer = { path = "../stream-consumer", editable = true }
