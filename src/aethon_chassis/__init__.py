@@ -44,7 +44,7 @@ Removed from chassis (pipeline-specific, not sidecar):
     - aethon-agent-protocol — pipeline agent model
     - aethon-gitlab — pipeline GitLab integration
 """
-__version__ = "0.6.0"
+__version__ = "1.0.0"
 
 # --- State mutation (flat namespace: aethon_state_machine) ---
 from aethon_state_machine import execute_transition, StateMachineEngine, SchemaValidationError

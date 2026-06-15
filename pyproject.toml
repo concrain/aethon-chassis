@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aethon-chassis"
-version = "0.6.0"
+version = "1.0.0"
 description = "Service chassis — one install, all cross-cutting concerns"
 requires-python = "==3.13.*"
 dependencies = [
@@ -26,6 +26,8 @@ dependencies = [
     "aethon-otel-python",
     # Tier 3 — Validation
     "aethon-schema-validator",
+    # Tier 3 — Database
+    "aethon-schema-driven-postgres",
 ]
 
 [tool.hatch.build.targets.wheel]
