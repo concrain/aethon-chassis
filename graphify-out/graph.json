@@ -4,76 +4,364 @@
   "graph": {},
   "nodes": [
     {
+      "label": "test_schema_validator_integration.py",
+      "file_type": "code",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L1",
+      "id": "tests_test_schema_validator_integration_py",
+      "community": 1,
+      "norm_label": "test_schema_validator_integration.py"
+    },
+    {
+      "label": "simple_schema()",
+      "file_type": "code",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L15",
+      "id": "tests_test_schema_validator_integration_simple_schema",
+      "community": 1,
+      "norm_label": "simple_schema()"
+    },
+    {
+      "label": "TestChassisSchemaValidatorIntegration",
+      "file_type": "code",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L33",
+      "id": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
+      "community": 1,
+      "norm_label": "testchassisschemavalidatorintegration"
+    },
+    {
+      "label": ".test_imports_resolve()",
+      "file_type": "code",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L36",
+      "id": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_imports_resolve",
+      "community": 1,
+      "norm_label": ".test_imports_resolve()"
+    },
+    {
+      "label": ".test_valid_data_passes()",
+      "file_type": "code",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L44",
+      "id": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_valid_data_passes",
+      "community": 1,
+      "norm_label": ".test_valid_data_passes()"
+    },
+    {
+      "label": ".test_invalid_data_fails()",
+      "file_type": "code",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L56",
+      "id": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_invalid_data_fails",
+      "community": 1,
+      "norm_label": ".test_invalid_data_fails()"
+    },
+    {
+      "label": ".test_missing_required_field()",
+      "file_type": "code",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L67",
+      "id": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_missing_required_field",
+      "community": 1,
+      "norm_label": ".test_missing_required_field()"
+    },
+    {
+      "label": ".test_extra_field_rejected()",
+      "file_type": "code",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L77",
+      "id": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_extra_field_rejected",
+      "community": 1,
+      "norm_label": ".test_extra_field_rejected()"
+    },
+    {
+      "label": ".test_identity_with_source_package()",
+      "file_type": "code",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L86",
+      "id": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_identity_with_source_package",
+      "community": 1,
+      "norm_label": ".test_identity_with_source_package()"
+    },
+    {
+      "label": "Integration test: schema-validator through chassis import path.  Verifies that v",
+      "file_type": "rationale",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L1",
+      "id": "tests_test_schema_validator_integration_rationale_1",
+      "community": 1,
+      "norm_label": "integration test: schema-validator through chassis import path.  verifies that v"
+    },
+    {
+      "label": "Create a minimal JSON Schema file for testing.",
+      "file_type": "rationale",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L16",
+      "id": "tests_test_schema_validator_integration_rationale_16",
+      "community": 1,
+      "norm_label": "create a minimal json schema file for testing."
+    },
+    {
+      "label": "Validate good/bad data through the chassis import path.",
+      "file_type": "rationale",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L34",
+      "id": "tests_test_schema_validator_integration_rationale_34",
+      "community": 1,
+      "norm_label": "validate good/bad data through the chassis import path."
+    },
+    {
+      "label": "validate, load_schema, ValidationResult importable from chassis.",
+      "file_type": "rationale",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L37",
+      "id": "tests_test_schema_validator_integration_rationale_37",
+      "community": 1,
+      "norm_label": "validate, load_schema, validationresult importable from chassis."
+    },
+    {
+      "label": "Good data returns valid=True through chassis path.",
+      "file_type": "rationale",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L45",
+      "id": "tests_test_schema_validator_integration_rationale_45",
+      "community": 1,
+      "norm_label": "good data returns valid=true through chassis path."
+    },
+    {
+      "label": "Bad data returns valid=False with error messages through chassis path.",
+      "file_type": "rationale",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L57",
+      "id": "tests_test_schema_validator_integration_rationale_57",
+      "community": 1,
+      "norm_label": "bad data returns valid=false with error messages through chassis path."
+    },
+    {
+      "label": "Missing required field is caught through chassis path.",
+      "file_type": "rationale",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L68",
+      "id": "tests_test_schema_validator_integration_rationale_68",
+      "community": 1,
+      "norm_label": "missing required field is caught through chassis path."
+    },
+    {
+      "label": "Additional properties are rejected through chassis path.",
+      "file_type": "rationale",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L78",
+      "id": "tests_test_schema_validator_integration_rationale_78",
+      "community": 1,
+      "norm_label": "additional properties are rejected through chassis path."
+    },
+    {
+      "label": "Chassis re-exports are the same objects as source package exports.",
+      "file_type": "rationale",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L87",
+      "id": "tests_test_schema_validator_integration_rationale_87",
+      "community": 1,
+      "norm_label": "chassis re-exports are the same objects as source package exports."
+    },
+    {
       "label": "test_no_code.py",
       "file_type": "code",
-      "source_file": "tests/test_no_code.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_no_code.py",
       "source_location": "L1",
-      "id": "tests_test_no_code_py",
-      "community": 4,
+      "id": "users_concrain_aethon_infra_api_chassis_tests_test_no_code_py",
+      "community": 6,
       "norm_label": "test_no_code.py"
     },
     {
       "label": "test_init_is_imports_only()",
       "file_type": "code",
-      "source_file": "tests/test_no_code.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_no_code.py",
       "source_location": "L10",
       "id": "tests_test_no_code_test_init_is_imports_only",
-      "community": 4,
+      "community": 6,
       "norm_label": "test_init_is_imports_only()"
     },
     {
       "label": "Chassis has zero logic \u2014 only imports, __version__, __all__, and docstrings.",
       "file_type": "rationale",
-      "source_file": "tests/test_no_code.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_no_code.py",
       "source_location": "L1",
       "id": "tests_test_no_code_rationale_1",
-      "community": 4,
+      "community": 6,
       "norm_label": "chassis has zero logic \u2014 only imports, __version__, __all__, and docstrings."
     },
     {
       "label": "test_version_consistency.py",
       "file_type": "code",
-      "source_file": "tests/test_version_consistency.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_version_consistency.py",
       "source_location": "L1",
-      "id": "tests_test_version_consistency_py",
-      "community": 1,
+      "id": "users_concrain_aethon_infra_api_chassis_tests_test_version_consistency_py",
+      "community": 5,
       "norm_label": "test_version_consistency.py"
     },
     {
       "label": "_chassis_requires()",
       "file_type": "code",
-      "source_file": "tests/test_version_consistency.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_version_consistency.py",
       "source_location": "L22",
       "id": "tests_test_version_consistency_chassis_requires",
-      "community": 1,
+      "community": 5,
       "norm_label": "_chassis_requires()"
     },
     {
       "label": "test_canonical_matches_installed()",
       "file_type": "code",
-      "source_file": "tests/test_version_consistency.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_version_consistency.py",
       "source_location": "L28",
       "id": "tests_test_version_consistency_test_canonical_matches_installed",
-      "community": 1,
+      "community": 5,
       "norm_label": "test_canonical_matches_installed()"
     },
     {
       "label": "brain/config/canonical.yaml versions match what's actually installed.",
       "file_type": "rationale",
-      "source_file": "tests/test_version_consistency.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_version_consistency.py",
       "source_location": "L1",
       "id": "tests_test_version_consistency_rationale_1",
-      "community": 1,
+      "community": 5,
       "norm_label": "brain/config/canonical.yaml versions match what's actually installed."
     },
     {
       "label": "Return set of package names the chassis actually depends on.",
       "file_type": "rationale",
-      "source_file": "tests/test_version_consistency.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_version_consistency.py",
       "source_location": "L23",
       "id": "tests_test_version_consistency_rationale_23",
-      "community": 1,
+      "community": 5,
       "norm_label": "return set of package names the chassis actually depends on."
+    },
+    {
+      "label": "test_template_pattern_integration.py",
+      "file_type": "code",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L1",
+      "id": "tests_test_template_pattern_integration_py",
+      "community": 2,
+      "norm_label": "test_template_pattern_integration.py"
+    },
+    {
+      "label": "TestChassisTemplateMethodIntegration",
+      "file_type": "code",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L18",
+      "id": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
+      "community": 2,
+      "norm_label": "testchassistemplatemethodintegration"
+    },
+    {
+      "label": ".test_full_sequence_sync()",
+      "file_type": "code",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L21",
+      "id": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_sync",
+      "community": 2,
+      "norm_label": ".test_full_sequence_sync()"
+    },
+    {
+      "label": ".test_subclass_cannot_skip_steps_sync()",
+      "file_type": "code",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L44",
+      "id": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_sync",
+      "community": 2,
+      "norm_label": ".test_subclass_cannot_skip_steps_sync()"
+    },
+    {
+      "label": ".test_full_sequence_async()",
+      "file_type": "code",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L60",
+      "id": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_async",
+      "community": 2,
+      "norm_label": ".test_full_sequence_async()"
+    },
+    {
+      "label": ".test_subclass_cannot_skip_steps_async()",
+      "file_type": "code",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L83",
+      "id": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_async",
+      "community": 2,
+      "norm_label": ".test_subclass_cannot_skip_steps_async()"
+    },
+    {
+      "label": ".test_identity_with_source_package()",
+      "file_type": "code",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L96",
+      "id": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_identity_with_source_package",
+      "community": 2,
+      "norm_label": ".test_identity_with_source_package()"
+    },
+    {
+      "label": "Integration test: template-pattern through chassis import path.  Verifies that T",
+      "file_type": "rationale",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L1",
+      "id": "tests_test_template_pattern_integration_rationale_1",
+      "community": 2,
+      "norm_label": "integration test: template-pattern through chassis import path.  verifies that t"
+    },
+    {
+      "label": "Full-sequence and skip-prevention tests through chassis import path.",
+      "file_type": "rationale",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L19",
+      "id": "tests_test_template_pattern_integration_rationale_19",
+      "community": 2,
+      "norm_label": "full-sequence and skip-prevention tests through chassis import path."
+    },
+    {
+      "label": "setup -> execute -> teardown called in order via chassis import.",
+      "file_type": "rationale",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L22",
+      "id": "tests_test_template_pattern_integration_rationale_22",
+      "community": 2,
+      "norm_label": "setup -> execute -> teardown called in order via chassis import."
+    },
+    {
+      "label": "Incomplete subclass raises TypeError at instantiation via chassis import.",
+      "file_type": "rationale",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L45",
+      "id": "tests_test_template_pattern_integration_rationale_45",
+      "community": 2,
+      "norm_label": "incomplete subclass raises typeerror at instantiation via chassis import."
+    },
+    {
+      "label": "setup -> execute -> teardown called in order via chassis import (async).",
+      "file_type": "rationale",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L61",
+      "id": "tests_test_template_pattern_integration_rationale_61",
+      "community": 2,
+      "norm_label": "setup -> execute -> teardown called in order via chassis import (async)."
+    },
+    {
+      "label": "Incomplete async subclass raises TypeError at instantiation via chassis import.",
+      "file_type": "rationale",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L84",
+      "id": "tests_test_template_pattern_integration_rationale_84",
+      "community": 2,
+      "norm_label": "incomplete async subclass raises typeerror at instantiation via chassis import."
+    },
+    {
+      "label": "Chassis re-exports are the same objects as source package exports.",
+      "file_type": "rationale",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L97",
+      "id": "tests_test_template_pattern_integration_rationale_97",
+      "community": 2,
+      "norm_label": "chassis re-exports are the same objects as source package exports."
     },
     {
       "label": "test_smoke_imports.py",
@@ -81,43 +369,43 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L1",
       "id": "tests_test_smoke_imports_py",
-      "community": 0,
+      "community": 3,
       "norm_label": "test_smoke_imports.py"
     },
     {
       "label": "test_full_import()",
       "file_type": "code",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L51",
+      "source_location": "L75",
       "id": "tests_test_smoke_imports_test_full_import",
-      "community": 0,
+      "community": 3,
       "norm_label": "test_full_import()"
     },
     {
       "label": "test_all_matches_expected()",
       "file_type": "code",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L59",
+      "source_location": "L83",
       "id": "tests_test_smoke_imports_test_all_matches_expected",
-      "community": 0,
+      "community": 3,
       "norm_label": "test_all_matches_expected()"
     },
     {
       "label": "test_import_exists()",
       "file_type": "code",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L69",
+      "source_location": "L93",
       "id": "tests_test_smoke_imports_test_import_exists",
-      "community": 0,
+      "community": 3,
       "norm_label": "test_import_exists()"
     },
     {
       "label": "test_import_identity()",
       "file_type": "code",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L81",
+      "source_location": "L105",
       "id": "tests_test_smoke_imports_test_import_identity",
-      "community": 0,
+      "community": 3,
       "norm_label": "test_import_identity()"
     },
     {
@@ -126,79 +414,79 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L1",
       "id": "tests_test_smoke_imports_rationale_1",
-      "community": 0,
+      "community": 3,
       "norm_label": "every re-exported symbol must resolve to the correct object from the correct pac"
     },
     {
       "label": "Full module import exercises all __init__.py lines sequentially \u2014 catches     im",
       "file_type": "rationale",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L52",
-      "id": "tests_test_smoke_imports_rationale_52",
-      "community": 0,
+      "source_location": "L76",
+      "id": "tests_test_smoke_imports_rationale_76",
+      "community": 3,
       "norm_label": "full module import exercises all __init__.py lines sequentially \u2014 catches     im"
     },
     {
       "label": "__all__ and EXPECTED_EXPORTS must agree \u2014 single source of truth.",
       "file_type": "rationale",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L60",
-      "id": "tests_test_smoke_imports_rationale_60",
-      "community": 0,
+      "source_location": "L84",
+      "id": "tests_test_smoke_imports_rationale_84",
+      "community": 3,
       "norm_label": "__all__ and expected_exports must agree \u2014 single source of truth."
     },
     {
       "label": "Every re-exported symbol resolves.",
       "file_type": "rationale",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L70",
-      "id": "tests_test_smoke_imports_rationale_70",
-      "community": 0,
+      "source_location": "L94",
+      "id": "tests_test_smoke_imports_rationale_94",
+      "community": 3,
       "norm_label": "every re-exported symbol resolves."
     },
     {
       "label": "Chassis re-export is the same object as the source package export.     This is t",
       "file_type": "rationale",
       "source_file": "tests/test_smoke_imports.py",
-      "source_location": "L82",
-      "id": "tests_test_smoke_imports_rationale_82",
-      "community": 0,
+      "source_location": "L106",
+      "id": "tests_test_smoke_imports_rationale_106",
+      "community": 3,
       "norm_label": "chassis re-export is the same object as the source package export.     this is t"
     },
     {
       "label": "lint_should_pass.py",
       "file_type": "code",
-      "source_file": "tests/fixtures/lint_should_pass.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_pass.py",
       "source_location": "L1",
-      "id": "tests_fixtures_lint_should_pass_py",
-      "community": 6,
+      "id": "users_concrain_aethon_infra_api_chassis_tests_fixtures_lint_should_pass_py",
+      "community": 8,
       "norm_label": "lint_should_pass.py"
     },
     {
       "label": "Fixture: must pass all 3 chassis lint rules.",
       "file_type": "rationale",
-      "source_file": "tests/fixtures/lint_should_pass.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_pass.py",
       "source_location": "L1",
       "id": "fixtures_lint_should_pass_rationale_1",
-      "community": 6,
+      "community": 8,
       "norm_label": "fixture: must pass all 3 chassis lint rules."
     },
     {
       "label": "lint_should_fail.py",
       "file_type": "code",
-      "source_file": "tests/fixtures/lint_should_fail.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_fail.py",
       "source_location": "L1",
-      "id": "tests_fixtures_lint_should_fail_py",
-      "community": 7,
+      "id": "users_concrain_aethon_infra_api_chassis_tests_fixtures_lint_should_fail_py",
+      "community": 9,
       "norm_label": "lint_should_fail.py"
     },
     {
       "label": "Fixture: must trigger all 3 chassis lint rules.",
       "file_type": "rationale",
-      "source_file": "tests/fixtures/lint_should_fail.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_fail.py",
       "source_location": "L1",
       "id": "fixtures_lint_should_fail_rationale_1",
-      "community": 7,
+      "community": 9,
       "norm_label": "fixture: must trigger all 3 chassis lint rules."
     },
     {
@@ -207,7 +495,7 @@
       "source_file": "src/aethon_chassis/__init__.py",
       "source_location": "L1",
       "id": "src_aethon_chassis_init_py",
-      "community": 8,
+      "community": 11,
       "norm_label": "__init__.py"
     },
     {
@@ -216,8 +504,206 @@
       "source_file": "src/aethon_chassis/__init__.py",
       "source_location": "L1",
       "id": "aethon_chassis_init_rationale_1",
-      "community": 8,
+      "community": 11,
       "norm_label": "aethon-chassis: one install, all cross-cutting concerns.      from aethon_chassi"
+    },
+    {
+      "label": "CHANGELOG.md",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
+      "source_location": "L1",
+      "id": "users_concrain_aethon_infra_api_chassis_changelog_md",
+      "community": 7,
+      "norm_label": "changelog.md"
+    },
+    {
+      "label": "Changelog",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
+      "source_location": "L1",
+      "id": "chassis_changelog_changelog",
+      "community": 7,
+      "norm_label": "changelog"
+    },
+    {
+      "label": "[0.1.0] \u2014 2026-05-29",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
+      "source_location": "L8",
+      "id": "chassis_changelog_0_1_0_2026_05_29",
+      "community": 7,
+      "norm_label": "[0.1.0] \u2014 2026-05-29"
+    },
+    {
+      "label": "Added",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
+      "source_location": "L10",
+      "id": "chassis_changelog_added",
+      "community": 7,
+      "norm_label": "added"
+    },
+    {
+      "label": "README.md",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L1",
+      "id": "users_concrain_aethon_infra_api_chassis_readme_md",
+      "community": 4,
+      "norm_label": "readme.md"
+    },
+    {
+      "label": "aethon-chassis",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L1",
+      "id": "chassis_readme_aethon_chassis",
+      "community": 4,
+      "norm_label": "aethon-chassis"
+    },
+    {
+      "label": "Install",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L5",
+      "id": "chassis_readme_install",
+      "community": 4,
+      "norm_label": "install"
+    },
+    {
+      "label": "code:toml (# pixi.toml)",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L7",
+      "id": "chassis_readme_codeblock_1",
+      "community": 4,
+      "norm_label": "code:toml (# pixi.toml)"
+    },
+    {
+      "label": "Usage",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L13",
+      "id": "chassis_readme_usage",
+      "community": 4,
+      "norm_label": "usage"
+    },
+    {
+      "label": "code:python (from aethon_chassis import ()",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L15",
+      "id": "chassis_readme_codeblock_2",
+      "community": 4,
+      "norm_label": "code:python (from aethon_chassis import ()"
+    },
+    {
+      "label": "code:python (from aethon_state_machine import EventStore, StoryHash  # ad)",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L41",
+      "id": "chassis_readme_codeblock_3",
+      "community": 4,
+      "norm_label": "code:python (from aethon_state_machine import eventstore, storyhash  # ad)"
+    },
+    {
+      "label": "What's included (v0.1.0)",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L45",
+      "id": "chassis_readme_what_s_included_v0_1_0",
+      "community": 4,
+      "norm_label": "what's included (v0.1.0)"
+    },
+    {
+      "label": "Version governance",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L59",
+      "id": "chassis_readme_version_governance",
+      "community": 4,
+      "norm_label": "version governance"
+    },
+    {
+      "label": "Dependency graph",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L63",
+      "id": "chassis_readme_dependency_graph",
+      "community": 4,
+      "norm_label": "dependency graph"
+    },
+    {
+      "label": "test_no_code.py",
+      "file_type": "code",
+      "source_file": "tests/test_no_code.py",
+      "source_location": "L1",
+      "community": 6,
+      "norm_label": "test_no_code.py",
+      "id": "tests_test_no_code_py"
+    },
+    {
+      "label": "test_version_consistency.py",
+      "file_type": "code",
+      "source_file": "tests/test_version_consistency.py",
+      "source_location": "L1",
+      "community": 5,
+      "norm_label": "test_version_consistency.py",
+      "id": "tests_test_version_consistency_py"
+    },
+    {
+      "label": "Full module import exercises all __init__.py lines sequentially \u2014 catches     im",
+      "file_type": "rationale",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L52",
+      "community": 3,
+      "norm_label": "full module import exercises all __init__.py lines sequentially \u2014 catches     im",
+      "id": "tests_test_smoke_imports_rationale_52"
+    },
+    {
+      "label": "__all__ and EXPECTED_EXPORTS must agree \u2014 single source of truth.",
+      "file_type": "rationale",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L60",
+      "community": 3,
+      "norm_label": "__all__ and expected_exports must agree \u2014 single source of truth.",
+      "id": "tests_test_smoke_imports_rationale_60"
+    },
+    {
+      "label": "Every re-exported symbol resolves.",
+      "file_type": "rationale",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L70",
+      "community": 3,
+      "norm_label": "every re-exported symbol resolves.",
+      "id": "tests_test_smoke_imports_rationale_70"
+    },
+    {
+      "label": "Chassis re-export is the same object as the source package export.     This is t",
+      "file_type": "rationale",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L82",
+      "community": 3,
+      "norm_label": "chassis re-export is the same object as the source package export.     this is t",
+      "id": "tests_test_smoke_imports_rationale_82"
+    },
+    {
+      "label": "lint_should_pass.py",
+      "file_type": "code",
+      "source_file": "tests/fixtures/lint_should_pass.py",
+      "source_location": "L1",
+      "community": 8,
+      "norm_label": "lint_should_pass.py",
+      "id": "tests_fixtures_lint_should_pass_py"
+    },
+    {
+      "label": "lint_should_fail.py",
+      "file_type": "code",
+      "source_file": "tests/fixtures/lint_should_fail.py",
+      "source_location": "L1",
+      "community": 9,
+      "norm_label": "lint_should_fail.py",
+      "id": "tests_fixtures_lint_should_fail_py"
     },
     {
       "label": "aethon-chassis Changelog",
@@ -228,9 +714,9 @@
       "captured_at": "2026-05-29",
       "author": null,
       "contributor": null,
-      "id": "changelog_aethon_chassis",
-      "community": 2,
-      "norm_label": "aethon-chassis changelog"
+      "community": 0,
+      "norm_label": "aethon-chassis changelog",
+      "id": "changelog_aethon_chassis"
     },
     {
       "label": "aethon-chassis README",
@@ -241,9 +727,9 @@
       "captured_at": "2026-05-29",
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_chassis",
-      "community": 2,
-      "norm_label": "aethon-chassis readme"
+      "community": 0,
+      "norm_label": "aethon-chassis readme",
+      "id": "readme_aethon_chassis"
     },
     {
       "label": "Service Chassis Pattern",
@@ -254,9 +740,9 @@
       "captured_at": "2026-05-29",
       "author": null,
       "contributor": null,
-      "id": "readme_chassis_pattern",
-      "community": 2,
-      "norm_label": "service chassis pattern"
+      "community": 0,
+      "norm_label": "service chassis pattern",
+      "id": "readme_chassis_pattern"
     },
     {
       "label": "aethon-redis (Tier 1)",
@@ -267,9 +753,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_redis",
-      "community": 15,
-      "norm_label": "aethon-redis (tier 1)"
+      "community": 0,
+      "norm_label": "aethon-redis (tier 1)",
+      "id": "readme_aethon_redis"
     },
     {
       "label": "aethon-state-machine (Tier 2)",
@@ -280,9 +766,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_state_machine",
-      "community": 13,
-      "norm_label": "aethon-state-machine (tier 2)"
+      "community": 0,
+      "norm_label": "aethon-state-machine (tier 2)",
+      "id": "readme_aethon_state_machine"
     },
     {
       "label": "aethon-agent-protocol (Tier 2)",
@@ -293,9 +779,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_agent_protocol",
-      "community": 3,
-      "norm_label": "aethon-agent-protocol (tier 2)"
+      "community": 0,
+      "norm_label": "aethon-agent-protocol (tier 2)",
+      "id": "readme_aethon_agent_protocol"
     },
     {
       "label": "aethon-circuit-breaker (Tier 2)",
@@ -306,9 +792,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_circuit_breaker",
-      "community": 14,
-      "norm_label": "aethon-circuit-breaker (tier 2)"
+      "community": 0,
+      "norm_label": "aethon-circuit-breaker (tier 2)",
+      "id": "readme_aethon_circuit_breaker"
     },
     {
       "label": "aethon-event-state (Tier 2)",
@@ -319,9 +805,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_event_state",
-      "community": 2,
-      "norm_label": "aethon-event-state (tier 2)"
+      "community": 0,
+      "norm_label": "aethon-event-state (tier 2)",
+      "id": "readme_aethon_event_state"
     },
     {
       "label": "aethon-heartbeat (Tier 2)",
@@ -332,9 +818,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_heartbeat",
-      "community": 11,
-      "norm_label": "aethon-heartbeat (tier 2)"
+      "community": 0,
+      "norm_label": "aethon-heartbeat (tier 2)",
+      "id": "readme_aethon_heartbeat"
     },
     {
       "label": "aethon-rule-registry (Tier 2)",
@@ -345,9 +831,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_rule_registry",
-      "community": 9,
-      "norm_label": "aethon-rule-registry (tier 2)"
+      "community": 0,
+      "norm_label": "aethon-rule-registry (tier 2)",
+      "id": "readme_aethon_rule_registry"
     },
     {
       "label": "aethon-gitlab (Tier 3)",
@@ -358,9 +844,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_gitlab",
-      "community": 10,
-      "norm_label": "aethon-gitlab (tier 3)"
+      "community": 0,
+      "norm_label": "aethon-gitlab (tier 3)",
+      "id": "readme_aethon_gitlab"
     },
     {
       "label": "aethon-otel-python (Tier 3)",
@@ -371,9 +857,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_aethon_otel_python",
-      "community": 5,
-      "norm_label": "aethon-otel-python (tier 3)"
+      "community": 10,
+      "norm_label": "aethon-otel-python (tier 3)",
+      "id": "readme_aethon_otel_python"
     },
     {
       "label": "ADR-058 Chassis Pattern",
@@ -384,9 +870,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_adr_058",
-      "community": 2,
-      "norm_label": "adr-058 chassis pattern"
+      "community": 0,
+      "norm_label": "adr-058 chassis pattern",
+      "id": "readme_adr_058"
     },
     {
       "label": "ADR-054 Canonical Version Pins",
@@ -397,9 +883,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_adr_054",
-      "community": 12,
-      "norm_label": "adr-054 canonical version pins"
+      "community": 0,
+      "norm_label": "adr-054 canonical version pins",
+      "id": "readme_adr_054"
     },
     {
       "label": "brain/config/canonical.yaml",
@@ -410,9 +896,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_canonical_yaml",
-      "community": 12,
-      "norm_label": "brain/config/canonical.yaml"
+      "community": 0,
+      "norm_label": "brain/config/canonical.yaml",
+      "id": "readme_canonical_yaml"
     },
     {
       "label": "execute_transition",
@@ -423,9 +909,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_execute_transition",
-      "community": 13,
-      "norm_label": "execute_transition"
+      "community": 0,
+      "norm_label": "execute_transition",
+      "id": "readme_execute_transition"
     },
     {
       "label": "redis_from_url",
@@ -436,9 +922,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_redis_from_url",
-      "community": 15,
-      "norm_label": "redis_from_url"
+      "community": 0,
+      "norm_label": "redis_from_url",
+      "id": "readme_redis_from_url"
     },
     {
       "label": "CircuitBreaker",
@@ -449,9 +935,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_circuitbreaker",
-      "community": 14,
-      "norm_label": "circuitbreaker"
+      "community": 0,
+      "norm_label": "circuitbreaker",
+      "id": "readme_circuitbreaker"
     },
     {
       "label": "InvokerBase",
@@ -462,9 +948,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_invokerbase",
-      "community": 3,
-      "norm_label": "invokerbase"
+      "community": 0,
+      "norm_label": "invokerbase",
+      "id": "readme_invokerbase"
     },
     {
       "label": "WorkerBase",
@@ -475,9 +961,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_workerbase",
-      "community": 3,
-      "norm_label": "workerbase"
+      "community": 0,
+      "norm_label": "workerbase",
+      "id": "readme_workerbase"
     },
     {
       "label": "WorkerVerdict",
@@ -488,9 +974,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_workerverdict",
-      "community": 3,
-      "norm_label": "workerverdict"
+      "community": 0,
+      "norm_label": "workerverdict",
+      "id": "readme_workerverdict"
     },
     {
       "label": "GitLabClient",
@@ -501,9 +987,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_gitlabclient",
-      "community": 10,
-      "norm_label": "gitlabclient"
+      "community": 0,
+      "norm_label": "gitlabclient",
+      "id": "readme_gitlabclient"
     },
     {
       "label": "RuleRegistry",
@@ -514,9 +1000,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_ruleregistry",
-      "community": 9,
-      "norm_label": "ruleregistry"
+      "community": 0,
+      "norm_label": "ruleregistry",
+      "id": "readme_ruleregistry"
     },
     {
       "label": "init_tracer",
@@ -527,9 +1013,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_init_tracer",
-      "community": 5,
-      "norm_label": "init_tracer"
+      "community": 10,
+      "norm_label": "init_tracer",
+      "id": "readme_init_tracer"
     },
     {
       "label": "configure_logging",
@@ -540,9 +1026,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_configure_logging",
-      "community": 5,
-      "norm_label": "configure_logging"
+      "community": 10,
+      "norm_label": "configure_logging",
+      "id": "readme_configure_logging"
     },
     {
       "label": "HeartbeatLoop",
@@ -553,60 +1039,250 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_heartbeatloop",
-      "community": 11,
-      "norm_label": "heartbeatloop"
+      "community": 0,
+      "norm_label": "heartbeatloop",
+      "id": "readme_heartbeatloop"
     }
   ],
   "links": [
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_no_code.py",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_py",
+      "target": "tests_test_schema_validator_integration_simple_schema",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_py",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_rationale_1",
+      "target": "tests_test_schema_validator_integration_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_rationale_16",
+      "target": "tests_test_schema_validator_integration_simple_schema",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L36",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_imports_resolve",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_valid_data_passes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L56",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_invalid_data_fails",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_missing_required_field",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_extra_field_rejected",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_identity_with_source_package",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_rationale_34",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_rationale_37",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_imports_resolve",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_rationale_45",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_valid_data_passes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L57",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_rationale_57",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_invalid_data_fails",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L68",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_rationale_68",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_missing_required_field",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L78",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_rationale_78",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_extra_field_rejected",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_schema_validator_integration.py",
+      "source_location": "L87",
+      "weight": 1.0,
+      "source": "tests_test_schema_validator_integration_rationale_87",
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_identity_with_source_package",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_no_code.py",
       "source_location": "L10",
       "weight": 1.0,
-      "source": "tests_test_no_code_py",
+      "source": "users_concrain_aethon_infra_api_chassis_tests_test_no_code_py",
       "target": "tests_test_no_code_test_init_is_imports_only",
       "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_no_code.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_no_code.py",
       "source_location": "L1",
       "weight": 1.0,
       "source": "tests_test_no_code_rationale_1",
-      "target": "tests_test_no_code_py",
+      "target": "users_concrain_aethon_infra_api_chassis_tests_test_no_code_py",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_version_consistency.py",
+      "source_file": "tests/test_no_code.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_no_code_py",
+      "target": "tests_test_no_code_test_init_is_imports_only"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_no_code.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_no_code_rationale_1",
+      "target": "tests_test_no_code_py"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_version_consistency.py",
       "source_location": "L22",
       "weight": 1.0,
-      "source": "tests_test_version_consistency_py",
+      "source": "users_concrain_aethon_infra_api_chassis_tests_test_version_consistency_py",
       "target": "tests_test_version_consistency_chassis_requires",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_version_consistency.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_version_consistency.py",
       "source_location": "L28",
       "weight": 1.0,
-      "source": "tests_test_version_consistency_py",
+      "source": "users_concrain_aethon_infra_api_chassis_tests_test_version_consistency_py",
       "target": "tests_test_version_consistency_test_canonical_matches_installed",
       "confidence_score": 1.0
     },
     {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
-      "source_file": "tests/test_version_consistency.py",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_version_consistency.py",
       "source_location": "L1",
       "weight": 1.0,
       "source": "tests_test_version_consistency_rationale_1",
-      "target": "tests_test_version_consistency_py",
+      "target": "users_concrain_aethon_infra_api_chassis_tests_test_version_consistency_py",
       "confidence_score": 1.0
     },
     {
@@ -616,9 +1292,9 @@
       "source_file": "tests/test_version_consistency.py",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_version_consistency_test_canonical_matches_installed",
-      "target": "tests_test_version_consistency_chassis_requires",
-      "confidence_score": 1.0
+      "target": "tests_test_version_consistency_chassis_requires"
     },
     {
       "relation": "rationale_for",
@@ -626,8 +1302,168 @@
       "source_file": "tests/test_version_consistency.py",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_version_consistency_rationale_23",
-      "target": "tests_test_version_consistency_chassis_requires",
+      "target": "tests_test_version_consistency_chassis_requires"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_version_consistency.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_version_consistency_py",
+      "target": "tests_test_version_consistency_chassis_requires"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_version_consistency.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_version_consistency_py",
+      "target": "tests_test_version_consistency_test_canonical_matches_installed"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_version_consistency.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "tests_test_version_consistency_rationale_1",
+      "target": "tests_test_version_consistency_py"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L18",
+      "weight": 1.0,
+      "source": "tests_test_template_pattern_integration_py",
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "tests_test_template_pattern_integration_rationale_1",
+      "target": "tests_test_template_pattern_integration_py",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "source": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_sync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L44",
+      "weight": 1.0,
+      "source": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_sync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L60",
+      "weight": 1.0,
+      "source": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_async",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L83",
+      "weight": 1.0,
+      "source": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_async",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L96",
+      "weight": 1.0,
+      "source": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_identity_with_source_package",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "tests_test_template_pattern_integration_rationale_19",
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "tests_test_template_pattern_integration_rationale_22",
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_sync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "tests_test_template_pattern_integration_rationale_45",
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_sync",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "tests_test_template_pattern_integration_rationale_61",
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_async",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "source": "tests_test_template_pattern_integration_rationale_84",
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_async",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_template_pattern_integration.py",
+      "source_location": "L97",
+      "weight": 1.0,
+      "source": "tests_test_template_pattern_integration_rationale_97",
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_identity_with_source_package",
       "confidence_score": 1.0
     },
     {
@@ -636,9 +1472,9 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L51",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_py",
-      "target": "tests_test_smoke_imports_test_full_import",
-      "confidence_score": 1.0
+      "target": "tests_test_smoke_imports_test_full_import"
     },
     {
       "relation": "contains",
@@ -646,9 +1482,9 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L59",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_py",
-      "target": "tests_test_smoke_imports_test_all_matches_expected",
-      "confidence_score": 1.0
+      "target": "tests_test_smoke_imports_test_all_matches_expected"
     },
     {
       "relation": "contains",
@@ -656,9 +1492,9 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L69",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_py",
-      "target": "tests_test_smoke_imports_test_import_exists",
-      "confidence_score": 1.0
+      "target": "tests_test_smoke_imports_test_import_exists"
     },
     {
       "relation": "contains",
@@ -666,9 +1502,9 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L81",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_py",
-      "target": "tests_test_smoke_imports_test_import_identity",
-      "confidence_score": 1.0
+      "target": "tests_test_smoke_imports_test_import_identity"
     },
     {
       "relation": "rationale_for",
@@ -676,8 +1512,18 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_1",
-      "target": "tests_test_smoke_imports_py",
+      "target": "tests_test_smoke_imports_py"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "tests_test_smoke_imports_rationale_76",
+      "target": "tests_test_smoke_imports_test_full_import",
       "confidence_score": 1.0
     },
     {
@@ -686,8 +1532,18 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L52",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_52",
-      "target": "tests_test_smoke_imports_test_full_import",
+      "target": "tests_test_smoke_imports_test_full_import"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L84",
+      "weight": 1.0,
+      "source": "tests_test_smoke_imports_rationale_84",
+      "target": "tests_test_smoke_imports_test_all_matches_expected",
       "confidence_score": 1.0
     },
     {
@@ -696,8 +1552,18 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L60",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_60",
-      "target": "tests_test_smoke_imports_test_all_matches_expected",
+      "target": "tests_test_smoke_imports_test_all_matches_expected"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "source": "tests_test_smoke_imports_rationale_94",
+      "target": "tests_test_smoke_imports_test_import_exists",
       "confidence_score": 1.0
     },
     {
@@ -706,8 +1572,18 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L70",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_70",
-      "target": "tests_test_smoke_imports_test_import_exists",
+      "target": "tests_test_smoke_imports_test_import_exists"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_smoke_imports.py",
+      "source_location": "L106",
+      "weight": 1.0,
+      "source": "tests_test_smoke_imports_rationale_106",
+      "target": "tests_test_smoke_imports_test_import_identity",
       "confidence_score": 1.0
     },
     {
@@ -716,8 +1592,18 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L82",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_82",
-      "target": "tests_test_smoke_imports_test_import_identity",
+      "target": "tests_test_smoke_imports_test_import_identity"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_pass.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "fixtures_lint_should_pass_rationale_1",
+      "target": "users_concrain_aethon_infra_api_chassis_tests_fixtures_lint_should_pass_py",
       "confidence_score": 1.0
     },
     {
@@ -726,8 +1612,18 @@
       "source_file": "tests/fixtures/lint_should_pass.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "fixtures_lint_should_pass_rationale_1",
-      "target": "tests_fixtures_lint_should_pass_py",
+      "target": "tests_fixtures_lint_should_pass_py"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_fail.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "fixtures_lint_should_fail_rationale_1",
+      "target": "users_concrain_aethon_infra_api_chassis_tests_fixtures_lint_should_fail_py",
       "confidence_score": 1.0
     },
     {
@@ -736,9 +1632,9 @@
       "source_file": "tests/fixtures/lint_should_fail.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "fixtures_lint_should_fail_rationale_1",
-      "target": "tests_fixtures_lint_should_fail_py",
-      "confidence_score": 1.0
+      "target": "tests_fixtures_lint_should_fail_py"
     },
     {
       "relation": "rationale_for",
@@ -746,8 +1642,128 @@
       "source_file": "src/aethon_chassis/__init__.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_chassis_init_rationale_1",
-      "target": "src_aethon_chassis_init_py",
+      "target": "src_aethon_chassis_init_py"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "users_concrain_aethon_infra_api_chassis_changelog_md",
+      "target": "chassis_changelog_changelog",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "chassis_changelog_changelog",
+      "target": "chassis_changelog_0_1_0_2026_05_29",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "chassis_changelog_0_1_0_2026_05_29",
+      "target": "chassis_changelog_added",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "source": "users_concrain_aethon_infra_api_chassis_readme_md",
+      "target": "chassis_readme_aethon_chassis",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "chassis_readme_aethon_chassis",
+      "target": "chassis_readme_install",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "chassis_readme_aethon_chassis",
+      "target": "chassis_readme_usage",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L45",
+      "weight": 1.0,
+      "source": "chassis_readme_aethon_chassis",
+      "target": "chassis_readme_what_s_included_v0_1_0",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L59",
+      "weight": 1.0,
+      "source": "chassis_readme_aethon_chassis",
+      "target": "chassis_readme_version_governance",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L63",
+      "weight": 1.0,
+      "source": "chassis_readme_aethon_chassis",
+      "target": "chassis_readme_dependency_graph",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "chassis_readme_install",
+      "target": "chassis_readme_codeblock_1",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L15",
+      "weight": 1.0,
+      "source": "chassis_readme_usage",
+      "target": "chassis_readme_codeblock_2",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L41",
+      "weight": 1.0,
+      "source": "chassis_readme_usage",
+      "target": "chassis_readme_codeblock_3",
       "confidence_score": 1.0
     },
     {
@@ -1022,5 +2038,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "cc1bff8edf068a84423cdab4a65ebc6f2ecc8630"
+  "built_at_commit": "dd7893f9b6d779046861d7cf3ce62a210d0765f3"
 }
