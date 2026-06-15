@@ -1051,9 +1051,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_py",
-      "target": "tests_test_schema_validator_integration_simple_schema",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_simple_schema"
     },
     {
       "relation": "contains",
@@ -1061,9 +1061,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L33",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_py",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration"
     },
     {
       "relation": "rationale_for",
@@ -1071,9 +1071,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_rationale_1",
-      "target": "tests_test_schema_validator_integration_py",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_py"
     },
     {
       "relation": "rationale_for",
@@ -1081,9 +1081,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_rationale_16",
-      "target": "tests_test_schema_validator_integration_simple_schema",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_simple_schema"
     },
     {
       "relation": "method",
@@ -1091,9 +1091,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L36",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_imports_resolve",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_imports_resolve"
     },
     {
       "relation": "method",
@@ -1101,9 +1101,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L44",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_valid_data_passes",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_valid_data_passes"
     },
     {
       "relation": "method",
@@ -1111,9 +1111,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L56",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_invalid_data_fails",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_invalid_data_fails"
     },
     {
       "relation": "method",
@@ -1121,9 +1121,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L67",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_missing_required_field",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_missing_required_field"
     },
     {
       "relation": "method",
@@ -1131,9 +1131,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L77",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_extra_field_rejected",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_extra_field_rejected"
     },
     {
       "relation": "method",
@@ -1141,9 +1141,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L86",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_identity_with_source_package",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_identity_with_source_package"
     },
     {
       "relation": "rationale_for",
@@ -1151,9 +1151,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L34",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_rationale_34",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration"
     },
     {
       "relation": "rationale_for",
@@ -1161,9 +1161,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L37",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_rationale_37",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_imports_resolve",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_imports_resolve"
     },
     {
       "relation": "rationale_for",
@@ -1171,9 +1171,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_rationale_45",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_valid_data_passes",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_valid_data_passes"
     },
     {
       "relation": "rationale_for",
@@ -1181,9 +1181,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L57",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_rationale_57",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_invalid_data_fails",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_invalid_data_fails"
     },
     {
       "relation": "rationale_for",
@@ -1191,9 +1191,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L68",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_rationale_68",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_missing_required_field",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_missing_required_field"
     },
     {
       "relation": "rationale_for",
@@ -1201,9 +1201,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L78",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_rationale_78",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_extra_field_rejected",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_extra_field_rejected"
     },
     {
       "relation": "rationale_for",
@@ -1211,9 +1211,9 @@
       "source_file": "tests/test_schema_validator_integration.py",
       "source_location": "L87",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_schema_validator_integration_rationale_87",
-      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_identity_with_source_package",
-      "confidence_score": 1.0
+      "target": "tests_test_schema_validator_integration_testchassisschemavalidatorintegration_test_identity_with_source_package"
     },
     {
       "relation": "contains",
@@ -1221,9 +1221,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_no_code.py",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_chassis_tests_test_no_code_py",
-      "target": "tests_test_no_code_test_init_is_imports_only",
-      "confidence_score": 1.0
+      "target": "tests_test_no_code_test_init_is_imports_only"
     },
     {
       "relation": "rationale_for",
@@ -1231,9 +1231,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_no_code.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_no_code_rationale_1",
-      "target": "users_concrain_aethon_infra_api_chassis_tests_test_no_code_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_chassis_tests_test_no_code_py"
     },
     {
       "relation": "contains",
@@ -1261,9 +1261,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_version_consistency.py",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_chassis_tests_test_version_consistency_py",
-      "target": "tests_test_version_consistency_chassis_requires",
-      "confidence_score": 1.0
+      "target": "tests_test_version_consistency_chassis_requires"
     },
     {
       "relation": "contains",
@@ -1271,9 +1271,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_version_consistency.py",
       "source_location": "L28",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_chassis_tests_test_version_consistency_py",
-      "target": "tests_test_version_consistency_test_canonical_matches_installed",
-      "confidence_score": 1.0
+      "target": "tests_test_version_consistency_test_canonical_matches_installed"
     },
     {
       "relation": "rationale_for",
@@ -1281,9 +1281,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_version_consistency.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_version_consistency_rationale_1",
-      "target": "users_concrain_aethon_infra_api_chassis_tests_test_version_consistency_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_chassis_tests_test_version_consistency_py"
     },
     {
       "relation": "calls",
@@ -1342,9 +1342,9 @@
       "source_file": "tests/test_template_pattern_integration.py",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_pattern_integration_py",
-      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
-      "confidence_score": 1.0
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration"
     },
     {
       "relation": "rationale_for",
@@ -1352,9 +1352,9 @@
       "source_file": "tests/test_template_pattern_integration.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_pattern_integration_rationale_1",
-      "target": "tests_test_template_pattern_integration_py",
-      "confidence_score": 1.0
+      "target": "tests_test_template_pattern_integration_py"
     },
     {
       "relation": "method",
@@ -1362,9 +1362,9 @@
       "source_file": "tests/test_template_pattern_integration.py",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
-      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_sync",
-      "confidence_score": 1.0
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_sync"
     },
     {
       "relation": "method",
@@ -1372,9 +1372,9 @@
       "source_file": "tests/test_template_pattern_integration.py",
       "source_location": "L44",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
-      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_sync",
-      "confidence_score": 1.0
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_sync"
     },
     {
       "relation": "method",
@@ -1382,9 +1382,9 @@
       "source_file": "tests/test_template_pattern_integration.py",
       "source_location": "L60",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
-      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_async",
-      "confidence_score": 1.0
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_async"
     },
     {
       "relation": "method",
@@ -1392,9 +1392,9 @@
       "source_file": "tests/test_template_pattern_integration.py",
       "source_location": "L83",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
-      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_async",
-      "confidence_score": 1.0
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_async"
     },
     {
       "relation": "method",
@@ -1402,9 +1402,9 @@
       "source_file": "tests/test_template_pattern_integration.py",
       "source_location": "L96",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
-      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_identity_with_source_package",
-      "confidence_score": 1.0
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_identity_with_source_package"
     },
     {
       "relation": "rationale_for",
@@ -1412,9 +1412,9 @@
       "source_file": "tests/test_template_pattern_integration.py",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_pattern_integration_rationale_19",
-      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration",
-      "confidence_score": 1.0
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration"
     },
     {
       "relation": "rationale_for",
@@ -1422,9 +1422,9 @@
       "source_file": "tests/test_template_pattern_integration.py",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_pattern_integration_rationale_22",
-      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_sync",
-      "confidence_score": 1.0
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_sync"
     },
     {
       "relation": "rationale_for",
@@ -1432,9 +1432,9 @@
       "source_file": "tests/test_template_pattern_integration.py",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_pattern_integration_rationale_45",
-      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_sync",
-      "confidence_score": 1.0
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_sync"
     },
     {
       "relation": "rationale_for",
@@ -1442,9 +1442,9 @@
       "source_file": "tests/test_template_pattern_integration.py",
       "source_location": "L61",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_pattern_integration_rationale_61",
-      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_async",
-      "confidence_score": 1.0
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_full_sequence_async"
     },
     {
       "relation": "rationale_for",
@@ -1452,9 +1452,9 @@
       "source_file": "tests/test_template_pattern_integration.py",
       "source_location": "L84",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_pattern_integration_rationale_84",
-      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_async",
-      "confidence_score": 1.0
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_subclass_cannot_skip_steps_async"
     },
     {
       "relation": "rationale_for",
@@ -1462,9 +1462,9 @@
       "source_file": "tests/test_template_pattern_integration.py",
       "source_location": "L97",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_pattern_integration_rationale_97",
-      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_identity_with_source_package",
-      "confidence_score": 1.0
+      "target": "tests_test_template_pattern_integration_testchassistemplatemethodintegration_test_identity_with_source_package"
     },
     {
       "relation": "contains",
@@ -1522,9 +1522,9 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L76",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_76",
-      "target": "tests_test_smoke_imports_test_full_import",
-      "confidence_score": 1.0
+      "target": "tests_test_smoke_imports_test_full_import"
     },
     {
       "relation": "rationale_for",
@@ -1542,9 +1542,9 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L84",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_84",
-      "target": "tests_test_smoke_imports_test_all_matches_expected",
-      "confidence_score": 1.0
+      "target": "tests_test_smoke_imports_test_all_matches_expected"
     },
     {
       "relation": "rationale_for",
@@ -1562,9 +1562,9 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L94",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_94",
-      "target": "tests_test_smoke_imports_test_import_exists",
-      "confidence_score": 1.0
+      "target": "tests_test_smoke_imports_test_import_exists"
     },
     {
       "relation": "rationale_for",
@@ -1582,9 +1582,9 @@
       "source_file": "tests/test_smoke_imports.py",
       "source_location": "L106",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_smoke_imports_rationale_106",
-      "target": "tests_test_smoke_imports_test_import_identity",
-      "confidence_score": 1.0
+      "target": "tests_test_smoke_imports_test_import_identity"
     },
     {
       "relation": "rationale_for",
@@ -1602,9 +1602,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_pass.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "fixtures_lint_should_pass_rationale_1",
-      "target": "users_concrain_aethon_infra_api_chassis_tests_fixtures_lint_should_pass_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_chassis_tests_fixtures_lint_should_pass_py"
     },
     {
       "relation": "rationale_for",
@@ -1622,9 +1622,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_fail.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "fixtures_lint_should_fail_rationale_1",
-      "target": "users_concrain_aethon_infra_api_chassis_tests_fixtures_lint_should_fail_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_chassis_tests_fixtures_lint_should_fail_py"
     },
     {
       "relation": "rationale_for",
@@ -1652,9 +1652,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_chassis_changelog_md",
-      "target": "chassis_changelog_changelog",
-      "confidence_score": 1.0
+      "target": "chassis_changelog_changelog"
     },
     {
       "relation": "contains",
@@ -1662,9 +1662,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chassis_changelog_changelog",
-      "target": "chassis_changelog_0_1_0_2026_05_29",
-      "confidence_score": 1.0
+      "target": "chassis_changelog_0_1_0_2026_05_29"
     },
     {
       "relation": "contains",
@@ -1672,9 +1672,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chassis_changelog_0_1_0_2026_05_29",
-      "target": "chassis_changelog_added",
-      "confidence_score": 1.0
+      "target": "chassis_changelog_added"
     },
     {
       "relation": "contains",
@@ -1682,9 +1682,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_chassis_readme_md",
-      "target": "chassis_readme_aethon_chassis",
-      "confidence_score": 1.0
+      "target": "chassis_readme_aethon_chassis"
     },
     {
       "relation": "contains",
@@ -1692,9 +1692,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chassis_readme_aethon_chassis",
-      "target": "chassis_readme_install",
-      "confidence_score": 1.0
+      "target": "chassis_readme_install"
     },
     {
       "relation": "contains",
@@ -1702,9 +1702,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chassis_readme_aethon_chassis",
-      "target": "chassis_readme_usage",
-      "confidence_score": 1.0
+      "target": "chassis_readme_usage"
     },
     {
       "relation": "contains",
@@ -1712,9 +1712,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
       "source_location": "L45",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chassis_readme_aethon_chassis",
-      "target": "chassis_readme_what_s_included_v0_1_0",
-      "confidence_score": 1.0
+      "target": "chassis_readme_what_s_included_v0_1_0"
     },
     {
       "relation": "contains",
@@ -1722,9 +1722,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
       "source_location": "L59",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chassis_readme_aethon_chassis",
-      "target": "chassis_readme_version_governance",
-      "confidence_score": 1.0
+      "target": "chassis_readme_version_governance"
     },
     {
       "relation": "contains",
@@ -1732,9 +1732,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
       "source_location": "L63",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chassis_readme_aethon_chassis",
-      "target": "chassis_readme_dependency_graph",
-      "confidence_score": 1.0
+      "target": "chassis_readme_dependency_graph"
     },
     {
       "relation": "contains",
@@ -1742,9 +1742,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chassis_readme_install",
-      "target": "chassis_readme_codeblock_1",
-      "confidence_score": 1.0
+      "target": "chassis_readme_codeblock_1"
     },
     {
       "relation": "contains",
@@ -1752,9 +1752,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chassis_readme_usage",
-      "target": "chassis_readme_codeblock_2",
-      "confidence_score": 1.0
+      "target": "chassis_readme_codeblock_2"
     },
     {
       "relation": "contains",
@@ -1762,9 +1762,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
       "source_location": "L41",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "chassis_readme_usage",
-      "target": "chassis_readme_codeblock_3",
-      "confidence_score": 1.0
+      "target": "chassis_readme_codeblock_3"
     },
     {
       "relation": "references",
