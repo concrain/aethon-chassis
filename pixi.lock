@@ -854,6 +854,7 @@ packages:
   - aethon-idempotent-producer
   - aethon-otel-python
   - aethon-schema-validator
+  - aethon-schema-driven-postgres
   requires_python: ==3.13.*
 - pypi: ../../db/schema-driven
   name: aethon-schema-driven-postgres
