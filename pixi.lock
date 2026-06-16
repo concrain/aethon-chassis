@@ -38,7 +38,7 @@ environments:
       - pypi: ../heartbeat
       - pypi: ../idempotent-consumer
       - pypi: ../idempotent-producer
-      - pypi: ../otel/contract
+      - pypi: ../otel
       - pypi: ../rabbitmq
       - pypi: ../redis
       - pypi: ../rule-registry
@@ -133,7 +133,7 @@ environments:
       - pypi: ../heartbeat
       - pypi: ../idempotent-consumer
       - pypi: ../idempotent-producer
-      - pypi: ../otel/contract
+      - pypi: ../otel
       - pypi: ../rabbitmq
       - pypi: ../redis
       - pypi: ../rule-registry
@@ -222,7 +222,7 @@ environments:
       - pypi: ../heartbeat
       - pypi: ../idempotent-consumer
       - pypi: ../idempotent-producer
-      - pypi: ../otel/contract
+      - pypi: ../otel
       - pypi: ../rabbitmq
       - pypi: ../redis
       - pypi: ../rule-registry
@@ -886,7 +886,7 @@ packages:
 - pypi: ../idempotent-producer
   name: aethon-idempotent-producer
   requires_python: ==3.13.*
-- pypi: ../otel/contract
+- pypi: ../otel
   name: aethon-otel-python
   requires_dist:
   - opentelemetry-api>=1.41
