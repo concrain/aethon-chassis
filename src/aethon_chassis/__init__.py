@@ -40,8 +40,6 @@ aethon-chassis: One install, all cross-cutting concerns.
     )
 
 Removed from chassis (pipeline-specific, not sidecar):
-    - aethon-event-state — story parsing is pipeline domain
-    - aethon-agent-protocol — pipeline agent model
     - aethon-gitlab — pipeline GitLab integration
 """
 __version__ = "1.0.0"

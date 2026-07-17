@@ -22,15 +22,8 @@ from aethon_chassis import (
     redis_from_url,
     # Resilience
     CircuitBreaker,
-    # Event state
-    parse_story_id, extract_story_id, story_id_from_labels,
-    story_id_from_branch, parse_all_story_ids, get_service_repo,
     # Heartbeat
     HeartbeatLoop, HeartbeatResult,
-    # Agent protocol
-    InvokerBase, WorkerBase, WorkerVerdict, get_model,
-    # GitLab
-    GitLabClient,
     # Rules
     RuleRegistry,
 )
@@ -48,12 +41,9 @@ from aethon_state_machine import EventStore, StoryHash  # advanced — direct im
 |---------|------|---------|
 | aethon-redis | 1 | `redis_from_url` |
 | aethon-state-machine | 2 | `execute_transition` |
-| aethon-agent-protocol | 2 | `InvokerBase`, `WorkerBase`, `WorkerVerdict`, `get_model` |
 | aethon-circuit-breaker | 2 | `CircuitBreaker` |
-| aethon-event-state | 2 | `parse_story_id`, `extract_story_id`, `story_id_from_labels`, `story_id_from_branch`, `parse_all_story_ids`, `get_service_repo` |
 | aethon-heartbeat | 2 | `HeartbeatLoop`, `HeartbeatResult` |
 | aethon-rule-registry | 2 | `RuleRegistry` |
-| aethon-gitlab | 3 | `GitLabClient` |
 | aethon-otel-python | 3 | `init_tracer`, `configure_logging` |
 
 ## Version governance
