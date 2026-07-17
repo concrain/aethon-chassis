@@ -171,7 +171,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_no_code.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_chassis_tests_test_no_code_py",
-      "community": 6,
+      "community": 7,
       "norm_label": "test_no_code.py"
     },
     {
@@ -180,7 +180,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_no_code.py",
       "source_location": "L10",
       "id": "tests_test_no_code_test_init_is_imports_only",
-      "community": 6,
+      "community": 7,
       "norm_label": "test_init_is_imports_only()"
     },
     {
@@ -189,7 +189,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/test_no_code.py",
       "source_location": "L1",
       "id": "tests_test_no_code_rationale_1",
-      "community": 6,
+      "community": 7,
       "norm_label": "chassis has zero logic \u2014 only imports, __version__, __all__, and docstrings."
     },
     {
@@ -459,7 +459,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_pass.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_chassis_tests_fixtures_lint_should_pass_py",
-      "community": 8,
+      "community": 9,
       "norm_label": "lint_should_pass.py"
     },
     {
@@ -468,7 +468,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_pass.py",
       "source_location": "L1",
       "id": "fixtures_lint_should_pass_rationale_1",
-      "community": 8,
+      "community": 9,
       "norm_label": "fixture: must pass all 3 chassis lint rules."
     },
     {
@@ -477,7 +477,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_fail.py",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_chassis_tests_fixtures_lint_should_fail_py",
-      "community": 9,
+      "community": 10,
       "norm_label": "lint_should_fail.py"
     },
     {
@@ -486,7 +486,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_fail.py",
       "source_location": "L1",
       "id": "fixtures_lint_should_fail_rationale_1",
-      "community": 9,
+      "community": 10,
       "norm_label": "fixture: must trigger all 3 chassis lint rules."
     },
     {
@@ -513,7 +513,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
       "source_location": "L1",
       "id": "users_concrain_aethon_infra_api_chassis_changelog_md",
-      "community": 7,
+      "community": 6,
       "norm_label": "changelog.md"
     },
     {
@@ -522,7 +522,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
       "source_location": "L1",
       "id": "chassis_changelog_changelog",
-      "community": 7,
+      "community": 6,
       "norm_label": "changelog"
     },
     {
@@ -531,7 +531,7 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
       "source_location": "L8",
       "id": "chassis_changelog_0_1_0_2026_05_29",
-      "community": 7,
+      "community": 6,
       "norm_label": "[0.1.0] \u2014 2026-05-29"
     },
     {
@@ -540,22 +540,22 @@
       "source_file": "/Users/concrain/aethon/infra/api/chassis/CHANGELOG.md",
       "source_location": "L10",
       "id": "chassis_changelog_added",
-      "community": 7,
+      "community": 6,
       "norm_label": "added"
     },
     {
       "label": "README.md",
       "file_type": "document",
-      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_file": "README.md",
       "source_location": "L1",
-      "id": "users_concrain_aethon_infra_api_chassis_readme_md",
+      "id": "readme_md",
       "community": 4,
       "norm_label": "readme.md"
     },
     {
       "label": "aethon-chassis",
       "file_type": "document",
-      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_file": "README.md",
       "source_location": "L1",
       "id": "chassis_readme_aethon_chassis",
       "community": 4,
@@ -564,7 +564,7 @@
     {
       "label": "Install",
       "file_type": "document",
-      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_file": "README.md",
       "source_location": "L5",
       "id": "chassis_readme_install",
       "community": 4,
@@ -573,7 +573,7 @@
     {
       "label": "code:toml (# pixi.toml)",
       "file_type": "document",
-      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_file": "README.md",
       "source_location": "L7",
       "id": "chassis_readme_codeblock_1",
       "community": 4,
@@ -582,7 +582,7 @@
     {
       "label": "Usage",
       "file_type": "document",
-      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_file": "README.md",
       "source_location": "L13",
       "id": "chassis_readme_usage",
       "community": 4,
@@ -591,7 +591,7 @@
     {
       "label": "code:python (from aethon_chassis import ()",
       "file_type": "document",
-      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_file": "README.md",
       "source_location": "L15",
       "id": "chassis_readme_codeblock_2",
       "community": 4,
@@ -600,8 +600,8 @@
     {
       "label": "code:python (from aethon_state_machine import EventStore, StoryHash  # ad)",
       "file_type": "document",
-      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
-      "source_location": "L41",
+      "source_file": "README.md",
+      "source_location": "L34",
       "id": "chassis_readme_codeblock_3",
       "community": 4,
       "norm_label": "code:python (from aethon_state_machine import eventstore, storyhash  # ad)"
@@ -609,8 +609,8 @@
     {
       "label": "What's included (v0.1.0)",
       "file_type": "document",
-      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
-      "source_location": "L45",
+      "source_file": "README.md",
+      "source_location": "L38",
       "id": "chassis_readme_what_s_included_v0_1_0",
       "community": 4,
       "norm_label": "what's included (v0.1.0)"
@@ -618,8 +618,8 @@
     {
       "label": "Version governance",
       "file_type": "document",
-      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
-      "source_location": "L59",
+      "source_file": "README.md",
+      "source_location": "L49",
       "id": "chassis_readme_version_governance",
       "community": 4,
       "norm_label": "version governance"
@@ -627,18 +627,27 @@
     {
       "label": "Dependency graph",
       "file_type": "document",
-      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
-      "source_location": "L63",
+      "source_file": "README.md",
+      "source_location": "L53",
       "id": "chassis_readme_dependency_graph",
       "community": 4,
       "norm_label": "dependency graph"
+    },
+    {
+      "label": "README.md",
+      "file_type": "document",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L1",
+      "community": 4,
+      "norm_label": "readme.md",
+      "id": "users_concrain_aethon_infra_api_chassis_readme_md"
     },
     {
       "label": "test_no_code.py",
       "file_type": "code",
       "source_file": "tests/test_no_code.py",
       "source_location": "L1",
-      "community": 6,
+      "community": 7,
       "norm_label": "test_no_code.py",
       "id": "tests_test_no_code_py"
     },
@@ -692,7 +701,7 @@
       "file_type": "code",
       "source_file": "tests/fixtures/lint_should_pass.py",
       "source_location": "L1",
-      "community": 8,
+      "community": 9,
       "norm_label": "lint_should_pass.py",
       "id": "tests_fixtures_lint_should_pass_py"
     },
@@ -701,7 +710,7 @@
       "file_type": "code",
       "source_file": "tests/fixtures/lint_should_fail.py",
       "source_location": "L1",
-      "community": 9,
+      "community": 10,
       "norm_label": "lint_should_fail.py",
       "id": "tests_fixtures_lint_should_fail_py"
     },
@@ -779,7 +788,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 8,
       "norm_label": "aethon-agent-protocol (tier 2)",
       "id": "readme_aethon_agent_protocol"
     },
@@ -857,7 +866,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 10,
+      "community": 0,
       "norm_label": "aethon-otel-python (tier 3)",
       "id": "readme_aethon_otel_python"
     },
@@ -948,7 +957,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 8,
       "norm_label": "invokerbase",
       "id": "readme_invokerbase"
     },
@@ -961,7 +970,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 8,
       "norm_label": "workerbase",
       "id": "readme_workerbase"
     },
@@ -974,7 +983,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 0,
+      "community": 8,
       "norm_label": "workerverdict",
       "id": "readme_workerverdict"
     },
@@ -1013,7 +1022,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 10,
+      "community": 0,
       "norm_label": "init_tracer",
       "id": "readme_init_tracer"
     },
@@ -1026,7 +1035,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 10,
+      "community": 0,
       "norm_label": "configure_logging",
       "id": "readme_configure_logging"
     },
@@ -1679,12 +1688,12 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_file": "README.md",
       "source_location": "L1",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "users_concrain_aethon_infra_api_chassis_readme_md",
-      "target": "chassis_readme_aethon_chassis"
+      "source": "readme_md",
+      "target": "chassis_readme_aethon_chassis",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -1735,6 +1744,16 @@
       "confidence_score": 1.0,
       "source": "chassis_readme_aethon_chassis",
       "target": "chassis_readme_dependency_graph"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "/Users/concrain/aethon/infra/api/chassis/README.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "users_concrain_aethon_infra_api_chassis_readme_md",
+      "target": "chassis_readme_aethon_chassis"
     },
     {
       "relation": "contains",
@@ -2037,6 +2056,5 @@
       "target": "readme_canonical_yaml"
     }
   ],
-  "hyperedges": [],
-  "built_at_commit": "34d527e3523bb9e72797f27a3c0cb702dff86baa"
+  "hyperedges": []
 }
