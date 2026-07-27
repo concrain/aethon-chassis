@@ -7,7 +7,7 @@ aethon-chassis: One install, all cross-cutting concerns.
         # Observability
         init_telemetry, shutdown_telemetry,
         # Infrastructure
-        redis_from_url,
+        redis_from_url, redis_from_url_async,
         # Transport — RabbitMQ
         ConnectionConfig, create_connection, create_channel,
         ResilientConnection, AsyncResilientConnection,
@@ -51,7 +51,7 @@ from aethon_state_machine import execute_transition, StateMachineEngine, SchemaV
 from aethon.otel import init_telemetry, shutdown_telemetry
 
 # --- Infrastructure (namespace: aethon.redis) ---
-from aethon.redis import redis_from_url
+from aethon.redis import redis_from_url, redis_from_url_async
 
 # --- Transport (namespace: aethon.rabbitmq) ---
 from aethon.rabbitmq import (
@@ -124,7 +124,7 @@ from aethon_schema_driven_postgres import healthcheck as pg_healthcheck
 __all__ = [
     "execute_transition", "StateMachineEngine", "SchemaValidationError",
     "init_telemetry", "shutdown_telemetry",
-    "redis_from_url",
+    "redis_from_url", "redis_from_url_async",
     "ConnectionConfig", "create_connection", "create_channel",
     "ResilientConnection", "AsyncResilientConnection",
     "create_async_channel", "healthcheck", "async_healthcheck", "HealthResult",
