@@ -5,6 +5,11 @@ All notable changes to aethon-chassis will be documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Re-export `redis_from_url_async` from `aethon-redis` v1.2.0 (EPIC-PSI-03)
+
 ## [0.1.0] — 2026-05-29
 
 ### Added
