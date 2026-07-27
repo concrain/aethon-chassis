@@ -24,7 +24,9 @@ aethon-chassis: One install, all cross-cutting concerns.
         RuleRegistry,
         # Idempotent consumer
         idempotent_consumer, HandlerContext, MessageHandler, StreamHandler,
-        AsyncMessageHandler, DLQRequired,
+        AsyncMessageHandler, AsyncStreamHandler, DLQRequired,
+        async_check_retry_budget, async_cleanup_and_increment,
+        async_idempotent_consumer,
         # Idempotent producer
         publish_with_trace_id, validate_message,
         # Template Method pattern
@@ -42,7 +44,7 @@ aethon-chassis: One install, all cross-cutting concerns.
 Removed from chassis (pipeline-specific, not sidecar):
     - aethon-gitlab — pipeline GitLab integration
 """
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 # --- State mutation (flat namespace: aethon_state_machine) ---
 from aethon_state_machine import execute_transition, StateMachineEngine, SchemaValidationError
@@ -92,10 +94,14 @@ from aethon_rule_registry import RuleRegistry
 # --- Idempotency (flat namespace: aethon_idempotent_*) ---
 from aethon_idempotent_consumer import (
     AsyncMessageHandler,
+    AsyncStreamHandler,
     DLQRequired,
     HandlerContext,
     MessageHandler,
     StreamHandler,
+    async_check_retry_budget,
+    async_cleanup_and_increment,
+    async_idempotent_consumer,
     idempotent_consumer,
 )
 from aethon_idempotent_producer import publish_with_trace_id, validate_message
@@ -140,10 +146,14 @@ __all__ = [
     "HeartbeatLoop", "HeartbeatResult",
     "RuleRegistry",
     "AsyncMessageHandler",
+    "AsyncStreamHandler",
     "DLQRequired",
     "HandlerContext",
     "MessageHandler",
     "StreamHandler",
+    "async_check_retry_budget",
+    "async_cleanup_and_increment",
+    "async_idempotent_consumer",
     "idempotent_consumer",
     "publish_with_trace_id",
     "validate_message",
