@@ -42,7 +42,7 @@ aethon-chassis: One install, all cross-cutting concerns.
 Removed from chassis (pipeline-specific, not sidecar):
     - aethon-gitlab — pipeline GitLab integration
 """
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 # --- State mutation (flat namespace: aethon_state_machine) ---
 from aethon_state_machine import execute_transition, StateMachineEngine, SchemaValidationError
