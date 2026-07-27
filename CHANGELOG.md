@@ -7,6 +7,11 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-07-27
+
+### Added
+- Re-export `AsyncStreamHandler`, `async_check_retry_budget`, `async_cleanup_and_increment`, `async_idempotent_consumer` from `aethon-idempotent-consumer` v0.3.0 (EPIC-PSI-04)
+
 ## [1.1.0] — 2026-07-26
 
 ### Added
