@@ -14,6 +14,7 @@ EXPECTED_EXPORTS = [
     ("shutdown_telemetry", "aethon.otel", "shutdown_telemetry"),
     # Infrastructure (aethon.redis)
     ("redis_from_url", "aethon.redis", "redis_from_url"),
+    ("redis_from_url_async", "aethon.redis", "redis_from_url_async"),
     # Transport (aethon.rabbitmq)
     ("ConnectionConfig", "aethon.rabbitmq", "ConnectionConfig"),
     ("create_connection", "aethon.rabbitmq", "create_connection"),
@@ -46,7 +47,11 @@ EXPECTED_EXPORTS = [
     ("MessageHandler", "aethon_idempotent_consumer", "MessageHandler"),
     ("StreamHandler", "aethon_idempotent_consumer", "StreamHandler"),
     ("AsyncMessageHandler", "aethon_idempotent_consumer", "AsyncMessageHandler"),
+    ("AsyncStreamHandler", "aethon_idempotent_consumer", "AsyncStreamHandler"),
     ("DLQRequired", "aethon_idempotent_consumer", "DLQRequired"),
+    ("async_check_retry_budget", "aethon_idempotent_consumer", "async_check_retry_budget"),
+    ("async_cleanup_and_increment", "aethon_idempotent_consumer", "async_cleanup_and_increment"),
+    ("async_idempotent_consumer", "aethon_idempotent_consumer", "async_idempotent_consumer"),
     # Idempotent producer (aethon_idempotent_producer)
     ("publish_with_trace_id", "aethon_idempotent_producer", "publish_with_trace_id"),
     ("validate_message", "aethon_idempotent_producer", "validate_message"),
@@ -77,7 +82,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 51
+    assert len(aethon_chassis.__all__) == 56
 
 
 def test_all_matches_expected():
