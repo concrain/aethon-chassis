@@ -1,3 +1,11 @@
+---
+module: infra/sidecar/chassis
+type: library
+owner: god-node
+depends: [infra/sidecar/circuit-breaker, infra/sidecar/redis, infra/sidecar/heartbeat, infra/sidecar/idempotent-consumer, infra/sidecar/otel, infra/sidecar/schema-validator, infra/sidecar/stream-consumer]
+consumers: [infra/gitlab-pipeline/projector]
+---
+
 # aethon-chassis
 
 Service chassis — one install, all cross-cutting concerns.
