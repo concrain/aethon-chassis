@@ -2,7 +2,7 @@
 module: infra/sidecar/chassis
 type: library
 owner: god-node
-depends: [infra/sidecar/circuit-breaker, infra/sidecar/redis, infra/sidecar/heartbeat, infra/sidecar/idempotent-consumer, infra/sidecar/idempotent-producer, infra/sidecar/otel, infra/sidecar/schema-validator, infra/sidecar/stream-consumer, infra/sidecar/rabbitmq, infra/sidecar/template-pattern, infra/sidecar/schema-driven-postgres, infra/sidecar/state-machine, infra/sidecar/rule-registry]
+depends: [infra/sidecar/circuit-breaker, infra/sidecar/redis, infra/sidecar/heartbeat, infra/sidecar/idempotent-consumer, infra/sidecar/idempotent-producer, infra/sidecar/otel, infra/sidecar/schema-validator, infra/sidecar/stream-consumer, infra/sidecar/rabbitmq, infra/sidecar/template-pattern, infra/db/schema-driven, infra/sidecar/state-machine, infra/sidecar/rule-registry]
 consumers: [infra/gitlab-pipeline/projector]
 last-verified: 2026-08-06
 ---
