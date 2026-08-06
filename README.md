@@ -3,7 +3,7 @@ module: infra/sidecar/chassis
 type: library
 owner: god-node
 depends: [infra/sidecar/circuit-breaker, infra/sidecar/redis, infra/sidecar/heartbeat, infra/sidecar/idempotent-consumer, infra/sidecar/idempotent-producer, infra/sidecar/otel, infra/sidecar/schema-validator, infra/sidecar/stream-consumer, infra/sidecar/rabbitmq, infra/sidecar/template-pattern, infra/db/schema-driven, infra/sidecar/state-machine, infra/sidecar/rule-registry]
-consumers: [infra/gitlab-pipeline/projector]
+consumers: [infra/sidecar/integration-tests]
 last-verified: 2026-08-06
 ---
 
@@ -136,6 +136,19 @@ graph TD
 ## Version governance
 
 Version pins live in `brain/config/canonical.yaml` (ADR-054). The chassis consumes the SSOT — it does not duplicate it.
+
+## Dependencies
+
+All 13 PyPI deps in `pyproject.toml` / `pixi.toml` are pinned to `==<exact>` versions, cross-checked
+against `brain/config/canonical.yaml` by `tests/test_version_consistency.py::test_canonical_matches_installed`.
+Version bumps are explicit MRs — never silent upgrades. To re-pin after a `pixi update`: run
+`brain/scripts/pin-pixi-deps.sh --apply`.
+
+## References
+
+- ADR: `brain/architecture/decisions/ADR-058-aethon-chassis-meta-package.md` (chassis pattern)
+- ADR: `brain/architecture/decisions/ADR-054-config-control-plane.md` (version pin SSOT)
+- `CHANGELOG.md` — per-symbol re-export history
 
 ## Dependency graph
 
