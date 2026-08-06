@@ -1,6 +1,0 @@
-/Users/concrain/aethon/infra/api/chassis/tests/test_no_code.py
-/Users/concrain/aethon/infra/api/chassis/tests/test_version_consistency.py
-/Users/concrain/aethon/infra/api/chassis/tests/test_smoke_imports.py
-/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_pass.py
-/Users/concrain/aethon/infra/api/chassis/tests/fixtures/lint_should_fail.py
-/Users/concrain/aethon/infra/api/chassis/src/aethon_chassis/__init__.py
