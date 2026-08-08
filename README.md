@@ -153,3 +153,6 @@ Version bumps are explicit MRs — never silent upgrades. To re-pin after a `pix
 ## Dependency graph
 
 See `graphify-out/GRAPH_REPORT.md` for the real dependency graph.
+
+
+Last verified: 2026-08-08
