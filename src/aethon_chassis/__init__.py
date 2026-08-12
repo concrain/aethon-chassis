@@ -33,6 +33,11 @@ aethon-chassis: One install, all cross-cutting concerns.
         TemplateMethod, AsyncTemplateMethod,
         # Schema validation
         validate, load_schema, ValidationResult,
+        # Deadlock prevention
+        DeadlockDetector, AsyncDeadlockDetector, Strategy,
+        LeaseManager, AsyncLeaseManager,
+        ResourceGraph, AsyncResourceGraph,
+        ResourceOrder, ScopedGate, DeadlockDetected,
     )
 
     # Postgres (schema-driven)
@@ -112,6 +117,20 @@ from aethon_template_pattern import AsyncTemplateMethod, TemplateMethod
 # --- Schema validation (flat namespace: aethon_schema_validator) ---
 from aethon_schema_validator import ValidationResult, load_schema, validate
 
+# --- Deadlock prevention (flat namespace: aethon_deadlock) ---
+from aethon_deadlock import (
+    AsyncDeadlockDetector,
+    AsyncLeaseManager,
+    AsyncResourceGraph,
+    DeadlockDetected,
+    DeadlockDetector,
+    LeaseManager,
+    ResourceGraph,
+    ResourceOrder,
+    ScopedGate,
+    Strategy,
+)
+
 # --- Postgres (flat namespace: aethon_schema_driven_postgres) ---
 from aethon_schema_driven_postgres import (
     PoolManager,
@@ -173,4 +192,14 @@ __all__ = [
     "shutdown",
     "startup",
     "pg_healthcheck",
+    "AsyncDeadlockDetector",
+    "AsyncLeaseManager",
+    "AsyncResourceGraph",
+    "DeadlockDetected",
+    "DeadlockDetector",
+    "LeaseManager",
+    "ResourceGraph",
+    "ResourceOrder",
+    "ScopedGate",
+    "Strategy",
 ]

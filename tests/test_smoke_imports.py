@@ -74,6 +74,17 @@ EXPECTED_EXPORTS = [
     ("shutdown", "aethon_schema_driven_postgres", "shutdown"),
     ("startup", "aethon_schema_driven_postgres", "startup"),
     ("pg_healthcheck", "aethon_schema_driven_postgres", "healthcheck"),
+    # Deadlock prevention (aethon_deadlock)
+    ("AsyncDeadlockDetector", "aethon_deadlock", "AsyncDeadlockDetector"),
+    ("AsyncLeaseManager", "aethon_deadlock", "AsyncLeaseManager"),
+    ("AsyncResourceGraph", "aethon_deadlock", "AsyncResourceGraph"),
+    ("DeadlockDetected", "aethon_deadlock", "DeadlockDetected"),
+    ("DeadlockDetector", "aethon_deadlock", "DeadlockDetector"),
+    ("LeaseManager", "aethon_deadlock", "LeaseManager"),
+    ("ResourceGraph", "aethon_deadlock", "ResourceGraph"),
+    ("ResourceOrder", "aethon_deadlock", "ResourceOrder"),
+    ("ScopedGate", "aethon_deadlock", "ScopedGate"),
+    ("Strategy", "aethon_deadlock", "Strategy"),
 ]
 
 
@@ -82,7 +93,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 56
+    assert len(aethon_chassis.__all__) == 66
 
 
 def test_all_matches_expected():

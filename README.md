@@ -2,7 +2,7 @@
 module: infra/sidecar/chassis
 type: library
 owner: god-node
-depends: [infra/sidecar/circuit-breaker, infra/sidecar/redis, infra/sidecar/heartbeat, infra/sidecar/idempotent-consumer, infra/sidecar/idempotent-producer, infra/sidecar/otel, infra/sidecar/schema-validator, infra/sidecar/stream-consumer, infra/sidecar/rabbitmq, infra/sidecar/template-pattern, infra/db/schema-driven, infra/sidecar/state-machine, infra/sidecar/rule-registry]
+depends: [infra/sidecar/circuit-breaker, infra/sidecar/deadlock, infra/sidecar/redis, infra/sidecar/heartbeat, infra/sidecar/idempotent-consumer, infra/sidecar/idempotent-producer, infra/sidecar/otel, infra/sidecar/schema-validator, infra/sidecar/stream-consumer, infra/sidecar/rabbitmq, infra/sidecar/template-pattern, infra/db/schema-driven, infra/sidecar/state-machine, infra/sidecar/rule-registry]
 consumers: [infra/sidecar/integration-tests]
 last-verified: 2026-08-12T08:48:21Z
 ---
@@ -13,7 +13,7 @@ Service chassis — one install, all cross-cutting concerns.
 
 ## What breaks without this?
 
-Without the chassis, every service must individually depend on, configure, and import 13 sidecar packages. Version drift between services becomes inevitable, import paths diverge, and onboarding a new service requires discovering the correct combination of packages. The chassis provides a single dependency with a flat namespace that re-exports every sidecar symbol.
+Without the chassis, every service must individually depend on, configure, and import 14 sidecar packages. Version drift between services becomes inevitable, import paths diverge, and onboarding a new service requires discovering the correct combination of packages. The chassis provides a single dependency with a flat namespace that re-exports every sidecar symbol.
 
 ## Install
 
@@ -58,6 +58,11 @@ from aethon_chassis import (
     TemplateMethod, AsyncTemplateMethod,
     # Schema validation
     validate, load_schema, ValidationResult,
+    # Deadlock prevention
+    DeadlockDetector, AsyncDeadlockDetector, Strategy,
+    LeaseManager, AsyncLeaseManager,
+    ResourceGraph, AsyncResourceGraph,
+    ResourceOrder, ScopedGate, DeadlockDetected,
     # Postgres (schema-driven)
     PoolManager, PoolConfig, PoolStatus, SchemaDrivenTable,
     startup, shutdown, create_pool, close_pool,
@@ -92,6 +97,7 @@ graph TD
         TP["aethon-template-pattern<br/>TemplateMethod, AsyncTemplateMethod"]
         IC["aethon-idempotent-consumer<br/>idempotent_consumer, AsyncStreamHandler"]
         IP["aethon-idempotent-producer<br/>publish_with_trace_id, validate_message"]
+        DL["aethon-deadlock<br/>DeadlockDetector, LeaseManager,<br/>ResourceGraph, ResourceOrder"]
     end
 
     subgraph tier3["Tier 3 — Integrations"]
@@ -110,6 +116,7 @@ graph TD
     CHASSIS --> TP
     CHASSIS --> IC
     CHASSIS --> IP
+    CHASSIS --> DL
     CHASSIS --> OTEL
     CHASSIS --> SV
     CHASSIS --> PG
@@ -129,6 +136,7 @@ graph TD
 | aethon-template-pattern | 2 | `TemplateMethod`, `AsyncTemplateMethod` |
 | aethon-idempotent-consumer | 2b | `idempotent_consumer`, `HandlerContext`, `MessageHandler`, `StreamHandler`, `AsyncMessageHandler`, `AsyncStreamHandler`, `DLQRequired`, `async_idempotent_consumer`, `async_check_retry_budget`, `async_cleanup_and_increment` |
 | aethon-idempotent-producer | 2b | `publish_with_trace_id`, `validate_message` |
+| aethon-deadlock | 2c | `DeadlockDetector`, `AsyncDeadlockDetector`, `Strategy`, `LeaseManager`, `AsyncLeaseManager`, `ResourceGraph`, `AsyncResourceGraph`, `ResourceOrder`, `ScopedGate`, `DeadlockDetected` |
 | aethon-otel-python | 3 | `init_telemetry`, `shutdown_telemetry` |
 | aethon-schema-validator | 3 | `validate`, `load_schema`, `ValidationResult` |
 | aethon-schema-driven-postgres | 3 | `PoolManager`, `PoolConfig`, `PoolStatus`, `SchemaDrivenTable`, `startup`, `shutdown`, `create_pool`, `close_pool`, `migrate`, `discover_migrations`, `pg_healthcheck` |
@@ -139,7 +147,7 @@ Version pins live in `brain/config/canonical.yaml` (ADR-054). The chassis consum
 
 ## Dependencies
 
-All 13 PyPI deps in `pyproject.toml` / `pixi.toml` are pinned to `==<exact>` versions, cross-checked
+All 14 PyPI deps in `pyproject.toml` / `pixi.toml` are pinned to `==<exact>` versions, cross-checked
 against `brain/config/canonical.yaml` by `tests/test_version_consistency.py::test_canonical_matches_installed`.
 Version bumps are explicit MRs — never silent upgrades. To re-pin after a `pixi update`: run
 `brain/scripts/pin-pixi-deps.sh --apply`.

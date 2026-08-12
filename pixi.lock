@@ -37,6 +37,7 @@ environments:
       - pypi: .
       - pypi: ../../db/schema-driven
       - pypi: ../circuit-breaker
+      - pypi: ../deadlock
       - pypi: ../heartbeat
       - pypi: ../idempotent-consumer
       - pypi: ../idempotent-producer
@@ -131,6 +132,7 @@ environments:
       - pypi: .
       - pypi: ../../db/schema-driven
       - pypi: ../circuit-breaker
+      - pypi: ../deadlock
       - pypi: ../heartbeat
       - pypi: ../idempotent-consumer
       - pypi: ../idempotent-producer
@@ -221,6 +223,7 @@ environments:
       - pypi: .
       - pypi: ../../db/schema-driven
       - pypi: ../circuit-breaker
+      - pypi: ../deadlock
       - pypi: ../heartbeat
       - pypi: ../idempotent-consumer
       - pypi: ../idempotent-producer
@@ -1005,6 +1008,7 @@ packages:
   - aethon-idempotent-consumer
   - aethon-idempotent-producer
   - aethon-otel-python
+  - aethon-deadlock
   - aethon-schema-validator
   - aethon-schema-driven-postgres
   requires_python: ==3.13.*
@@ -1026,6 +1030,12 @@ packages:
   - pytest-cov>=5 ; extra == 'dev'
   - ruff>=0.4 ; extra == 'dev'
   - fakeredis>=2.0 ; extra == 'dev'
+  requires_python: ==3.13.*
+- pypi: ../deadlock
+  name: aethon-deadlock
+  requires_dist:
+  - redis>=5.0,<8
+  - opentelemetry-api>=1.20 ; extra == 'otel'
   requires_python: ==3.13.*
 - pypi: ../heartbeat
   name: aethon-heartbeat
