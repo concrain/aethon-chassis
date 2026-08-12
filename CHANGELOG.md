@@ -7,6 +7,11 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.2.1] — 2026-08-12
+
+[BIZ-000] feat(chassis): wire aethon-deadlock into chassis re-exports
+
+
 ## [1.2.0] — 2026-07-27
 
 ### Added
