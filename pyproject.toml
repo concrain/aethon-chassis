@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aethon-chassis"
-version = "1.2.1"
+version = "1.3.0"
 description = "Service chassis — one install, all cross-cutting concerns"
 requires-python = "==3.13.*"
 dependencies = [

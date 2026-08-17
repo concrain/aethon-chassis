@@ -7,6 +7,8 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.3.0] — 2026-08-17
+
 ### Added
 - Expanded `check-chassis-lint.sh` from 3 to 19 rules across 9 categories (HANDOFF-50)
 - Sidecar-internal exclusion -- linter skips `sidecar/*/src/` paths
