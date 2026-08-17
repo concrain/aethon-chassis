@@ -4,7 +4,7 @@ type: library
 owner: god-node
 depends: [infra/sidecar/circuit-breaker, infra/sidecar/deadlock, infra/sidecar/redis, infra/sidecar/heartbeat, infra/sidecar/idempotent-consumer, infra/sidecar/idempotent-producer, infra/sidecar/otel, infra/sidecar/schema-validator, infra/sidecar/stream-consumer, infra/sidecar/rabbitmq, infra/sidecar/template-pattern, infra/db/schema-driven, infra/sidecar/state-machine, infra/sidecar/rule-registry]
 consumers: [infra/sidecar/integration-tests]
-last-verified: 2026-08-12T11:30:00Z
+last-verified: 2026-08-17T03:56:39Z
 ---
 
 # aethon-chassis
