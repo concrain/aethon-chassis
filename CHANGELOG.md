@@ -7,6 +7,13 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- Expanded `check-chassis-lint.sh` from 3 to 19 rules across 9 categories (HANDOFF-50)
+- Sidecar-internal exclusion -- linter skips `sidecar/*/src/` paths
+- `# noqa` opt-out on all rules
+- 4 new test fixtures: expanded violations, chassis usage, noqa, sidecar-internal
+- `test-lint` pixi task chained into `test`
+
 ## [1.2.1] — 2026-08-12
 
 [BIZ-000] feat(chassis): wire aethon-deadlock into chassis re-exports

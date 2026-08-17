@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# check-chassis-lint.sh — Enforce chassis usage patterns across services.
-# Bans raw primitives that the chassis wraps (threading, hset, empty trace_id).
+# check-chassis-lint.sh -- Enforce chassis usage patterns across services.
+# Bans raw primitives that the chassis wraps. Services should import from
+# aethon_chassis, not from individual sidecar packages.
 #
 # Usage:  ./scripts/check-chassis-lint.sh [SRC_DIR]
 #         SRC_DIR defaults to src/
@@ -8,46 +9,135 @@
 set -euo pipefail
 
 SRC_DIR="${1:-src/}"
-FAIL=0
+FAIL_COUNT=0
 
-# ── helpers ──────────────────────────────────────────────────────────────
+# -- helpers --
+section() {
+  echo ""
+  echo "--- $1 ---"
+}
+
 check() {
-  local label="$1" pattern="$2"
-  # grep -rn: recursive with line numbers
-  # Exclude lines with '# noqa' and test files (test_*.py, *_test.py)
-  hits=$(grep -rn --include='*.py' "$pattern" "$SRC_DIR" \
+  local label="$1" pattern="$2" use_instead="$3"
+  hits=$(grep -Ern --include='*.py' "$pattern" "$SRC_DIR" \
     | grep -v '# noqa' \
     | grep -v '/test_' \
     | grep -v '_test\.py' \
+    | grep -v 'sidecar/[^/]*/src/' \
     || true)
   if [ -n "$hits" ]; then
     echo "FAIL  $label"
-    echo "$hits"
+    echo "$hits" | sed 's/^/  /'
+    echo "  -> Use: $use_instead"
     echo ""
-    FAIL=1
+    FAIL_COUNT=$((FAIL_COUNT + 1))
   else
     echo "PASS  $label"
   fi
 }
 
-# ── checks ───────────────────────────────────────────────────────────────
+# -- checks --
 echo "=== chassis-lint: $SRC_DIR ==="
-echo ""
 
-check "ban-raw-threading" \
-  'threading\.Thread('
+section "State Mutation"
 
 check "ban-raw-hset-state" \
-  '\.hset.*state:story:'
+  '\.hset.*state:' \
+  "execute_transition() from aethon_chassis"
+
+check "ban-raw-redis-hset-status" \
+  '\.hset.*(state:story:|initiative:|epic:).*status' \
+  "execute_transition() -- CAS Lua script IS the unique constraint"
+
+check "ban-raw-redis-eval-state" \
+  '\.eval.*HSET.*state' \
+  "execute_transition() -- don't hand-roll Lua for state mutation"
+
+section "Idempotency & Dedup"
+
+check "ban-adhoc-dedup" \
+  'SETNX.*dedup|SETNX.*idempoten|\.setnx.*seen' \
+  "idempotent_consumer / publish_with_trace_id from aethon_chassis"
+
+check "ban-adhoc-message-id-check" \
+  'message_id.*already|if.*message_id.*in|seen_ids.*add' \
+  "idempotent_consumer from aethon_chassis -- transport-agnostic dedup"
 
 check "ban-empty-trace-id" \
-  'trace_id = ""'
+  'trace_id = ""' \
+  "publish_with_trace_id from aethon_chassis -- generates if absent"
+
+section "Concurrency & Deadlock"
+
+check "ban-raw-threading" \
+  'threading\.Thread\(' \
+  "chassis concurrency patterns (or # noqa with justification)"
+
+check "ban-adhoc-locking" \
+  '\.setnx.*lock|\.set.*lock.*nx|SETNX.*lock|acquire.*lock.*redis' \
+  "LeaseManager / AsyncLeaseManager from aethon_chassis"
+
+check "ban-adhoc-resource-ordering" \
+  'lock.*order.*acqui|sorted.*resource.*lock|resource.*order.*lock' \
+  "ResourceOrder from aethon_chassis -- Coffman condition 4 prevention"
+
+section "Redis Connections"
+
+check "ban-raw-redis-constructor" \
+  'redis\.Redis\(|redis\.StrictRedis\(|aioredis\.|redis\.asyncio\.Redis\(' \
+  "redis_from_url() / redis_from_url_async() from aethon_chassis"
+
+check "ban-hardcoded-redis-url" \
+  'localhost:6379|redis://127\.0\.0\.1|redis://localhost' \
+  'canonical topology via env var or canonical.yaml'
+
+section "Schema Validation"
+
+check "ban-adhoc-jsonschema" \
+  'jsonschema\.validate\(|from jsonschema import' \
+  "validate() / load_schema() from aethon_chassis"
+
+section "Transport -- RabbitMQ"
+
+check "ban-raw-pika" \
+  'import pika|from pika import|pika\.BlockingConnection\(|pika\.ConnectionParameters' \
+  "ConnectionConfig / create_connection / ResilientConnection from aethon_chassis"
+
+check "ban-adhoc-channel-management" \
+  '\.channel\(' \
+  "create_channel() / create_async_channel() from aethon_chassis"
+
+section "Transport -- Redis Streams"
+
+check "ban-raw-xread" \
+  '\.xread\(|\.xreadgroup\(|XREAD|XREADGROUP' \
+  "StreamConsumer / ConsumerConfig from aethon_chassis"
+
+check "ban-raw-xadd" \
+  '\.xadd\(' \
+  "publish_with_trace_id from aethon_chassis"
+
+section "Circuit Breaking"
+
+check "ban-adhoc-circuit-breaker" \
+  'failure_count.*threshold|consecutive.*fail.*open|circuit.*state.*open|half\.open' \
+  "CircuitBreaker from aethon_chassis"
+
+check "ban-adhoc-retry-backoff" \
+  'sleep.*retry|backoff.*retry|retry.*sleep|exponential.*backoff' \
+  "CircuitBreaker with retry policy from aethon_chassis"
+
+section "Direct Sidecar Imports"
+
+check "ban-direct-sidecar-import" \
+  'from aethon_state_machine import|from aethon_rule_registry import|from aethon_idempotent_consumer import|from aethon_idempotent_producer import|from aethon_template_pattern import|from aethon_schema_validator import|from aethon_deadlock import|from aethon_schema_driven_postgres import|from aethon\.otel import|from aethon\.redis import|from aethon\.rabbitmq import|from aethon\.stream_consumer import|from aethon\.circuit_breaker import|from aethon\.heartbeat import' \
+  "from aethon_chassis import ... -- chassis IS the public API"
 
 echo ""
-if [ "$FAIL" -eq 1 ]; then
-  echo "RESULT: FAIL — chassis violations found"
+if [ "$FAIL_COUNT" -gt 0 ]; then
+  echo "RESULT: FAIL -- $FAIL_COUNT chassis violation(s) found"
   exit 1
 else
-  echo "RESULT: PASS — no chassis violations"
+  echo "RESULT: PASS -- no chassis violations"
   exit 0
 fi

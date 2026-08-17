@@ -1,11 +1,11 @@
-"""Fixture: must trigger all 3 chassis lint rules."""
+"""Fixture: must trigger 3 chassis lint rules (ban-raw-hset-state, ban-raw-threading, ban-empty-trace-id)."""
 import threading
 
-# Ban 1: raw threading
+# ban-raw-threading
 t = threading.Thread(target=lambda: None)
 
-# Ban 2: raw hset on state keys
-redis_client.hset("state:story:DEV-001", "status", "in_progress")
+# ban-raw-hset-state (no "status" token -- avoids triggering ban-raw-redis-hset-status)
+redis_client.hset("state:story:DEV-001", "phase", "build")
 
-# Ban 3: empty trace_id
+# ban-empty-trace-id
 trace_id = ""

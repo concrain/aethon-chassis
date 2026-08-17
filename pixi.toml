@@ -25,7 +25,8 @@ aethon-schema-driven-postgres = { path = "../../db/schema-driven", editable = tr
 redis = "==7.4.0"
 
 [tasks]
-test = "pytest tests/ --cov=aethon_chassis --cov-fail-under=100 -q"
+test-lint = "bash tests/test_lint_script.sh"
+test = { cmd = "pytest tests/ --cov=aethon_chassis --cov-fail-under=100 -q", depends-on = ["test-lint"] }
 lint = "ruff check src/ tests/"
 typecheck = "pyright src/"
 

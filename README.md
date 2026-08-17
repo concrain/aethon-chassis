@@ -122,6 +122,64 @@ graph TD
     CHASSIS --> PG
 ```
 
+## Chassis Linter
+
+`check-chassis-lint.sh` enforces chassis usage patterns across services. It bans raw primitives that the chassis wraps, catching ad-hoc implementations before they create a second source of truth.
+
+### Usage
+
+```bash
+# From a service directory
+bash path/to/chassis/scripts/check-chassis-lint.sh src/
+
+# In pre-commit hook
+exec bash path/to/chassis/scripts/check-chassis-lint.sh src/
+```
+
+### Rules (19 total)
+
+| # | Label | Pattern | Use Instead |
+|---|-------|---------|-------------|
+| 1 | ban-raw-hset-state | `\.hset.*state:` | `execute_transition()` |
+| 2 | ban-raw-redis-hset-status | `\.hset.*(state:story:\|initiative:\|epic:).*status` | `execute_transition()` |
+| 3 | ban-raw-redis-eval-state | `\.eval.*HSET.*state` | `execute_transition()` |
+| 4 | ban-adhoc-dedup | `SETNX.*dedup\|SETNX.*idempoten\|\.setnx.*seen` | `idempotent_consumer` / `publish_with_trace_id` |
+| 5 | ban-adhoc-message-id-check | `message_id.*already\|if.*message_id.*in\|seen_ids.*add` | `idempotent_consumer` |
+| 6 | ban-empty-trace-id | `trace_id = ""` | `publish_with_trace_id` |
+| 7 | ban-raw-threading | `threading\.Thread\(` | chassis concurrency patterns |
+| 8 | ban-adhoc-locking | `\.setnx.*lock\|\.set.*lock.*nx\|SETNX.*lock\|acquire.*lock.*redis` | `LeaseManager` / `AsyncLeaseManager` |
+| 9 | ban-adhoc-resource-ordering | `lock.*order.*acqui\|sorted.*resource.*lock\|resource.*order.*lock` | `ResourceOrder` |
+| 10 | ban-raw-redis-constructor | `redis\.Redis\(\|redis\.StrictRedis\(\|aioredis\.\|redis\.asyncio\.Redis\(` | `redis_from_url()` / `redis_from_url_async()` |
+| 11 | ban-hardcoded-redis-url | `localhost:6379\|redis://127\.0\.0\.1\|redis://localhost` | canonical topology via env var or `canonical.yaml` |
+| 12 | ban-adhoc-jsonschema | `jsonschema\.validate\(\|from jsonschema import` | `validate()` / `load_schema()` |
+| 13 | ban-raw-pika | `import pika\|from pika import\|pika\.BlockingConnection\(\|pika\.ConnectionParameters` | `ConnectionConfig` / `create_connection` |
+| 14 | ban-adhoc-channel-management | `\.channel\(` | `create_channel()` / `create_async_channel()` |
+| 15 | ban-raw-xread | `\.xread\(\|\.xreadgroup\(\|XREAD\|XREADGROUP` | `StreamConsumer` / `ConsumerConfig` |
+| 16 | ban-raw-xadd | `\.xadd\(` | `publish_with_trace_id` |
+| 17 | ban-adhoc-circuit-breaker | `failure_count.*threshold\|consecutive.*fail.*open\|circuit.*state.*open\|half\.open` | `CircuitBreaker` |
+| 18 | ban-adhoc-retry-backoff | `sleep.*retry\|backoff.*retry\|retry.*sleep\|exponential.*backoff` | `CircuitBreaker` with retry policy |
+| 19 | ban-direct-sidecar-import | `from aethon_X import` / `from aethon.X import` (all 14 packages) | `from aethon_chassis import ...` |
+
+### Opt-out
+
+Add `# noqa` to any line to suppress a rule for that line. Document the justification.
+
+### Grep precision ceiling
+
+This is pattern-based static analysis, not AST analysis. It catches the structural pattern (raw primitive where a chassis wrapper exists) but cannot distinguish object types. For example, rule 14 (`\.channel(`) matches any `.channel()` call, not just pika channels. `# noqa` is the escape valve for legitimate false positives.
+
+### Pre-commit integration
+
+Add to your service's `.pre-commit-config.yaml` or git hook:
+
+```bash
+bash path/to/chassis/scripts/check-chassis-lint.sh src/
+```
+
+### Maintenance
+
+Adding a package to chassis `__init__.py` requires a corresponding `ban-direct-import` alternation branch in rule 19 and a `ban-raw-X` rule for the primitives it wraps.
+
 ## What's included (v1.2.0)
 
 | Package | Tier | Key symbols |
