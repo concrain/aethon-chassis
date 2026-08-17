@@ -86,7 +86,7 @@ from aethon.stream_consumer import (
 )
 
 # --- Resilience (namespace: aethon.circuit_breaker) ---
-from aethon.circuit_breaker import CircuitBreaker
+from aethon.circuit_breaker import CircuitBreaker, CircuitOpenError
 
 
 # --- Heartbeat (namespace: aethon.heartbeat) ---
@@ -115,7 +115,7 @@ from aethon_idempotent_producer import publish_with_trace_id, validate_message
 from aethon_template_pattern import AsyncTemplateMethod, TemplateMethod
 
 # --- Schema validation (flat namespace: aethon_schema_validator) ---
-from aethon_schema_validator import ValidationResult, load_schema, validate
+from aethon_schema_validator import ValidationResult, load_schema, load_schema_by_name, validate, validate_by_name
 
 # --- Deadlock prevention (flat namespace: aethon_deadlock) ---
 from aethon_deadlock import (
@@ -161,7 +161,7 @@ __all__ = [
     "bootstrap_groups",
     "pel_reclaim",
     "decode_entry",
-    "CircuitBreaker",
+    "CircuitBreaker", "CircuitOpenError",
     "HeartbeatLoop", "HeartbeatResult",
     "RuleRegistry",
     "AsyncMessageHandler",
@@ -178,8 +178,8 @@ __all__ = [
     "validate_message",
     "AsyncTemplateMethod",
     "TemplateMethod",
-    "validate",
-    "load_schema",
+    "validate", "validate_by_name",
+    "load_schema", "load_schema_by_name",
     "ValidationResult",
     "PoolManager",
     "PoolConfig",

@@ -133,6 +133,63 @@ check "ban-direct-sidecar-import" \
   'from aethon_state_machine import|from aethon_rule_registry import|from aethon_idempotent_consumer import|from aethon_idempotent_producer import|from aethon_template_pattern import|from aethon_schema_validator import|from aethon_deadlock import|from aethon_schema_driven_postgres import|from aethon\.otel import|from aethon\.redis import|from aethon\.rabbitmq import|from aethon\.stream_consumer import|from aethon\.circuit_breaker import|from aethon\.heartbeat import' \
   "from aethon_chassis import ... -- chassis IS the public API"
 
+section "OTel Setup"
+
+check "ban-raw-otel-provider" \
+  'TracerProvider\(|MeterProvider\(' \
+  "init_telemetry() from aethon_chassis -- configures providers"
+
+check "ban-raw-set-provider" \
+  'set_tracer_provider\(|set_meter_provider\(' \
+  "init_telemetry() from aethon_chassis -- sets providers"
+
+section "Postgres"
+
+check "ban-raw-psycopg" \
+  'import psycopg([^2]|$)|from psycopg import|psycopg\.connect\(' \
+  "PoolManager / startup() / migrate() from aethon_chassis"
+
+section "Coverage Self-Check"
+
+_USAGE_COVERED=(
+  aethon_state_machine aethon.otel aethon.redis aethon.rabbitmq
+  aethon.stream_consumer aethon.circuit_breaker aethon_idempotent_consumer
+  aethon_idempotent_producer aethon_schema_validator aethon_deadlock
+  aethon_schema_driven_postgres
+)
+
+# Import-ban only — usage-pattern rules can't work for these:
+#   aethon_template_pattern: setup/execute/teardown is structural; grep can't detect misuse
+#   aethon.heartbeat: ad-hoc periodic loops are legitimate in non-heartbeat contexts
+#   aethon_rule_registry: domain-specific rule matching has no generic grep signal
+_IMPORT_BAN_ONLY=(
+  aethon_template_pattern aethon.heartbeat aethon_rule_registry
+)
+
+CHASSIS_INIT="$(dirname "$0")/../src/aethon_chassis/__init__.py"
+if [ ! -f "$CHASSIS_INIT" ]; then
+  echo "FAIL  coverage-self-check: cannot find $CHASSIS_INIT"
+  FAIL_COUNT=$((FAIL_COUNT + 1))
+else
+  _all_covered=("${_USAGE_COVERED[@]}" "${_IMPORT_BAN_ONLY[@]}")
+  _uncovered=0
+  while IFS= read -r mod; do
+    found=0
+    for c in "${_all_covered[@]}"; do
+      [ "$c" = "$mod" ] && found=1 && break
+    done
+    if [ "$found" -eq 0 ]; then
+      echo "FAIL  coverage-self-check: module '$mod' re-exported by chassis but has no lint coverage"
+      _uncovered=$((_uncovered + 1))
+    fi
+  done < <(sed -n 's/^from \(aethon[a-z_.]*\) import.*/\1/p' "$CHASSIS_INIT" | sort -u)
+  if [ "$_uncovered" -gt 0 ]; then
+    FAIL_COUNT=$((FAIL_COUNT + _uncovered))
+  else
+    echo "PASS  coverage-self-check: all ${#_all_covered[@]} chassis modules have declared lint coverage"
+  fi
+fi
+
 echo ""
 if [ "$FAIL_COUNT" -gt 0 ]; then
   echo "RESULT: FAIL -- $FAIL_COUNT chassis violation(s) found"

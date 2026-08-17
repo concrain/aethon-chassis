@@ -5,7 +5,7 @@ set -euo pipefail
 
 SCRIPT="$(dirname "$0")/../scripts/check-chassis-lint.sh"
 FIXTURES="$(dirname "$0")/fixtures"
-EXPECTED_RULES=19
+EXPECTED_RULES=23
 
 assert_rule_count() {
   local out="$1" fixture="$2"
@@ -79,7 +79,33 @@ fi
 assert_rule_count "$out" "lint_should_pass_chassis.py"
 echo "PASS: lint correctly passed chassis code + false-positive-proof cases"
 
-# -- Test 5: noqa exclusion (all 19 violations suppressed) --
+# -- Test 4b: OTel + Postgres violations (3 new rules fire) --
+out=$("$SCRIPT" "$FIXTURES/lint_should_fail_otel_psycopg.py" 2>&1 || true)
+for rule in ban-raw-otel-provider ban-raw-set-provider ban-raw-psycopg; do
+  echo "$out" | grep -q "^FAIL  $rule" || {
+    echo "FAIL: $rule didn't fire on lint_should_fail_otel_psycopg.py"
+    exit 1
+  }
+done
+assert_rule_count "$out" "lint_should_fail_otel_psycopg.py"
+echo "PASS: lint_should_fail_otel_psycopg.py triggered all 3 OTel/Postgres rules"
+
+# -- Test 4c: Coverage self-check regression (unknown module = FAIL) --
+_sc_dir=$(mktemp -d)
+trap 'rm -rf "$_sc_dir" "$_ac4_dir"' EXIT
+mkdir -p "$_sc_dir/scripts" "$_sc_dir/src/aethon_chassis"
+cp "$SCRIPT" "$_sc_dir/scripts/check-chassis-lint.sh"
+cp "$(dirname "$SCRIPT")/../src/aethon_chassis/__init__.py" "$_sc_dir/src/aethon_chassis/__init__.py"
+echo "from aethon_fake_module import Foo" >> "$_sc_dir/src/aethon_chassis/__init__.py"
+out=$("$_sc_dir/scripts/check-chassis-lint.sh" "$FIXTURES/lint_should_pass.py" 2>&1 || true)
+if ! echo "$out" | grep -q "coverage-self-check.*aethon_fake_module"; then
+  echo "FAIL: coverage self-check did not detect uncovered aethon_fake_module"
+  echo "$out"
+  exit 1
+fi
+echo "PASS: coverage self-check detects uncovered chassis modules"
+
+# -- Test 5: noqa exclusion (all 22 violations suppressed) --
 out=$("$SCRIPT" "$FIXTURES/lint_noqa.py" 2>&1)
 if echo "$out" | grep -q "^FAIL  "; then
   echo "FAIL: lint failed despite # noqa on every violation in lint_noqa.py"
@@ -91,7 +117,7 @@ echo "PASS: lint correctly honored # noqa on all violations"
 
 # -- Test 6: Sidecar-internal exclusion (AC-4) --
 _ac4_dir=$(mktemp -d)
-trap 'rm -rf "$_ac4_dir"' EXIT
+trap 'rm -rf "$_ac4_dir" "$_sc_dir"' EXIT
 mkdir -p "$_ac4_dir/sidecar/fake/src"
 cp "$FIXTURES/lint_sidecar_internal.py" "$_ac4_dir/sidecar/fake/src/internal.py"
 out=$("$SCRIPT" "$_ac4_dir" 2>&1)

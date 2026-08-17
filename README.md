@@ -136,7 +136,7 @@ bash path/to/chassis/scripts/check-chassis-lint.sh src/
 exec bash path/to/chassis/scripts/check-chassis-lint.sh src/
 ```
 
-### Rules (19 total)
+### Rules (22 total + coverage self-check)
 
 | # | Label | Pattern | Use Instead |
 |---|-------|---------|-------------|
@@ -159,6 +159,11 @@ exec bash path/to/chassis/scripts/check-chassis-lint.sh src/
 | 17 | ban-adhoc-circuit-breaker | `failure_count.*threshold\|consecutive.*fail.*open\|circuit.*state.*open\|half\.open` | `CircuitBreaker` |
 | 18 | ban-adhoc-retry-backoff | `sleep.*retry\|backoff.*retry\|retry.*sleep\|exponential.*backoff` | `CircuitBreaker` with retry policy |
 | 19 | ban-direct-sidecar-import | `from aethon_X import` / `from aethon.X import` (all 14 packages) | `from aethon_chassis import ...` |
+| 20 | ban-raw-otel-provider | `TracerProvider(` / `MeterProvider(` | `init_telemetry()` |
+| 21 | ban-raw-set-provider | `set_tracer_provider(` / `set_meter_provider(` | `init_telemetry()` |
+| 22 | ban-raw-psycopg | `import psycopg` / `from psycopg import` / `psycopg.connect(` | `PoolManager` / `startup()` / `migrate()` |
+
+A **coverage self-check** also runs: it parses `__init__.py` and FAILs if any re-exported module has no declared lint coverage. This auto-detects drift when new modules are added to chassis.
 
 ### Opt-out
 
@@ -178,7 +183,7 @@ bash path/to/chassis/scripts/check-chassis-lint.sh src/
 
 ### Maintenance
 
-Adding a package to chassis `__init__.py` requires a corresponding `ban-direct-import` alternation branch in rule 19 and a `ban-raw-X` rule for the primitives it wraps.
+Adding a package to chassis `__init__.py` requires a corresponding `ban-direct-import` alternation branch in rule 19 and a `ban-raw-X` rule for the primitives it wraps. The coverage self-check will FAIL if a new module is re-exported without declaring lint coverage in `_USAGE_COVERED` or `_IMPORT_BAN_ONLY`.
 
 ## What's included (v1.2.0)
 

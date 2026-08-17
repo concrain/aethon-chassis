@@ -1,4 +1,4 @@
-"""Fixture: all 19 violations with # noqa -- linter must exit 0."""
+"""Fixture: all 22 violations with # noqa -- linter must exit 0."""
 import threading
 
 # Category 1: State Mutation
@@ -37,3 +37,10 @@ time.sleep(delay * retry_count)  # noqa
 
 # Category 9: Direct Sidecar Imports
 from aethon_state_machine import execute_transition  # noqa
+
+# Category 10: OTel Setup
+TracerProvider()  # noqa
+set_tracer_provider(None)  # noqa
+
+# Category 11: Postgres
+import psycopg  # noqa
