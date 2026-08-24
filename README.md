@@ -5,7 +5,7 @@ owner: god-node
 depends: [infra/sidecar/circuit-breaker, infra/sidecar/deadlock, infra/sidecar/redis, infra/sidecar/heartbeat, infra/sidecar/idempotent-consumer, infra/sidecar/idempotent-producer, infra/sidecar/otel, infra/sidecar/schema-validator, infra/sidecar/stream-consumer, infra/sidecar/rabbitmq, infra/sidecar/template-pattern, infra/db/schema-driven, infra/sidecar/state-machine, infra/sidecar/rule-registry]
 consumers: [infra/sidecar/integration-tests]
 related: [brain:rule:test-coverage-gates, brain:rule:pinned-runtimes]
-last-verified: 2026-08-17T03:56:39Z
+last-verified: 2026-08-24T06:25:19Z
 ---
 
 # aethon-chassis
@@ -227,4 +227,4 @@ Version bumps are explicit MRs — never silent upgrades. To re-pin after a `pix
 See `graphify-out/GRAPH_REPORT.md` for the real dependency graph.
 
 
-Last verified: 2026-08-08
+Last verified: 2026-08-24
