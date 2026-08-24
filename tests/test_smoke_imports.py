@@ -36,6 +36,7 @@ EXPECTED_EXPORTS = [
     ("decode_entry", "aethon.stream_consumer", "decode_entry"),
     # Resilience (aethon.circuit_breaker)
     ("CircuitBreaker", "aethon.circuit_breaker", "CircuitBreaker"),
+    ("CircuitOpenError", "aethon.circuit_breaker", "CircuitOpenError"),
     # Heartbeat (aethon.heartbeat)
     ("HeartbeatLoop", "aethon.heartbeat", "HeartbeatLoop"),
     ("HeartbeatResult", "aethon.heartbeat", "HeartbeatResult"),
@@ -60,7 +61,9 @@ EXPECTED_EXPORTS = [
     ("AsyncTemplateMethod", "aethon_template_pattern", "AsyncTemplateMethod"),
     # Schema validation (aethon_schema_validator)
     ("validate", "aethon_schema_validator", "validate"),
+    ("validate_by_name", "aethon_schema_validator", "validate_by_name"),
     ("load_schema", "aethon_schema_validator", "load_schema"),
+    ("load_schema_by_name", "aethon_schema_validator", "load_schema_by_name"),
     ("ValidationResult", "aethon_schema_validator", "ValidationResult"),
     # Postgres (aethon_schema_driven_postgres)
     ("PoolManager", "aethon_schema_driven_postgres", "PoolManager"),
@@ -93,7 +96,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 66
+    assert len(aethon_chassis.__all__) == 69
 
 
 def test_all_matches_expected():
