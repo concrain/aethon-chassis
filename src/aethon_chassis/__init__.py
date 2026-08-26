@@ -52,7 +52,7 @@ aethon-chassis: One install, all cross-cutting concerns.
 Removed from chassis (pipeline-specific, not sidecar):
     - aethon-gitlab — pipeline GitLab integration
 """
-__version__ = "1.3.0"
+__version__ = "1.4.0"
 
 # --- State mutation (flat namespace: aethon_state_machine) ---
 from aethon_state_machine import execute_transition, StateMachineEngine, SchemaValidationError
@@ -72,6 +72,9 @@ from aethon_chassis.health import (
     from_rabbitmq,
     sync_check,
 )
+
+# --- Health server (ADR-096 Phase 3) ---
+from aethon_chassis.health_server import HealthServer
 
 # --- Transport (namespace: aethon.rabbitmq) ---
 from aethon.rabbitmq import (
@@ -159,7 +162,7 @@ from aethon_schema_driven_postgres import (
 from aethon_schema_driven_postgres import healthcheck as pg_healthcheck
 
 __all__ = [
-    "HealthResult", "HealthStatus", "PostgresHealthResult",
+    "HealthResult", "HealthStatus", "HealthServer", "PostgresHealthResult",
     "from_rabbitmq", "from_postgres", "sync_check",
     "execute_transition", "StateMachineEngine", "SchemaValidationError",
     "init_telemetry", "shutdown_telemetry",

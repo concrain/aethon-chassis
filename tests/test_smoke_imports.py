@@ -17,6 +17,7 @@ EXPECTED_EXPORTS = [
     ("redis_from_url_async", "aethon.redis", "redis_from_url_async"),
     # Health (chassis-owned canonical types, ADR-096)
     ("HealthResult", "aethon_chassis.health", "HealthResult"),
+    ("HealthServer", "aethon_chassis.health_server", "HealthServer"),
     ("HealthStatus", "aethon_chassis.health", "HealthStatus"),
     ("PostgresHealthResult", "aethon_chassis.health", "PostgresHealthResult"),
     ("from_rabbitmq", "aethon_chassis.health", "from_rabbitmq"),
@@ -102,7 +103,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 74
+    assert len(aethon_chassis.__all__) == 75
 
 
 def test_all_matches_expected():

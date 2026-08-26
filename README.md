@@ -34,10 +34,13 @@ from aethon_chassis import (
     init_telemetry, shutdown_telemetry,
     # Infrastructure — Redis
     redis_from_url, redis_from_url_async,
+    # Health (chassis-owned, ADR-096)
+    HealthResult, HealthStatus, HealthServer, PostgresHealthResult,
+    from_rabbitmq, from_postgres, sync_check,
     # Transport — RabbitMQ
     ConnectionConfig, create_connection, create_channel,
     ResilientConnection, AsyncResilientConnection,
-    create_async_channel, healthcheck, async_healthcheck, HealthResult,
+    create_async_channel, healthcheck, async_healthcheck,
     reconnectable_exceptions,
     # Transport — Redis Streams
     StreamConsumer, ConsumerConfig, StreamEntry, EntryHandler,
@@ -123,6 +126,55 @@ graph TD
     CHASSIS --> PG
 ```
 
+## Health Server (ADR-096)
+
+Graduated L1/L2 health endpoints. L1 (liveness) never checks external deps — prevents restart cascades. L2 (readiness) runs all registered checks.
+
+```python
+from aethon_chassis import HealthServer, HealthResult, HealthStatus
+import os
+
+server = HealthServer(port=int(os.environ["PROJECTOR_HEALTH_PORT"]))
+
+async def check_redis() -> HealthResult:
+    await redis.ping()
+    return HealthResult(status=HealthStatus.HEALTHY, latency_ms=1.0)
+
+server.add_check("redis", check_redis)
+await server.start()
+```
+
+```mermaid
+graph LR
+    CLIENT["Docker / LB"]
+
+    subgraph HS["HealthServer (port)"]
+        HZ["/healthz — L1 liveness"]
+        RZ["/readyz — L2 readiness"]
+        HA["/health — alias"]
+    end
+
+    CLIENT -->|"healthcheck:"| HZ
+    CLIENT -->|"dashboard"| RZ
+    HA -->|"same handler"| HZ
+    HZ -->|"always 200"| CLIENT
+
+    RZ -->|"asyncio.gather"| C1["check: redis"]
+    RZ -->|"asyncio.gather"| C2["check: gitlab"]
+    RZ -->|"asyncio.gather"| C3["check: consumer_group"]
+
+    C1 -->|"HealthResult"| RZ
+    C2 -->|"HealthResult"| RZ
+    C3 -->|"HealthResult"| RZ
+    RZ -->|"200 / 503"| CLIENT
+```
+
+| Endpoint | Checks deps? | Response |
+|----------|-------------|----------|
+| `/healthz` | No — self-only | Always 200 |
+| `/readyz` | Yes — all registered | 200 if all HEALTHY/DEGRADED, 503 if any UNHEALTHY |
+| `/health` | No — alias | Same as `/healthz` |
+
 ## Chassis Linter
 
 `check-chassis-lint.sh` enforces chassis usage patterns across services. It bans raw primitives that the chassis wraps, catching ad-hoc implementations before they create a second source of truth.
@@ -186,12 +238,13 @@ bash path/to/chassis/scripts/check-chassis-lint.sh src/
 
 Adding a package to chassis `__init__.py` requires a corresponding `ban-direct-import` alternation branch in rule 19 and a `ban-raw-X` rule for the primitives it wraps. The coverage self-check will FAIL if a new module is re-exported without declaring lint coverage in `_USAGE_COVERED` or `_IMPORT_BAN_ONLY`.
 
-## What's included (v1.3.0)
+## What's included (v1.4.0)
 
 | Package | Tier | Key symbols |
 |---------|------|-------------|
+| chassis-health | 0 | `HealthResult`, `HealthStatus`, `HealthServer`, `PostgresHealthResult`, `from_rabbitmq`, `from_postgres`, `sync_check` |
 | aethon-redis | 1 | `redis_from_url`, `redis_from_url_async` |
-| aethon-rabbitmq | 1 | `ConnectionConfig`, `ResilientConnection`, `AsyncResilientConnection`, `create_connection`, `create_channel`, `create_async_channel`, `healthcheck`, `async_healthcheck`, `HealthResult`, `reconnectable_exceptions` |
+| aethon-rabbitmq | 1 | `ConnectionConfig`, `ResilientConnection`, `AsyncResilientConnection`, `create_connection`, `create_channel`, `create_async_channel`, `healthcheck`, `async_healthcheck`, `reconnectable_exceptions` |
 | aethon-stream-consumer | 1 | `StreamConsumer`, `ConsumerConfig`, `StreamEntry`, `EntryHandler`, `bootstrap_groups`, `pel_reclaim`, `decode_entry` |
 | aethon-state-machine | 2 | `execute_transition`, `StateMachineEngine`, `SchemaValidationError` |
 | aethon-circuit-breaker | 2 | `CircuitBreaker` |

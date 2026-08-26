@@ -7,6 +7,16 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.4.0] — 2026-08-26
+
+### Added
+- `HealthServer` class in `aethon_chassis.health_server` — graduated L1/L2 health endpoints (ADR-096 Phase 3)
+- `/healthz` (L1 liveness, self-only, always 200), `/readyz` (L2 readiness, runs registered checks, 200/503), `/health` (alias)
+- `add_check(name, check_fn)` for registering async readiness checks; concurrent execution via `asyncio.gather`
+- Re-exported `HealthServer` through `aethon_chassis` (`__all__` 74 → 75)
+- `pytest-asyncio` dev dependency for health server tests
+- Lint coverage self-check: `aethon_chassis.health` and `aethon_chassis.health_server` added to `_IMPORT_BAN_ONLY`
+
 ## [1.3.0] — 2026-08-17
 
 ### Added
