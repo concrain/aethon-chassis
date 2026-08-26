@@ -2,6 +2,9 @@
 aethon-chassis: One install, all cross-cutting concerns.
 
     from aethon_chassis import (
+        # Health (chassis-owned canonical types, ADR-096)
+        HealthResult, HealthStatus, PostgresHealthResult,
+        from_rabbitmq, from_postgres, sync_check,
         # State mutation (schema-driven)
         execute_transition, StateMachineEngine, SchemaValidationError,
         # Observability
@@ -11,7 +14,7 @@ aethon-chassis: One install, all cross-cutting concerns.
         # Transport — RabbitMQ
         ConnectionConfig, create_connection, create_channel,
         ResilientConnection, AsyncResilientConnection,
-        create_async_channel, healthcheck, async_healthcheck, HealthResult,
+        create_async_channel, healthcheck, async_healthcheck,
         reconnectable_exceptions,
         # Transport — Redis Streams
         StreamConsumer, ConsumerConfig, StreamEntry, EntryHandler,
@@ -49,7 +52,7 @@ aethon-chassis: One install, all cross-cutting concerns.
 Removed from chassis (pipeline-specific, not sidecar):
     - aethon-gitlab — pipeline GitLab integration
 """
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 
 # --- State mutation (flat namespace: aethon_state_machine) ---
 from aethon_state_machine import execute_transition, StateMachineEngine, SchemaValidationError
@@ -60,11 +63,20 @@ from aethon.otel import init_telemetry, shutdown_telemetry
 # --- Infrastructure (namespace: aethon.redis) ---
 from aethon.redis import redis_from_url, redis_from_url_async
 
+# --- Health (chassis-owned canonical types, ADR-096 Phase 2) ---
+from aethon_chassis.health import (
+    HealthResult,
+    HealthStatus,
+    PostgresHealthResult,
+    from_postgres,
+    from_rabbitmq,
+    sync_check,
+)
+
 # --- Transport (namespace: aethon.rabbitmq) ---
 from aethon.rabbitmq import (
     AsyncResilientConnection,
     ConnectionConfig,
-    HealthResult,
     ResilientConnection,
     async_healthcheck,
     create_async_channel,
@@ -147,12 +159,14 @@ from aethon_schema_driven_postgres import (
 from aethon_schema_driven_postgres import healthcheck as pg_healthcheck
 
 __all__ = [
+    "HealthResult", "HealthStatus", "PostgresHealthResult",
+    "from_rabbitmq", "from_postgres", "sync_check",
     "execute_transition", "StateMachineEngine", "SchemaValidationError",
     "init_telemetry", "shutdown_telemetry",
     "redis_from_url", "redis_from_url_async",
     "ConnectionConfig", "create_connection", "create_channel",
     "ResilientConnection", "AsyncResilientConnection",
-    "create_async_channel", "healthcheck", "async_healthcheck", "HealthResult",
+    "create_async_channel", "healthcheck", "async_healthcheck",
     "reconnectable_exceptions",
     "StreamConsumer",
     "ConsumerConfig",

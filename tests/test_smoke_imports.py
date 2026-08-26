@@ -15,6 +15,13 @@ EXPECTED_EXPORTS = [
     # Infrastructure (aethon.redis)
     ("redis_from_url", "aethon.redis", "redis_from_url"),
     ("redis_from_url_async", "aethon.redis", "redis_from_url_async"),
+    # Health (chassis-owned canonical types, ADR-096)
+    ("HealthResult", "aethon_chassis.health", "HealthResult"),
+    ("HealthStatus", "aethon_chassis.health", "HealthStatus"),
+    ("PostgresHealthResult", "aethon_chassis.health", "PostgresHealthResult"),
+    ("from_rabbitmq", "aethon_chassis.health", "from_rabbitmq"),
+    ("from_postgres", "aethon_chassis.health", "from_postgres"),
+    ("sync_check", "aethon_chassis.health", "sync_check"),
     # Transport (aethon.rabbitmq)
     ("ConnectionConfig", "aethon.rabbitmq", "ConnectionConfig"),
     ("create_connection", "aethon.rabbitmq", "create_connection"),
@@ -24,7 +31,6 @@ EXPECTED_EXPORTS = [
     ("create_async_channel", "aethon.rabbitmq", "create_async_channel"),
     ("healthcheck", "aethon.rabbitmq", "healthcheck"),
     ("async_healthcheck", "aethon.rabbitmq", "async_healthcheck"),
-    ("HealthResult", "aethon.rabbitmq", "HealthResult"),
     ("reconnectable_exceptions", "aethon.rabbitmq", "reconnectable_exceptions"),
     # Transport — Redis Streams (aethon.stream_consumer)
     ("StreamConsumer", "aethon.stream_consumer", "StreamConsumer"),
@@ -96,7 +102,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 69
+    assert len(aethon_chassis.__all__) == 74
 
 
 def test_all_matches_expected():
