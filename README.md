@@ -5,7 +5,7 @@ owner: god-node
 depends: [infra/sidecar/circuit-breaker, infra/sidecar/deadlock, infra/sidecar/redis, infra/sidecar/heartbeat, infra/sidecar/idempotent-consumer, infra/sidecar/idempotent-producer, infra/sidecar/otel, infra/sidecar/schema-validator, infra/sidecar/stream-consumer, infra/sidecar/rabbitmq, infra/sidecar/template-pattern, infra/db/schema-driven, infra/sidecar/state-machine, infra/sidecar/rule-registry]
 consumers: [infra/sidecar/integration-tests]
 related: [brain:rule:test-coverage-gates, brain:rule:pinned-runtimes]
-last-verified: 2026-08-24T17:40:14Z
+last-verified: 2026-08-27T01:25:00Z
 ---
 
 # aethon-chassis
@@ -238,7 +238,7 @@ bash path/to/chassis/scripts/check-chassis-lint.sh src/
 
 Adding a package to chassis `__init__.py` requires a corresponding `ban-direct-import` alternation branch in rule 19 and a `ban-raw-X` rule for the primitives it wraps. The coverage self-check will FAIL if a new module is re-exported without declaring lint coverage in `_USAGE_COVERED` or `_IMPORT_BAN_ONLY`.
 
-## What's included (v1.4.0)
+## What's included (v1.3.0)
 
 | Package | Tier | Key symbols |
 |---------|------|-------------|
@@ -280,4 +280,4 @@ Version bumps are explicit MRs — never silent upgrades. To re-pin after a `pix
 See `graphify-out/GRAPH_REPORT.md` for the real dependency graph.
 
 
-Last verified: 2026-08-24
+Last verified: 2026-08-27T01:25:00Z
