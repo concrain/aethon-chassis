@@ -165,6 +165,7 @@ _USAGE_COVERED=(
 _IMPORT_BAN_ONLY=(
   aethon_template_pattern aethon.heartbeat aethon_rule_registry
   aethon_chassis.health aethon_chassis.health_server
+  aethon_chassis.command
 )
 
 CHASSIS_INIT="$(dirname "$0")/../src/aethon_chassis/__init__.py"

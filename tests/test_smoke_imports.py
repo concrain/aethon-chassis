@@ -95,6 +95,9 @@ EXPECTED_EXPORTS = [
     ("ResourceOrder", "aethon_deadlock", "ResourceOrder"),
     ("ScopedGate", "aethon_deadlock", "ScopedGate"),
     ("Strategy", "aethon_deadlock", "Strategy"),
+    # Command execution enforcement (aethon_chassis.command)
+    ("CommandError", "aethon_chassis.command", "CommandError"),
+    ("run_or_fail", "aethon_chassis.command", "run_or_fail"),
 ]
 
 
@@ -103,7 +106,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 75
+    assert len(aethon_chassis.__all__) == 77
 
 
 def test_all_matches_expected():

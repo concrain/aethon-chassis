@@ -146,6 +146,9 @@ from aethon_deadlock import (
     Strategy,
 )
 
+# --- Command execution enforcement (§50 error bubble-up) ---
+from aethon_chassis.command import CommandError, run_or_fail
+
 # --- Postgres (flat namespace: aethon_schema_driven_postgres) ---
 from aethon_schema_driven_postgres import (
     PoolManager,
@@ -219,4 +222,6 @@ __all__ = [
     "ResourceOrder",
     "ScopedGate",
     "Strategy",
+    "CommandError",
+    "run_or_fail",
 ]
