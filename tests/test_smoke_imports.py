@@ -98,6 +98,10 @@ EXPECTED_EXPORTS = [
     # Command execution enforcement (aethon_chassis.command)
     ("CommandError", "aethon_chassis.command", "CommandError"),
     ("run_or_fail", "aethon_chassis.command", "run_or_fail"),
+    ("run_or_fail_async", "aethon_chassis.command", "run_or_fail_async"),
+    # Exception handling helpers (aethon_chassis.suppress)
+    ("log_and_reraise", "aethon_chassis.suppress", "log_and_reraise"),
+    ("log_and_suppress", "aethon_chassis.suppress", "log_and_suppress"),
 ]
 
 
@@ -106,7 +110,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 77
+    assert len(aethon_chassis.__all__) == 80
 
 
 def test_all_matches_expected():

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import subprocess
 import sys
 
@@ -37,3 +38,22 @@ def run_or_fail(label: str, cmd: list[str], **kwargs: object) -> str:
         print(result.stderr, end="", file=sys.stderr)
         raise CommandError(label, result.returncode, result.stdout, result.stderr)
     return result.stdout
+
+
+async def run_or_fail_async(label: str, cmd: list[str], **kwargs: object) -> str:
+    """Async version of :func:`run_or_fail` using ``asyncio.create_subprocess_exec``."""
+    kwargs.pop("check", None)
+    proc = await asyncio.create_subprocess_exec(
+        *cmd,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+        **kwargs,
+    )
+    stdout_bytes, stderr_bytes = await proc.communicate()
+    stdout = stdout_bytes.decode() if stdout_bytes else ""
+    stderr = stderr_bytes.decode() if stderr_bytes else ""
+    if proc.returncode != 0:
+        print(stdout, end="")
+        print(stderr, end="", file=sys.stderr)
+        raise CommandError(label, proc.returncode, stdout, stderr)
+    return stdout

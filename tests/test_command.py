@@ -4,7 +4,7 @@ import subprocess
 
 import pytest
 
-from aethon_chassis.command import CommandError, run_or_fail
+from aethon_chassis.command import CommandError, run_or_fail, run_or_fail_async
 
 
 class TestRunOrFailSuccess:
@@ -57,3 +57,41 @@ class TestKwargsEnforcement:
     def test_check_kwarg_stripped(self):
         with pytest.raises(CommandError):
             run_or_fail("label", ["false"], check=True)
+
+
+class TestRunOrFailAsyncSuccess:
+    @pytest.mark.asyncio
+    async def test_returns_stdout(self):
+        assert await run_or_fail_async("echo", ["echo", "hello"]) == "hello\n"
+
+    @pytest.mark.asyncio
+    async def test_empty_stdout(self):
+        assert await run_or_fail_async("true", ["true"]) == ""
+
+
+class TestRunOrFailAsyncFailure:
+    @pytest.mark.asyncio
+    async def test_raises_command_error(self):
+        with pytest.raises(CommandError) as exc_info:
+            await run_or_fail_async("failing-cmd", ["false"])
+        assert exc_info.value.label == "failing-cmd"
+        assert exc_info.value.returncode == 1
+
+    @pytest.mark.asyncio
+    async def test_captures_stderr(self):
+        with pytest.raises(CommandError) as exc_info:
+            await run_or_fail_async("bad", ["sh", "-c", "echo oops >&2; exit 1"])
+        assert "oops" in exc_info.value.stderr
+
+    @pytest.mark.asyncio
+    async def test_captures_stdout_on_failure(self):
+        with pytest.raises(CommandError) as exc_info:
+            await run_or_fail_async("bad", ["sh", "-c", "echo partial; exit 1"])
+        assert "partial" in exc_info.value.stdout
+
+
+class TestRunOrFailAsyncKwargs:
+    @pytest.mark.asyncio
+    async def test_check_kwarg_stripped(self):
+        with pytest.raises(CommandError):
+            await run_or_fail_async("label", ["false"], check=True)

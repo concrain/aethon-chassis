@@ -147,7 +147,8 @@ from aethon_deadlock import (
 )
 
 # --- Command execution enforcement (§50 error bubble-up) ---
-from aethon_chassis.command import CommandError, run_or_fail
+from aethon_chassis.command import CommandError, run_or_fail, run_or_fail_async
+from aethon_chassis.suppress import log_and_reraise, log_and_suppress
 
 # --- Postgres (flat namespace: aethon_schema_driven_postgres) ---
 from aethon_schema_driven_postgres import (
@@ -224,4 +225,7 @@ __all__ = [
     "Strategy",
     "CommandError",
     "run_or_fail",
+    "run_or_fail_async",
+    "log_and_reraise",
+    "log_and_suppress",
 ]
