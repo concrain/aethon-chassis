@@ -73,7 +73,7 @@ class HealthServer:
             try:
                 writer.close()
                 await writer.wait_closed()
-            except Exception:
+            except Exception:  # deliberate-suppress: socket teardown on dropped connection
                 pass
 
     async def _handle_readyz(self, writer: asyncio.StreamWriter) -> None:
