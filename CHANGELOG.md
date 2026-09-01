@@ -7,6 +7,11 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.4.0] — 2026-08-31
+
+[BIZ-000] fix(chassis): align __version__ with pyproject.toml (1.4.0 was manually set, tag is 1.3.0)
+
+
 ## [1.4.0] — 2026-08-26
 
 ### Added
