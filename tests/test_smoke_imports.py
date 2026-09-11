@@ -102,6 +102,38 @@ EXPECTED_EXPORTS = [
     # Exception handling helpers (aethon_chassis.suppress)
     ("log_and_reraise", "aethon_chassis.suppress", "log_and_reraise"),
     ("log_and_suppress", "aethon_chassis.suppress", "log_and_suppress"),
+    # Resilience — exceptions (aethon_resilience)
+    ("ResilienceError", "aethon_resilience", "ResilienceError"),
+    ("AllAttemptsFailedError", "aethon_resilience", "AllAttemptsFailedError"),
+    ("BulkheadFullError", "aethon_resilience", "BulkheadFullError"),
+    ("RateLimitExceededError", "aethon_resilience", "RateLimitExceededError"),
+    ("TimeoutExceededError", "aethon_resilience", "TimeoutExceededError"),
+    # Resilience — policies (aethon_resilience)
+    ("BulkheadPolicy", "aethon_resilience", "BulkheadPolicy"),
+    ("FallbackPolicy", "aethon_resilience", "FallbackPolicy"),
+    ("RateLimiterPolicy", "aethon_resilience", "RateLimiterPolicy"),
+    ("RetryPolicy", "aethon_resilience", "RetryPolicy"),
+    ("TimeoutPolicy", "aethon_resilience", "TimeoutPolicy"),
+    # Resilience — results (aethon_resilience)
+    ("RateLimitResult", "aethon_resilience", "RateLimitResult"),
+    ("ResilientResult", "aethon_resilience", "ResilientResult"),
+    ("RetryResult", "aethon_resilience", "RetryResult"),
+    # Resilience — protocol (aethon_resilience)
+    ("CircuitBreakerProtocol", "aethon_resilience", "CircuitBreakerProtocol"),
+    # Resilience — sync primitives (aethon_resilience)
+    ("Bulkhead", "aethon_resilience", "Bulkhead"),
+    ("RateLimiter", "aethon_resilience", "RateLimiter"),
+    ("resilient", "aethon_resilience", "resilient"),
+    ("retry_sync", "aethon_resilience", "retry_sync"),
+    ("timeout_sync", "aethon_resilience", "timeout_sync"),
+    ("with_fallback", "aethon_resilience", "with_fallback"),
+    # Resilience — async primitives (aethon_resilience)
+    ("AsyncBulkhead", "aethon_resilience", "AsyncBulkhead"),
+    ("AsyncRateLimiter", "aethon_resilience", "AsyncRateLimiter"),
+    ("resilient_async", "aethon_resilience", "resilient_async"),
+    ("retry_async", "aethon_resilience", "retry_async"),
+    ("timeout_async", "aethon_resilience", "timeout_async"),
+    ("with_fallback_async", "aethon_resilience", "with_fallback_async"),
 ]
 
 
@@ -110,7 +142,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 80
+    assert len(aethon_chassis.__all__) == 106
 
 
 def test_all_matches_expected():
