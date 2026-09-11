@@ -130,7 +130,7 @@ check "ban-adhoc-retry-backoff" \
 section "Direct Sidecar Imports"
 
 check "ban-direct-sidecar-import" \
-  'from aethon_state_machine import|from aethon_rule_registry import|from aethon_idempotent_consumer import|from aethon_idempotent_producer import|from aethon_template_pattern import|from aethon_schema_validator import|from aethon_deadlock import|from aethon_schema_driven_postgres import|from aethon\.otel import|from aethon\.redis import|from aethon\.rabbitmq import|from aethon\.stream_consumer import|from aethon\.circuit_breaker import|from aethon\.heartbeat import' \
+  'from aethon_state_machine import|from aethon_rule_registry import|from aethon_idempotent_consumer import|from aethon_idempotent_producer import|from aethon_template_pattern import|from aethon_schema_validator import|from aethon_deadlock import|from aethon_schema_driven_postgres import|from aethon_resilience import|from aethon\.otel import|from aethon\.redis import|from aethon\.rabbitmq import|from aethon\.stream_consumer import|from aethon\.circuit_breaker import|from aethon\.heartbeat import' \
   "from aethon_chassis import ... -- chassis IS the public API"
 
 section "OTel Setup"
