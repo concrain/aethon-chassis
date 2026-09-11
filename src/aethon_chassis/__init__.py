@@ -41,6 +41,17 @@ aethon-chassis: One install, all cross-cutting concerns.
         LeaseManager, AsyncLeaseManager,
         ResourceGraph, AsyncResourceGraph,
         ResourceOrder, ScopedGate, DeadlockDetected,
+        # Resilience primitives
+        ResilienceError, AllAttemptsFailedError, BulkheadFullError,
+        RateLimitExceededError, TimeoutExceededError,
+        BulkheadPolicy, FallbackPolicy, RateLimiterPolicy,
+        RetryPolicy, TimeoutPolicy,
+        RateLimitResult, ResilientResult, RetryResult,
+        CircuitBreakerProtocol,
+        retry_sync, Bulkhead, RateLimiter, timeout_sync,
+        with_fallback, resilient,
+        retry_async, AsyncBulkhead, AsyncRateLimiter, timeout_async,
+        with_fallback_async, resilient_async,
     )
 
     # Postgres (schema-driven)
@@ -52,7 +63,7 @@ aethon-chassis: One install, all cross-cutting concerns.
 Removed from chassis (pipeline-specific, not sidecar):
     - aethon-gitlab — pipeline GitLab integration
 """
-__version__ = "1.3.0"
+__version__ = "1.5.0"
 
 # --- State mutation (flat namespace: aethon_state_machine) ---
 from aethon_state_machine import execute_transition, StateMachineEngine, SchemaValidationError
@@ -146,6 +157,42 @@ from aethon_deadlock import (
     Strategy,
 )
 
+# --- Resilience (flat namespace: aethon_resilience) ---
+from aethon_resilience import (
+    # Exceptions
+    AllAttemptsFailedError,
+    BulkheadFullError,
+    RateLimitExceededError,
+    ResilienceError,
+    TimeoutExceededError,
+    # Policies
+    BulkheadPolicy,
+    FallbackPolicy,
+    RateLimiterPolicy,
+    RetryPolicy,
+    TimeoutPolicy,
+    # Results
+    RateLimitResult,
+    ResilientResult,
+    RetryResult,
+    # Protocol
+    CircuitBreakerProtocol,
+    # Sync primitives
+    Bulkhead,
+    RateLimiter,
+    resilient,
+    retry_sync,
+    timeout_sync,
+    with_fallback,
+    # Async primitives
+    AsyncBulkhead,
+    AsyncRateLimiter,
+    resilient_async,
+    retry_async,
+    timeout_async,
+    with_fallback_async,
+)
+
 # --- Command execution enforcement (§50 error bubble-up) ---
 from aethon_chassis.command import CommandError, run_or_fail, run_or_fail_async
 from aethon_chassis.suppress import log_and_reraise, log_and_suppress
@@ -228,4 +275,36 @@ __all__ = [
     "run_or_fail_async",
     "log_and_reraise",
     "log_and_suppress",
+    # Resilience — exceptions
+    "ResilienceError",
+    "AllAttemptsFailedError",
+    "BulkheadFullError",
+    "RateLimitExceededError",
+    "TimeoutExceededError",
+    # Resilience — policies
+    "BulkheadPolicy",
+    "FallbackPolicy",
+    "RateLimiterPolicy",
+    "RetryPolicy",
+    "TimeoutPolicy",
+    # Resilience — results
+    "RateLimitResult",
+    "ResilientResult",
+    "RetryResult",
+    # Resilience — protocol
+    "CircuitBreakerProtocol",
+    # Resilience — sync primitives
+    "Bulkhead",
+    "RateLimiter",
+    "resilient",
+    "retry_sync",
+    "timeout_sync",
+    "with_fallback",
+    # Resilience — async primitives
+    "AsyncBulkhead",
+    "AsyncRateLimiter",
+    "resilient_async",
+    "retry_async",
+    "timeout_async",
+    "with_fallback_async",
 ]
