@@ -21,6 +21,7 @@ aethon-schema-validator = { path = "../schema-validator", editable = true }
 aethon-template-pattern = { path = "../template-pattern", editable = true }
 aethon-stream-consumer = { path = "../stream-consumer", editable = true }
 aethon-deadlock = { path = "../deadlock", editable = true }
+aethon-resilience = { path = "../resilience", editable = true }
 aethon-schema-driven-postgres = { path = "../../db/schema-driven", editable = true }
 redis = "==7.4.0"
 
