@@ -5,7 +5,7 @@ owner: god-node
 depends: [infra/sidecar/circuit-breaker, infra/sidecar/deadlock, infra/sidecar/redis, infra/sidecar/heartbeat, infra/sidecar/idempotent-consumer, infra/sidecar/idempotent-producer, infra/sidecar/otel, infra/sidecar/schema-validator, infra/sidecar/stream-consumer, infra/sidecar/rabbitmq, infra/sidecar/template-pattern, infra/db/schema-driven, infra/sidecar/state-machine, infra/sidecar/rule-registry]
 consumers: [infra/sidecar/integration-tests]
 related: [brain:rule:test-coverage-gates, brain:rule:pinned-runtimes]
-last-verified: 2026-09-01T01:10:19Z
+last-verified: 2026-09-11T03:28:00Z
 ---
 
 # aethon-chassis
