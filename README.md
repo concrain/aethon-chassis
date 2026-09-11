@@ -238,7 +238,7 @@ bash path/to/chassis/scripts/check-chassis-lint.sh src/
 
 Adding a package to chassis `__init__.py` requires a corresponding `ban-direct-import` alternation branch in rule 19 and a `ban-raw-X` rule for the primitives it wraps. The coverage self-check will FAIL if a new module is re-exported without declaring lint coverage in `_USAGE_COVERED` or `_IMPORT_BAN_ONLY`.
 
-## What's included (v1.4.0)
+## What's included (v1.5.0)
 
 | Package | Tier | Key symbols |
 |---------|------|-------------|
@@ -254,6 +254,7 @@ Adding a package to chassis `__init__.py` requires a corresponding `ban-direct-i
 | aethon-idempotent-consumer | 2b | `idempotent_consumer`, `HandlerContext`, `MessageHandler`, `StreamHandler`, `AsyncMessageHandler`, `AsyncStreamHandler`, `DLQRequired`, `async_idempotent_consumer`, `async_check_retry_budget`, `async_cleanup_and_increment` |
 | aethon-idempotent-producer | 2b | `publish_with_trace_id`, `validate_message` |
 | aethon-deadlock | 2c | `DeadlockDetector`, `AsyncDeadlockDetector`, `Strategy`, `LeaseManager`, `AsyncLeaseManager`, `ResourceGraph`, `AsyncResourceGraph`, `ResourceOrder`, `ScopedGate`, `DeadlockDetected` |
+| aethon-resilience | 2d | `RetryPolicy`, `BulkheadPolicy`, `FallbackPolicy`, `RateLimiterPolicy`, `TimeoutPolicy`, `resilient`, `resilient_async`, `retry_sync`, `retry_async`, `Bulkhead`, `AsyncBulkhead`, `RateLimiter`, `AsyncRateLimiter`, `timeout_sync`, `timeout_async`, `with_fallback`, `with_fallback_async`, `CircuitBreakerProtocol`, `ResilientResult`, `RetryResult`, `RateLimitResult`, `ResilienceError`, `AllAttemptsFailedError`, `BulkheadFullError`, `RateLimitExceededError`, `TimeoutExceededError` |
 | aethon-otel-python | 3 | `init_telemetry`, `shutdown_telemetry` |
 | aethon-schema-validator | 3 | `validate`, `load_schema`, `ValidationResult` |
 | aethon-schema-driven-postgres | 3 | `PoolManager`, `PoolConfig`, `PoolStatus`, `SchemaDrivenTable`, `startup`, `shutdown`, `create_pool`, `close_pool`, `migrate`, `discover_migrations`, `pg_healthcheck` |
@@ -264,7 +265,7 @@ Version pins live in `brain/config/canonical.yaml` (ADR-054). The chassis consum
 
 ## Dependencies
 
-All 14 PyPI deps in `pyproject.toml` / `pixi.toml` are pinned to `==<exact>` versions, cross-checked
+All 15 PyPI deps in `pyproject.toml` / `pixi.toml` are pinned to `==<exact>` versions, cross-checked
 against `brain/config/canonical.yaml` by `tests/test_version_consistency.py::test_canonical_matches_installed`.
 Version bumps are explicit MRs — never silent upgrades. To re-pin after a `pixi update`: run
 `brain/scripts/pin-pixi-deps.sh --apply`.

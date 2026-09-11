@@ -162,8 +162,10 @@ _USAGE_COVERED=(
 #   aethon_template_pattern: setup/execute/teardown is structural; grep can't detect misuse
 #   aethon.heartbeat: ad-hoc periodic loops are legitimate in non-heartbeat contexts
 #   aethon_rule_registry: domain-specific rule matching has no generic grep signal
+#   aethon_resilience: retry/bulkhead/timeout are structural; grep can't detect misuse
 _IMPORT_BAN_ONLY=(
   aethon_template_pattern aethon.heartbeat aethon_rule_registry
+  aethon_resilience
   aethon_chassis.health aethon_chassis.health_server
   aethon_chassis.command aethon_chassis.suppress
 )
