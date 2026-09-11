@@ -7,6 +7,18 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.5.0] — 2026-09-11
+
+### Added
+- Re-export all 26 `aethon-resilience` symbols: 5 exceptions, 5 policies, 3 results, 1 protocol, 6 sync primitives, 6 async primitives
+- `aethon-resilience` added to dependencies (Tier 2d)
+- Chassis lint coverage for `aethon_resilience` module (`_IMPORT_BAN_ONLY`)
+
+### Changed
+- `__all__` expanded from 80 to 106 entries
+- `__version__` bumped from 1.4.0 to 1.5.0
+- Module docstring updated with resilience primitives section
+
 ## [1.4.0] — 2026-08-31
 
 [BIZ-000] fix(chassis): align __version__ with pyproject.toml (1.4.0 was manually set, tag is 1.3.0)
