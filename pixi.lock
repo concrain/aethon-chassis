@@ -1058,6 +1058,8 @@ packages:
   requires_python: ==3.13.*
 - pypi: ../idempotent-producer
   name: aethon-idempotent-producer
+  requires_dist:
+  - opentelemetry-api>=1.20
   requires_python: ==3.13.*
 - pypi: ../otel
   name: aethon-otel-python
@@ -1108,6 +1110,7 @@ packages:
   name: aethon-stream-consumer
   requires_dist:
   - redis>=7.0,<8
+  - opentelemetry-api>=1.20
   requires_python: ==3.13.*
 - pypi: ../template-pattern
   name: aethon-template-pattern
