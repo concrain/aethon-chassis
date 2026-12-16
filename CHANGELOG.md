@@ -7,6 +7,11 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.6.0] — 2026-12-16
+
+phase 6: the hop classes traced at import
+
+
 ## [1.5.0] — 2026-09-13
 
 [BIZ-000] chore: commit stragglers missed by epic commits
