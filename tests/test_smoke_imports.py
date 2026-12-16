@@ -12,6 +12,8 @@ EXPECTED_EXPORTS = [
     # Observability (aethon.otel)
     ("init_telemetry", "aethon.otel", "init_telemetry"),
     ("shutdown_telemetry", "aethon.otel", "shutdown_telemetry"),
+    ("trace_all", "aethon.otel", "trace_all"),
+    ("TRACED", "aethon_chassis.traced", "TRACED"),
     # Infrastructure (aethon.redis)
     ("redis_from_url", "aethon.redis", "redis_from_url"),
     ("redis_from_url_async", "aethon.redis", "redis_from_url_async"),
@@ -142,7 +144,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 106
+    assert len(aethon_chassis.__all__) == 108
 
 
 def test_all_matches_expected():

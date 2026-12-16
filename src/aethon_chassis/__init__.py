@@ -212,11 +212,14 @@ from aethon_schema_driven_postgres import (
 )
 from aethon_schema_driven_postgres import healthcheck as pg_healthcheck
 
+from aethon.otel import trace_all
+from aethon_chassis.traced import TRACED
+
 __all__ = [
     "HealthResult", "HealthStatus", "HealthServer", "PostgresHealthResult",
     "from_rabbitmq", "from_postgres", "sync_check",
     "execute_transition", "StateMachineEngine", "SchemaValidationError",
-    "init_telemetry", "shutdown_telemetry",
+    "init_telemetry", "shutdown_telemetry", "trace_all", "TRACED",
     "redis_from_url", "redis_from_url_async",
     "ConnectionConfig", "create_connection", "create_channel",
     "ResilientConnection", "AsyncResilientConnection",
