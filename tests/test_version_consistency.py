@@ -1,4 +1,4 @@
-"""brain/config/canonical.yaml versions match what's actually installed."""
+"""brain/lib/canonical.yaml versions match what's actually installed."""
 import importlib.metadata
 import os
 import pathlib
