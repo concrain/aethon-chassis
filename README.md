@@ -238,12 +238,13 @@ bash path/to/chassis/scripts/check-chassis-lint.sh src/
 
 Adding a package to chassis `__init__.py` requires a corresponding `ban-direct-import` alternation branch in rule 19 and a `ban-raw-X` rule for the primitives it wraps. The coverage self-check will FAIL if a new module is re-exported without declaring lint coverage in `_USAGE_COVERED` or `_IMPORT_BAN_ONLY`.
 
-## What's included (v1.6.1)
+## What's included (v1.7.0)
 
 | Package | Tier | Key symbols |
 |---------|------|-------------|
 | chassis-health | 0 | `HealthResult`, `HealthStatus`, `HealthServer`, `PostgresHealthResult`, `from_rabbitmq`, `from_postgres`, `sync_check` |
-| aethon-redis | 1 | `redis_from_url`, `redis_from_url_async` |
+| aethon-redis | 1 | `redis_from_url`, `redis_from_url_async`, `emit_event` |
+| chassis (own) | 0 | `run_or_fail`, `run_or_fail_async`, `CommandError`, `log_and_reraise`, `log_and_suppress`, `Waterfall` (Bazel --keep_going: every step to the end, each log kept, one verdict; bridges `brain/lib/waterfall.sh` and `pipeline/workflows/lib/waterfall.js`) |
 | aethon-rabbitmq | 1 | `ConnectionConfig`, `ResilientConnection`, `AsyncResilientConnection`, `create_connection`, `create_channel`, `create_async_channel`, `healthcheck`, `async_healthcheck`, `reconnectable_exceptions` |
 | aethon-stream-consumer | 1 | `StreamConsumer`, `ConsumerConfig`, `StreamEntry`, `EntryHandler`, `bootstrap_groups`, `pel_reclaim`, `decode_entry` |
 | aethon-state-machine | 2 | `execute_transition`, `StateMachineEngine`, `SchemaValidationError` |

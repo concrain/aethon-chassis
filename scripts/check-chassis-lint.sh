@@ -167,7 +167,7 @@ _IMPORT_BAN_ONLY=(
   aethon_template_pattern aethon.heartbeat aethon_rule_registry
   aethon_resilience aethon.redis.ops
   aethon_chassis.health aethon_chassis.health_server
-  aethon_chassis.command aethon_chassis.suppress aethon_chassis.traced
+  aethon_chassis.command aethon_chassis.suppress aethon_chassis.traced aethon_chassis.waterfall
 )
 
 CHASSIS_INIT="$(dirname "$0")/../src/aethon_chassis/__init__.py"

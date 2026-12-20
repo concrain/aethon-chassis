@@ -100,6 +100,7 @@ EXPECTED_EXPORTS = [
     ("Strategy", "aethon_deadlock", "Strategy"),
     # Command execution enforcement (aethon_chassis.command)
     ("CommandError", "aethon_chassis.command", "CommandError"),
+    ("Waterfall", "aethon_chassis.waterfall", "Waterfall"),
     ("run_or_fail", "aethon_chassis.command", "run_or_fail"),
     ("run_or_fail_async", "aethon_chassis.command", "run_or_fail_async"),
     # Exception handling helpers (aethon_chassis.suppress)
@@ -145,7 +146,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 109
+    assert len(aethon_chassis.__all__) == 110
 
 
 def test_all_matches_expected():

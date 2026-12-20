@@ -7,6 +7,10 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.7.0]
+
+`Waterfall`: the one logging pattern (Bazel --keep_going) — every step runs to the end, each log kept under `.cache/drift/out/<thread>/`, one verdict at `end()`; `needs=` skips and still reports a dependent of a failed step. `brain/lib/waterfall.sh` (bash) and `brain/pipeline/workflows/lib/waterfall.js` (the workflows) are its bridges.
+
 ## [1.6.1]
 
 `emit_event` exported: `aethon.redis.ops.emit` (HSET + index + XADD atomically) through the chassis, so no consumer imports the sidecar directly for it.
