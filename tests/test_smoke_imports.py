@@ -17,6 +17,7 @@ EXPECTED_EXPORTS = [
     # Infrastructure (aethon.redis)
     ("redis_from_url", "aethon.redis", "redis_from_url"),
     ("redis_from_url_async", "aethon.redis", "redis_from_url_async"),
+    ("emit_event", "aethon.redis.ops", "emit"),
     # Health (chassis-owned canonical types, ADR-096)
     ("HealthResult", "aethon_chassis.health", "HealthResult"),
     ("HealthServer", "aethon_chassis.health_server", "HealthServer"),
@@ -144,7 +145,7 @@ def test_full_import():
     import-order conflicts, circular transitive imports, module-level side effects."""
     import aethon_chassis
 
-    assert len(aethon_chassis.__all__) == 108
+    assert len(aethon_chassis.__all__) == 109
 
 
 def test_all_matches_expected():

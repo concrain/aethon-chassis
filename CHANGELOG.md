@@ -7,6 +7,10 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.6.1]
+
+`emit_event` exported: `aethon.redis.ops.emit` (HSET + index + XADD atomically) through the chassis, so no consumer imports the sidecar directly for it.
+
 ## [1.6.0] — 2026-12-16
 
 phase 6: the hop classes traced at import

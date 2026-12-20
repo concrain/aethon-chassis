@@ -73,6 +73,7 @@ from aethon.otel import init_telemetry, shutdown_telemetry
 
 # --- Infrastructure (namespace: aethon.redis) ---
 from aethon.redis import redis_from_url, redis_from_url_async
+from aethon.redis.ops import emit as emit_event  # HSET + index + XADD atomically (the sidecar's Lua): the one way to record a fact and say it
 
 # --- Health (chassis-owned canonical types, ADR-096 Phase 2) ---
 from aethon_chassis.health import (
@@ -220,7 +221,7 @@ __all__ = [
     "from_rabbitmq", "from_postgres", "sync_check",
     "execute_transition", "StateMachineEngine", "SchemaValidationError",
     "init_telemetry", "shutdown_telemetry", "trace_all", "TRACED",
-    "redis_from_url", "redis_from_url_async",
+    "redis_from_url", "redis_from_url_async", "emit_event",
     "ConnectionConfig", "create_connection", "create_channel",
     "ResilientConnection", "AsyncResilientConnection",
     "create_async_channel", "healthcheck", "async_healthcheck",

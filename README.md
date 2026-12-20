@@ -33,7 +33,7 @@ from aethon_chassis import (
     # Observability
     init_telemetry, shutdown_telemetry,
     # Infrastructure — Redis
-    redis_from_url, redis_from_url_async,
+    redis_from_url, redis_from_url_async, emit_event,
     # Health (chassis-owned, ADR-096)
     HealthResult, HealthStatus, HealthServer, PostgresHealthResult,
     from_rabbitmq, from_postgres, sync_check,
@@ -88,7 +88,7 @@ graph TD
     SVC -->|"from aethon_chassis import ..."| CHASSIS["aethon-chassis<br/>__init__.py re-exports"]
 
     subgraph tier1["Tier 1 — Infrastructure + Transport"]
-        REDIS["aethon-redis<br/>redis_from_url, redis_from_url_async"]
+        REDIS["aethon-redis<br/>redis_from_url, redis_from_url_async, emit_event"]
         RABBIT["aethon-rabbitmq<br/>ConnectionConfig, ResilientConnection,<br/>create_connection, healthcheck"]
         STREAM["aethon-stream-consumer<br/>StreamConsumer, ConsumerConfig,<br/>bootstrap_groups, pel_reclaim"]
     end
@@ -238,7 +238,7 @@ bash path/to/chassis/scripts/check-chassis-lint.sh src/
 
 Adding a package to chassis `__init__.py` requires a corresponding `ban-direct-import` alternation branch in rule 19 and a `ban-raw-X` rule for the primitives it wraps. The coverage self-check will FAIL if a new module is re-exported without declaring lint coverage in `_USAGE_COVERED` or `_IMPORT_BAN_ONLY`.
 
-## What's included (v1.6.0)
+## What's included (v1.6.1)
 
 | Package | Tier | Key symbols |
 |---------|------|-------------|
