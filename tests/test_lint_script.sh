@@ -92,6 +92,7 @@ echo "PASS: lint_should_fail_otel_psycopg.py triggered all 3 OTel/Postgres rules
 
 # -- Test 4c: Coverage self-check regression (unknown module = FAIL) --
 _sc_dir=$(mktemp -d)
+_ac4_dir=""
 trap 'rm -rf "$_sc_dir" "$_ac4_dir"' EXIT
 mkdir -p "$_sc_dir/scripts" "$_sc_dir/src/aethon_chassis"
 cp "$SCRIPT" "$_sc_dir/scripts/check-chassis-lint.sh"

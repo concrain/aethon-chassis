@@ -3,7 +3,6 @@
 Must pass all 19 rules. Verifies that grep patterns don't fire on
 legitimate code that superficially resembles violations.
 """
-
 from aethon_chassis import (
     execute_transition,
     redis_from_url,

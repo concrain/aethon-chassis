@@ -1,5 +1,4 @@
 """Fixture: all 22 violations with # noqa -- linter must exit 0."""
-
 import threading
 
 # Category 1: State Mutation
@@ -26,7 +25,6 @@ from jsonschema import validate as jv  # noqa
 
 # Category 6: Transport -- RabbitMQ
 import pika  # noqa
-
 ch = conn.channel()  # noqa
 
 # Category 7: Transport -- Redis Streams
@@ -34,8 +32,7 @@ entries = r.xread({"stream:events": "0"})  # noqa
 r.xadd("stream:events", {"data": "value"})  # noqa
 
 # Category 8: Circuit Breaking
-if failure_count > threshold:
-    open_circuit()  # noqa
+if failure_count > threshold: open_circuit()  # noqa
 time.sleep(delay * retry_count)  # noqa
 
 # Category 9: Direct Sidecar Imports
