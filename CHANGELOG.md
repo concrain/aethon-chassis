@@ -7,6 +7,11 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.7.2] — 2026-12-21
+
+system-refactor: exec bit in git for 1 shebang scripts
+
+
 ## [1.7.1]
 
 `Waterfall.step` checks every argv against `brain/lib/adoption.yaml` (`lib/adhoc_check.py`) before running it: an ad-hoc shape is refused (rc 3) and its log names the one way; `caller=` names the script whose homes apply. The bash and js bridges do the same.
