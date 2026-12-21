@@ -238,7 +238,7 @@ bash path/to/chassis/scripts/check-chassis-lint.sh src/
 
 Adding a package to chassis `__init__.py` requires a corresponding `ban-direct-import` alternation branch in rule 19 and a `ban-raw-X` rule for the primitives it wraps. The coverage self-check will FAIL if a new module is re-exported without declaring lint coverage in `_USAGE_COVERED` or `_IMPORT_BAN_ONLY`.
 
-## What's included (v1.7.0)
+## What's included (v1.7.1)
 
 | Package | Tier | Key symbols |
 |---------|------|-------------|

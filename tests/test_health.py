@@ -108,10 +108,8 @@ class TestFromRabbitmq:
 
 class TestFromPostgres:
     def test_healthy_result(self):
-        from aethon_schema_driven_postgres.models import (
-            HealthResult as PgHealthResult,
-            PoolStatus,
-        )
+        from aethon_schema_driven_postgres.models import HealthResult as PgHealthResult
+        from aethon_schema_driven_postgres.models import PoolStatus
 
         pg = PgHealthResult(
             status=PoolStatus.HEALTHY,
@@ -130,10 +128,8 @@ class TestFromPostgres:
         assert result.pool_available == 8
 
     def test_degraded_result(self):
-        from aethon_schema_driven_postgres.models import (
-            HealthResult as PgHealthResult,
-            PoolStatus,
-        )
+        from aethon_schema_driven_postgres.models import HealthResult as PgHealthResult
+        from aethon_schema_driven_postgres.models import PoolStatus
 
         pg = PgHealthResult(
             status=PoolStatus.DEGRADED,
@@ -147,10 +143,8 @@ class TestFromPostgres:
         assert result.healthy is True
 
     def test_unhealthy_result(self):
-        from aethon_schema_driven_postgres.models import (
-            HealthResult as PgHealthResult,
-            PoolStatus,
-        )
+        from aethon_schema_driven_postgres.models import HealthResult as PgHealthResult
+        from aethon_schema_driven_postgres.models import PoolStatus
 
         pg = PgHealthResult(
             status=PoolStatus.UNHEALTHY,
@@ -166,10 +160,8 @@ class TestFromPostgres:
         assert result.error == "connection refused"
 
     def test_return_type_is_postgres_health_result(self):
-        from aethon_schema_driven_postgres.models import (
-            HealthResult as PgHealthResult,
-            PoolStatus,
-        )
+        from aethon_schema_driven_postgres.models import HealthResult as PgHealthResult
+        from aethon_schema_driven_postgres.models import PoolStatus
 
         pg = PgHealthResult(
             status=PoolStatus.HEALTHY,

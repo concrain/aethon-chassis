@@ -5,7 +5,6 @@ when imported via aethon_chassis rather than aethon_schema_validator directly.
 """
 
 import json
-import tempfile
 from pathlib import Path
 
 import pytest
@@ -85,8 +84,9 @@ class TestChassisSchemaValidatorIntegration:
 
     def test_identity_with_source_package(self):
         """Chassis re-exports are the same objects as source package exports."""
-        import aethon_chassis
         import aethon_schema_validator
+
+        import aethon_chassis
 
         assert aethon_chassis.validate is aethon_schema_validator.validate
         assert aethon_chassis.load_schema is aethon_schema_validator.load_schema

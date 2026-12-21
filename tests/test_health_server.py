@@ -339,7 +339,7 @@ class TestHttpEdgeCases:
                 reader, writer = await asyncio.open_connection("127.0.0.1", server_port)
                 writer.write(b"GET /healthz HTTP/1.1\r\nHost: localhost\r\n\r\n")
                 await writer.drain()
-                data = await asyncio.wait_for(reader.read(4096), timeout=2.0)
+                await asyncio.wait_for(reader.read(4096), timeout=2.0)
                 writer.close()
                 await writer.wait_closed()
         finally:

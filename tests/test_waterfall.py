@@ -1,5 +1,7 @@
 """Waterfall: every step runs and reports, a failed need skips its dependents and still reports them, each log is kept, the verdict comes last."""
 
+from pathlib import Path
+
 from aethon_chassis import Waterfall
 
 
@@ -32,3 +34,11 @@ def test_callable_exception_is_the_log(tmp_path, capsys):
     w = Waterfall("t", root=tmp_path)
     w.step("boom", lambda: 1 / 0)
     assert w.end() == 1 and "ZeroDivisionError" in (tmp_path / ".cache/drift/out/t/01-boom.out").read_text()
+
+
+def test_adhoc_shape_is_refused_before_running(tmp_path, monkeypatch):
+    brain = Path(__file__).resolve().parents[4] / "brain"
+    w = Waterfall("t-adhoc", root=brain)
+    s = w.step("raw docker", ["docker", "exec", "x", "true"])
+    assert s.rc == 3 and "ad hoc -> docker" in (brain / s.log).read_text()
+    assert w.step("the tool", ["true"]).rc == 0

@@ -7,6 +7,10 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.7.1]
+
+`Waterfall.step` checks every argv against `brain/lib/adoption.yaml` (`lib/adhoc_check.py`) before running it: an ad-hoc shape is refused (rc 3) and its log names the one way; `caller=` names the script whose homes apply. The bash and js bridges do the same.
+
 ## [1.7.0]
 
 `Waterfall`: the one logging pattern (Bazel --keep_going) — every step runs to the end, each log kept under `.cache/drift/out/<thread>/`, one verdict at `end()`; `needs=` skips and still reports a dependent of a failed step. `brain/lib/waterfall.sh` (bash) and `brain/pipeline/workflows/lib/waterfall.js` (the workflows) are its bridges.

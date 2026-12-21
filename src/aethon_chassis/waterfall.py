@@ -1,10 +1,11 @@
-"""The one logging pattern (Bazel --keep_going): a Waterfall(name) runs every step to the end whatever failed before (a step whose `needs` did not pass is skipped and still reported, as Bazel treats the dependents of a failed target), keeps each step's whole output under <root>/.cache/drift/out/<name>/<n>-<label>.out, prints one row per step and gives one verdict at end(); brain/lib/waterfall.sh (bash) and brain/pipeline/workflows/lib/waterfall.js (the workflows) are its bridges, same rows, same log layout, same exit rule."""
+"""The one logging pattern (Bazel --keep_going); every argv step is checked against lib/adoption.yaml first and an ad-hoc shape is refused (rc 3) and named, `caller` being the script whose homes apply: a Waterfall(name) runs every step to the end whatever failed before (a step whose `needs` did not pass is skipped and still reported, as Bazel treats the dependents of a failed target), keeps each step's whole output under <root>/.cache/drift/out/<name>/<n>-<label>.out, prints one row per step and gives one verdict at end(); brain/lib/waterfall.sh (bash) and brain/pipeline/workflows/lib/waterfall.js (the workflows) are its bridges, same rows, same log layout, same exit rule."""
 
 from __future__ import annotations
 
 import os
 import re
 import subprocess
+import sys
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -25,6 +26,7 @@ class Waterfall:
     name: str
     root: Path = field(default_factory=lambda: Path(os.environ.get("BRAIN_ROOT") or os.path.expanduser("~/aethon/brain")))
     steps: list[Step] = field(default_factory=list)
+    caller: str = ""
 
     @property
     def dir(self) -> Path:
@@ -59,13 +61,18 @@ class Waterfall:
                         print(f"{type(e).__name__}: {e}")
                         rc = 1
             else:
-                rc = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, **run_kwargs).returncode  # deliberate-suppress: the rc is the step's verdict; its whole output is the log
+                verdict = subprocess.run([sys.executable, str(Path(os.environ.get("BRAIN_ROOT") or os.path.expanduser("~/aethon/brain")) / "lib" / "adhoc_check.py"), self.caller, "--", *map(str, cmd)], capture_output=True, text=True)  # deliberate-suppress: the verdict is the rc
+                if verdict.returncode:
+                    fh.write("refused before running: the command is an ad-hoc shape (rules/one-way-per-lib.md)\n" + verdict.stdout)
+                    rc = 3
+                else:
+                    rc = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, **run_kwargs).returncode  # deliberate-suppress: the rc is the step's verdict; its whole output is the log
         s = Step(label, rc, int((time.monotonic() - t0) * 1000), str(log.relative_to(self.root)))
         self.steps.append(s)
         print(f"  {'✓' if rc == 0 else '✗'} {label:<44} {s.ms:>6}ms  {s.log}", flush=True)
         if rc != 0:
             lines = log.read_text().splitlines()[-tail:]
-            print("\n".join(f"      {l}" for l in lines), flush=True)
+            print("\n".join(f"      {line}" for line in lines), flush=True)
         return s
 
     def failed(self) -> list[Step]:

@@ -95,8 +95,9 @@ class TestChassisTemplateMethodIntegration:
 
     def test_identity_with_source_package(self) -> None:
         """Chassis re-exports are the same objects as source package exports."""
-        import aethon_chassis
         import aethon_template_pattern
+
+        import aethon_chassis
 
         assert aethon_chassis.TemplateMethod is aethon_template_pattern.TemplateMethod
         assert aethon_chassis.AsyncTemplateMethod is aethon_template_pattern.AsyncTemplateMethod

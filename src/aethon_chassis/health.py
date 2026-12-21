@@ -9,15 +9,13 @@ from __future__ import annotations
 
 import asyncio
 import functools
-from collections.abc import Callable, Awaitable
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from enum import Enum
 
 from aethon.rabbitmq.health import HealthResult as RmqHealthResult
-from aethon_schema_driven_postgres.models import (
-    HealthResult as PgHealthResult,
-    PoolStatus,
-)
+from aethon_schema_driven_postgres.models import HealthResult as PgHealthResult
+from aethon_schema_driven_postgres.models import PoolStatus
 
 
 class HealthStatus(Enum):

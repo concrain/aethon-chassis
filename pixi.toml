@@ -29,6 +29,7 @@ redis = "==7.4.0"
 test-lint = "bash tests/test_lint_script.sh"
 test = { cmd = "pytest tests/ --cov=aethon_chassis --cov-report=term-missing --cov-report=json --cov-fail-under=100 -q", depends-on = ["test-lint"] }
 lint = "ruff check src/ tests/"
+lint-fix = "ruff check --fix src/ tests/"
 typecheck = "pyright src/"
 
 [feature.dev.pypi-dependencies]

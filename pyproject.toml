@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aethon-chassis"
-version = "1.7.0"
+version = "1.7.1"
 description = "Service chassis — one install, all cross-cutting concerns"
 requires-python = "==3.13.*"
 dependencies = [
@@ -39,3 +39,12 @@ packages = ["src/aethon_chassis"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
