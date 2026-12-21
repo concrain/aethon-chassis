@@ -7,6 +7,11 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.7.4] — 2026-12-21
+
+system-refactor: README links on the renamed keys
+
+
 ## [1.7.3] — 2026-12-21
 
 system-refactor: the waterfall tells a refusal from the check crashing
