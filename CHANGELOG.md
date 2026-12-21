@@ -7,6 +7,11 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.7.5] — 2026-12-21
+
+system-refactor: 7e.4 the lock follows aethon-redis's new dependency
+
+
 ## [1.7.4] — 2026-12-21
 
 system-refactor: README links on the renamed keys
