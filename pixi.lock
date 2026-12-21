@@ -1095,6 +1095,7 @@ packages:
   name: aethon-redis
   requires_dist:
   - redis>=7.0,<8
+  - aethon-schema-validator
   requires_python: ==3.13.*
 - pypi: ../resilience
   name: aethon-resilience
