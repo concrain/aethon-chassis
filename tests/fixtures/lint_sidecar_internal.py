@@ -5,6 +5,7 @@ The linter's sidecar-internal exclusion (grep -v 'sidecar/[^/]*/src/')
 filters these out when the file path contains sidecar/*/src/.
 Used by AC-4 test (temp dir with sidecar/fake/src/ path structure).
 """
+
 import threading
 import redis
 

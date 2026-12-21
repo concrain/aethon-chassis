@@ -1,4 +1,5 @@
 """brain/lib/canonical.yaml versions match what's actually installed."""
+
 import importlib.metadata
 import os
 import pathlib
@@ -43,10 +44,8 @@ def test_canonical_matches_installed():
             installed = importlib.metadata.version(pkg)
         except importlib.metadata.PackageNotFoundError:
             if is_chassis_dep:
-                pytest.fail(
-                    f"{pkg} is a chassis dependency but is not installed"
-                )
+                pytest.fail(f"{pkg} is a chassis dependency but is not installed")
             continue
-        assert installed == expected, (
-            f"{pkg}: canonical={expected}, installed={installed}"
-        )
+        assert (
+            installed == expected
+        ), f"{pkg}: canonical={expected}, installed={installed}"

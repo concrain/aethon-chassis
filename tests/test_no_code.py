@@ -1,9 +1,13 @@
 """Chassis has zero logic — only imports, __version__, __all__, and docstrings."""
+
 import ast
 import pathlib
 
 _INIT_PATH = (
-    pathlib.Path(__file__).resolve().parent.parent / "src" / "aethon_chassis" / "__init__.py"
+    pathlib.Path(__file__).resolve().parent.parent
+    / "src"
+    / "aethon_chassis"
+    / "__init__.py"
 )
 
 

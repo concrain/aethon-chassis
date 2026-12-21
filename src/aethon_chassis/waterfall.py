@@ -62,9 +62,12 @@ class Waterfall:
                         rc = 1
             else:
                 verdict = subprocess.run([sys.executable, str(Path(os.environ.get("BRAIN_ROOT") or os.path.expanduser("~/aethon/brain")) / "lib" / "adhoc_check.py"), self.caller, "--", *map(str, cmd)], capture_output=True, text=True)  # deliberate-suppress: the verdict is the rc
-                if verdict.returncode:
+                if verdict.returncode == 3:
                     fh.write("refused before running: the command is an ad-hoc shape (rules/one-way-per-lib.md)\n" + verdict.stdout)
                     rc = 3
+                elif verdict.returncode:
+                    fh.write(f"the ad-hoc check itself failed (rc {verdict.returncode}), so the step did not run\n" + verdict.stdout + verdict.stderr)
+                    rc = verdict.returncode
                 else:
                     rc = subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, **run_kwargs).returncode  # deliberate-suppress: the rc is the step's verdict; its whole output is the log
         s = Step(label, rc, int((time.monotonic() - t0) * 1000), str(log.relative_to(self.root)))

@@ -91,7 +91,9 @@ class TestFromRabbitmq:
     def test_unhealthy_result(self):
         from aethon.rabbitmq.health import HealthResult as RmqHealthResult
 
-        rmq = RmqHealthResult(healthy=False, latency_ms=0.0, details="connection refused")
+        rmq = RmqHealthResult(
+            healthy=False, latency_ms=0.0, details="connection refused"
+        )
         result = from_rabbitmq(rmq)
 
         assert result.status == HealthStatus.UNHEALTHY

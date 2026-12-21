@@ -1,4 +1,5 @@
 """Every re-exported symbol must resolve to the correct object from the correct package."""
+
 import importlib
 
 import pytest
@@ -60,9 +61,21 @@ EXPECTED_EXPORTS = [
     ("AsyncMessageHandler", "aethon_idempotent_consumer", "AsyncMessageHandler"),
     ("AsyncStreamHandler", "aethon_idempotent_consumer", "AsyncStreamHandler"),
     ("DLQRequired", "aethon_idempotent_consumer", "DLQRequired"),
-    ("async_check_retry_budget", "aethon_idempotent_consumer", "async_check_retry_budget"),
-    ("async_cleanup_and_increment", "aethon_idempotent_consumer", "async_cleanup_and_increment"),
-    ("async_idempotent_consumer", "aethon_idempotent_consumer", "async_idempotent_consumer"),
+    (
+        "async_check_retry_budget",
+        "aethon_idempotent_consumer",
+        "async_check_retry_budget",
+    ),
+    (
+        "async_cleanup_and_increment",
+        "aethon_idempotent_consumer",
+        "async_cleanup_and_increment",
+    ),
+    (
+        "async_idempotent_consumer",
+        "aethon_idempotent_consumer",
+        "async_idempotent_consumer",
+    ),
     # Idempotent producer (aethon_idempotent_producer)
     ("publish_with_trace_id", "aethon_idempotent_producer", "publish_with_trace_id"),
     ("validate_message", "aethon_idempotent_producer", "validate_message"),
@@ -156,9 +169,7 @@ def test_all_matches_expected():
     assert set(aethon_chassis.__all__) == {s for s, _, _ in EXPECTED_EXPORTS}
 
 
-@pytest.mark.parametrize(
-    "chassis_symbol,source_module,source_symbol", EXPECTED_EXPORTS
-)
+@pytest.mark.parametrize("chassis_symbol,source_module,source_symbol", EXPECTED_EXPORTS)
 def test_import_exists(chassis_symbol, source_module, source_symbol):
     """Every re-exported symbol resolves."""
     import aethon_chassis
@@ -168,9 +179,7 @@ def test_import_exists(chassis_symbol, source_module, source_symbol):
     ), f"aethon_chassis.{chassis_symbol} not found"
 
 
-@pytest.mark.parametrize(
-    "chassis_symbol,source_module,source_symbol", EXPECTED_EXPORTS
-)
+@pytest.mark.parametrize("chassis_symbol,source_module,source_symbol", EXPECTED_EXPORTS)
 def test_import_identity(chassis_symbol, source_module, source_symbol):
     """Chassis re-export is the same object as the source package export.
     This is the core contract: one import path, same object."""
@@ -179,6 +188,6 @@ def test_import_identity(chassis_symbol, source_module, source_symbol):
     source_mod = importlib.import_module(source_module)
     chassis_obj = getattr(aethon_chassis, chassis_symbol)
     source_obj = getattr(source_mod, source_symbol)
-    assert chassis_obj is source_obj, (
-        f"aethon_chassis.{chassis_symbol} is not {source_module}.{source_symbol}"
-    )
+    assert (
+        chassis_obj is source_obj
+    ), f"aethon_chassis.{chassis_symbol} is not {source_module}.{source_symbol}"

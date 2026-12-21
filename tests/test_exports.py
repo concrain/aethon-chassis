@@ -4,4 +4,6 @@ import aethon_chassis
 
 
 def test_emit_event_exported():
-    assert callable(aethon_chassis.emit_event) and "emit_event" in aethon_chassis.__all__
+    assert (
+        callable(aethon_chassis.emit_event) and "emit_event" in aethon_chassis.__all__
+    )

@@ -1,4 +1,5 @@
 """Fixture: must trigger 3 chassis lint rules (ban-raw-hset-state, ban-raw-threading, ban-empty-trace-id)."""
+
 import threading
 
 # ban-raw-threading

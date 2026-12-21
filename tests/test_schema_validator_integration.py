@@ -90,4 +90,6 @@ class TestChassisSchemaValidatorIntegration:
 
         assert aethon_chassis.validate is aethon_schema_validator.validate
         assert aethon_chassis.load_schema is aethon_schema_validator.load_schema
-        assert aethon_chassis.ValidationResult is aethon_schema_validator.ValidationResult
+        assert (
+            aethon_chassis.ValidationResult is aethon_schema_validator.ValidationResult
+        )

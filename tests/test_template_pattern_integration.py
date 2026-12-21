@@ -33,7 +33,9 @@ class TestChassisTemplateMethodIntegration:
                 self.calls.append("execute")
                 return "result"
 
-            def teardown(self, ctx: dict[str, Any], error: BaseException | None) -> None:
+            def teardown(
+                self, ctx: dict[str, Any], error: BaseException | None
+            ) -> None:
                 self.calls.append("teardown")
 
         op = RecordingOp()
@@ -72,7 +74,9 @@ class TestChassisTemplateMethodIntegration:
                 self.calls.append("execute")
                 return "async_result"
 
-            async def teardown(self, ctx: dict[str, Any], error: BaseException | None) -> None:
+            async def teardown(
+                self, ctx: dict[str, Any], error: BaseException | None
+            ) -> None:
                 self.calls.append("teardown")
 
         op = AsyncRecordingOp()
@@ -100,4 +104,7 @@ class TestChassisTemplateMethodIntegration:
         import aethon_chassis
 
         assert aethon_chassis.TemplateMethod is aethon_template_pattern.TemplateMethod
-        assert aethon_chassis.AsyncTemplateMethod is aethon_template_pattern.AsyncTemplateMethod
+        assert (
+            aethon_chassis.AsyncTemplateMethod
+            is aethon_template_pattern.AsyncTemplateMethod
+        )

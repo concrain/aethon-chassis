@@ -45,6 +45,7 @@ from jsonschema import validate as jv
 # -- ban-raw-pika (4 branches) --
 import pika
 from pika import BasicProperties
+
 conn = pika.BlockingConnection(params)
 params = pika.ConnectionParameters(host="rabbit")
 
@@ -61,9 +62,12 @@ r.execute_command("XREADGROUP", "GROUP", "g", "c", "STREAMS", "s", ">")
 r.xadd("stream:events", {"data": "value"})
 
 # -- ban-adhoc-circuit-breaker (4 branches) --
-if failure_count > threshold: open_circuit()
-if consecutive_failures > 3: fail_open = True
-if circuit_state == "open": return cached
+if failure_count > threshold:
+    open_circuit()
+if consecutive_failures > 3:
+    fail_open = True
+if circuit_state == "open":
+    return cached
 status = "half.open"
 
 # -- ban-adhoc-retry-backoff --
@@ -78,6 +82,7 @@ from aethon_template_pattern import TemplateMethod
 from aethon_schema_validator import validate
 from aethon_deadlock import LeaseManager
 from aethon_schema_driven_postgres import PoolManager
+
 # -- ban-direct-sidecar-import (14 branches -- dotted namespace) --
 from aethon.otel import init_telemetry
 from aethon.redis import redis_from_url

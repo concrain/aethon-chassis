@@ -37,7 +37,9 @@ class TestLogAndSuppress:
     def test_logs_at_warning(self, caplog):
         logger = logging.getLogger("test.suppress")
         with caplog.at_level(logging.WARNING, logger="test.suppress"):
-            with log_and_suppress(logger, "cleanup failed", reason="non-critical teardown"):
+            with log_and_suppress(
+                logger, "cleanup failed", reason="non-critical teardown"
+            ):
                 raise RuntimeError("ignored")
         assert "cleanup failed" in caplog.text
         assert "non-critical teardown" in caplog.text

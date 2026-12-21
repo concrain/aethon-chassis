@@ -56,7 +56,9 @@ class TestHealthzEndpoint:
         srv = HealthServer(server_port)
 
         async def bad_check() -> HealthResult:
-            return HealthResult(status=HealthStatus.UNHEALTHY, latency_ms=0.0, error="down")
+            return HealthResult(
+                status=HealthStatus.UNHEALTHY, latency_ms=0.0, error="down"
+            )
 
         srv.add_check("broken", bad_check)
         s = await srv.start()
@@ -139,7 +141,9 @@ class TestReadyzEndpoint:
         srv = HealthServer(server_port)
 
         async def down() -> HealthResult:
-            return HealthResult(status=HealthStatus.UNHEALTHY, latency_ms=0.0, error="gone")
+            return HealthResult(
+                status=HealthStatus.UNHEALTHY, latency_ms=0.0, error="gone"
+            )
 
         srv.add_check("db", down)
         s = await srv.start()
@@ -229,7 +233,9 @@ class TestReadyzEndpoint:
             return HealthResult(status=HealthStatus.DEGRADED, latency_ms=500.0)
 
         async def unhealthy() -> HealthResult:
-            return HealthResult(status=HealthStatus.UNHEALTHY, latency_ms=0.0, error="down")
+            return HealthResult(
+                status=HealthStatus.UNHEALTHY, latency_ms=0.0, error="down"
+            )
 
         srv.add_check("ok", healthy)
         srv.add_check("slow", degraded)
@@ -314,6 +320,7 @@ class TestHttpEdgeCases:
     @pytest.mark.asyncio
     async def test_timeout_on_slow_client(self, server_port):
         import aethon_chassis.health_server as hs
+
         original = hs._READ_TIMEOUT
         hs._READ_TIMEOUT = 0.1
         srv = HealthServer(server_port)
@@ -353,9 +360,11 @@ class TestHttpEdgeCases:
 
         async def patched_handle(reader, writer):
             original_close = writer.close
+
             def bad_close():
                 original_close()
                 raise OSError("already closed")
+
             writer.close = bad_close
             await original_handle(reader, writer)
 
