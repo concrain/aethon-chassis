@@ -283,3 +283,7 @@ See `graphify-out/GRAPH_REPORT.md` for the real dependency graph.
 
 
 Last verified: 2026-08-27T01:25:00Z
+
+## License
+
+MIT. See [LICENSE](LICENSE).
