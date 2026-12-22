@@ -7,6 +7,11 @@ This project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.7.7] — 2026-12-22
+
+system-refactor: openobserve_headers re-exported from the otel sidecar
+
+
 ## [1.7.6] — 2026-12-22
 
 system-refactor: lock follows aethon-redis v1.7.0
