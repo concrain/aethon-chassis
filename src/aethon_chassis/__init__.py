@@ -8,7 +8,7 @@ aethon-chassis: One install, all cross-cutting concerns.
         # State mutation (schema-driven)
         execute_transition, StateMachineEngine, SchemaValidationError,
         # Observability
-        init_telemetry, shutdown_telemetry,
+        init_telemetry, shutdown_telemetry, openobserve_headers,
         # Infrastructure
         redis_from_url, redis_from_url_async,
         # Transport — RabbitMQ
@@ -72,7 +72,7 @@ from aethon.circuit_breaker import CircuitBreaker, CircuitOpenError
 from aethon.heartbeat import HeartbeatLoop, HeartbeatResult
 
 # --- Observability (namespace: aethon.otel) ---
-from aethon.otel import init_telemetry, shutdown_telemetry, trace_all
+from aethon.otel import init_telemetry, openobserve_headers, shutdown_telemetry, trace_all
 
 # --- Transport (namespace: aethon.rabbitmq) ---
 from aethon.rabbitmq import (
@@ -225,7 +225,7 @@ __all__ = [
     "HealthResult", "HealthStatus", "HealthServer", "PostgresHealthResult",
     "from_rabbitmq", "from_postgres", "sync_check",
     "execute_transition", "StateMachineEngine", "SchemaValidationError",
-    "init_telemetry", "shutdown_telemetry", "trace_all", "TRACED",
+    "init_telemetry", "shutdown_telemetry", "openobserve_headers", "trace_all", "TRACED",
     "redis_from_url", "redis_from_url_async", "emit_event",
     "ConnectionConfig", "create_connection", "create_channel",
     "ResilientConnection", "AsyncResilientConnection",
