@@ -54,29 +54,32 @@ aethon/
 
 ```mermaid
 flowchart TB
-    subgraph tier1["Tier 1 — no aethon dependencies"]
-        redis[aethon-redis]
+    subgraph leaves["No aethon dependencies"]
         tp[aethon-template-pattern]
         sv[aethon-schema-validator]
+        sm[aethon-state-machine]
         rr[aethon-rule-registry]
         res[aethon-resilience]
         otel[aethon-otel-python]
-        rmq[aethon-rabbitmq]
-        pg[aethon-schema-driven-postgres]
-    end
-    subgraph tier2["Tier 2 — built on Redis"]
         cb[aethon-circuit-breaker]
         hb[aethon-heartbeat]
         dl[aethon-deadlock]
-        sm[aethon-state-machine]
         sc[aethon-stream-consumer]
         ic[aethon-idempotent-consumer]
         ip[aethon-idempotent-producer]
     end
+    redis[aethon-redis]
+    rmq[aethon-rabbitmq]
+    pg[aethon-schema-driven-postgres]
     chassis[aethon-chassis]
-    redis --> cb & hb & dl & sm & sc & ic & ip
-    tier1 --> chassis
-    tier2 --> chassis
+    sv --> redis
+    sm --> redis
+    res --> rmq
+    res --> pg
+    leaves --> chassis
+    redis --> chassis
+    rmq --> chassis
+    pg --> chassis
     chassis --> svc[your service]
 ```
 
