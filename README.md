@@ -133,7 +133,7 @@ flowchart TD
 
 ## Chassis lint
 
-`scripts/check-chassis-lint.sh src/` greps a service for raw primitives the chassis already wraps — a bare `HSET` on a state key, an ad-hoc `SETNX` dedup, a hand-rolled retry loop, `requests.post` without read-back — and fails the commit with the symbol to use instead. 22 rules; `# chassis-lint: ignore` opts a line out.
+`scripts/check-chassis-lint.sh src/` greps a service for raw primitives the chassis already wraps — a bare `HSET` on a state key, an ad-hoc `SETNX` dedup, a hand-rolled retry loop, `requests.post` without read-back — and fails the commit with the symbol to use instead. 22 rules; `# noqa` with a justification opts a line out.
 
 ## Development
 
