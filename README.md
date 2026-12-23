@@ -18,11 +18,69 @@ Without the chassis, every service must individually depend on, configure, and i
 
 ## Install
 
+Every package in the family is a path dependency, so the repos must sit side by side in the layout below. One command lays it out:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/concrain/aethon-chassis/main/bootstrap.sh | bash
+# or, with the chassis already cloned:
+./bootstrap.sh ~/aethon
+cd ~/aethon/infra/sidecar/chassis && pixi install && pixi run test
+```
+
+Then, in a service's `pixi.toml`:
+
 ```toml
-# pixi.toml
 [pypi-dependencies]
 aethon-chassis = { path = "../chassis", editable = true }
 ```
+
+Tooling is [pixi](https://pixi.sh): one lockfile per package, pinned Python, the same `pixi run test | lint | typecheck` tasks in every repo.
+
+## Workspace layout
+
+```text
+aethon/
+└── infra/
+    ├── sidecar/
+    │   ├── chassis/              ← this repo; re-exports everything below
+    │   ├── circuit-breaker/      deadlock/           heartbeat/
+    │   ├── idempotent-consumer/  idempotent-producer/
+    │   ├── otel/                 rabbitmq/           redis/
+    │   ├── resilience/           rule-registry/      schema-validator/
+    │   ├── state-machine/        stream-consumer/    template-pattern/
+    └── db/
+        └── schema-driven/        ← aethon-schema-driven-postgres
+```
+
+```mermaid
+flowchart TB
+    subgraph tier1["Tier 1 — no aethon dependencies"]
+        redis[aethon-redis]
+        tp[aethon-template-pattern]
+        sv[aethon-schema-validator]
+        rr[aethon-rule-registry]
+        res[aethon-resilience]
+        otel[aethon-otel-python]
+        rmq[aethon-rabbitmq]
+        pg[aethon-schema-driven-postgres]
+    end
+    subgraph tier2["Tier 2 — built on Redis"]
+        cb[aethon-circuit-breaker]
+        hb[aethon-heartbeat]
+        dl[aethon-deadlock]
+        sm[aethon-state-machine]
+        sc[aethon-stream-consumer]
+        ic[aethon-idempotent-consumer]
+        ip[aethon-idempotent-producer]
+    end
+    chassis[aethon-chassis]
+    redis --> cb & hb & dl & sm & sc & ic & ip
+    tier1 --> chassis
+    tier2 --> chassis
+    chassis --> svc[your service]
+```
+
+Each repo: `README.md` (what breaks without it, install, usage, how it works), `CHANGELOG.md`, `pixi.toml` + `pixi.lock`, `pyproject.toml`, `tests/` with a coverage gate, pyright, ruff. MIT licensed.
 
 ## Usage
 
