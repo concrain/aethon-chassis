@@ -71,30 +71,30 @@ aethon/
 
 ```mermaid
 flowchart TD
-    subgraph leaves["standalone, no aethon dependencies"]
-        tp[template-pattern]
-        sv[schema-validator]
-        sm[state-machine]
-        rr[rule-registry]
-        res[resilience]
-        otel[otel]
-        cb[circuit-breaker]
-        hb[heartbeat]
-        dl[deadlock]
-        sc[stream-consumer]
-        ic[idempotent-consumer]
-        ip[idempotent-producer]
+    subgraph msg["messaging"]
+        direction TB
+        rmq[rabbitmq] ~~~ sc[stream-consumer] ~~~ ic[idempotent-consumer] ~~~ ip[idempotent-producer]
     end
-    sv --> redis
-    sm --> redis
-    res --> rmq[rabbitmq]
-    res --> pg[schema-driven-postgres]
-    leaves --> chassis
-    redis --> chassis
-    rmq --> chassis
-    pg --> chassis
+    subgraph st["state and data"]
+        direction TB
+        rd[redis] ~~~ sm[state-machine] ~~~ sv[schema-validator] ~~~ pg[schema-driven-postgres]
+    end
+    subgraph rel["reliability"]
+        direction TB
+        cb[circuit-breaker] ~~~ res[resilience] ~~~ dl[deadlock] ~~~ hb[heartbeat]
+    end
+    subgraph plat["platform"]
+        direction TB
+        ot[otel] ~~~ rr[rule-registry] ~~~ tp[template-pattern]
+    end
+    msg --> chassis
+    st --> chassis
+    rel --> chassis
+    plat --> chassis
     chassis --> svc[your service]
 ```
+
+Twelve of the fifteen have no dependency on each other. The exceptions: `redis` uses `schema-validator` and `state-machine` for its guarded emit; `rabbitmq` and `schema-driven-postgres` use `resilience` for backoff.
 
 | Package | One line |
 |---|---|
